@@ -28,8 +28,13 @@ Zwei Stolpersteine hintereinander:
 2. **Wine meldet USB-Sticks als Festplatte.** Der Manager sucht nur nach
    *Wechseldatenträgern*. Wine bindet den eingehängten Stift zwar als Laufwerk
    `E:` ein, gibt ihn aber als feste Platte aus – also wird er übersprungen.
-   Das ist ein alter Wine-Fehler ([Bug 16091](https://bugs.winehq.org/show_bug.cgi?id=16091),
-   offen seit 2008).
+   Das ist ein alter Wine-Fehler: [Bug 16091](https://bugs.winehq.org/show_bug.cgi?id=16091)
+   wurde im November 2008 gemeldet, damals für einen Installer, der nur auf
+   Wechseldatenträger schreiben wollte und den eingesteckten USB-Stick genauso
+   wenig fand. Seitdem sind weitere Programme dazugekommen, etwa die
+   Navi-Software AutoMapa, Garmin-Tools und die DJ-Software rekordbox. Behoben ist es bis heute
+   nicht. Wir haben den tiptoi Manager dort ergänzt, samt Ursache im
+   Wine-Quellcode und einem Vorschlag, wie man es beheben könnte.
 
 Die Lösung: ein zusätzliches Laufwerk `T:`, das in Wine als Wechselmedium
 eingetragen ist und immer auf den eingehängten Stift zeigt. Damit findet der
