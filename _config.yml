@@ -13,7 +13,7 @@ minima:
   date_format: "%d.%m.%Y"
 
 header_pages:
-  - index.md
+  - index.html
   - themen.md
   - ueber-mich.md
   - impressum.md
@@ -34,7 +34,13 @@ defaults:
     values:
       layout: beitrag
 
+# Startseite: 4 Beiträge pro Seite, danach /seite/2/, /seite/3/ …
+# (nur in index.html wirksam, nicht in index.md)
+paginate: 4
+paginate_path: "/seite/:num/"
+
 plugins:
+  - jekyll-paginate
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap

@@ -112,6 +112,8 @@ Impressum auf und verlinkt dorthin.
 ```
 _posts/       veröffentlichte Beiträge (JJJJ-MM-TT-titel.md)
 _layouts/     beitrag.html – Beitragslayout inkl. Tag-Zeile
+              startseite.html – minimas Startseite + Seitenzahlen
+              (4 Beiträge je Seite, "paginate" in _config.yml)
 _drafts/      ANLEITUNG.md (Philipps Nachschlagewerk) + vorlage.md
 _eingang/     Arbeitsordner, per .gitignore NICHT in Git (Originalfotos)
 assets/       ein Unterordner je Beitrag, benannt wie die Beitragsdatei

@@ -1,0 +1,95 @@
+---
+layout: default
+---
+{%- comment -%}
+  minimas Startseite (home.html aus minima 2.5.1), erweitert um das
+  Blättern: pro Seite nur so viele Beiträge wie "paginate" in
+  _config.yml, darunter die Seitenzahlen.
+{%- endcomment -%}
+<style>
+  .seiten {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 2em 0 1em;
+    padding: 0;
+    list-style: none;
+  }
+  .seiten a,
+  .seiten span {
+    display: inline-block;
+    min-width: 2em;
+    padding: 4px 8px;
+    text-align: center;
+    border: 1px solid #e0e0dd;
+    border-radius: 6px;
+  }
+  .seiten a:hover { background: #f3f3f1; text-decoration: none; }
+  .seiten .aktuell { background: #2a7ae2; border-color: #2a7ae2; color: #fff; }
+  .seiten .aus { color: #bbb; }
+</style>
+
+<div class="home">
+  {%- if page.title -%}
+    <h1 class="page-heading">{{ page.title }}</h1>
+  {%- endif -%}
+
+  {{ content }}
+
+  {%- assign beitraege = paginator.posts | default: site.posts -%}
+  {%- if beitraege.size > 0 -%}
+    <h2 class="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>
+    <ul class="post-list">
+      {%- for post in beitraege -%}
+      <li>
+        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+        <span class="post-meta">{{ post.date | date: date_format }}</span>
+        <h3>
+          <a class="post-link" href="{{ post.url | relative_url }}">
+            {{ post.title | escape }}
+          </a>
+        </h3>
+        {%- if site.show_excerpts -%}
+          {{ post.excerpt }}
+        {%- endif -%}
+      </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if paginator.total_pages > 1 -%}
+    <nav aria-label="Seiten">
+      <ul class="seiten">
+        <li>
+          {%- if paginator.previous_page -%}
+            <a href="{{ paginator.previous_page_path | relative_url }}" title="Neuere Beiträge">&laquo;</a>
+          {%- else -%}
+            <span class="aus">&laquo;</span>
+          {%- endif -%}
+        </li>
+        {%- for nummer in (1..paginator.total_pages) -%}
+        <li>
+          {%- if nummer == paginator.page -%}
+            <span class="aktuell" aria-current="page">{{ nummer }}</span>
+          {%- elsif nummer == 1 -%}
+            <a href="{{ '/' | relative_url }}">1</a>
+          {%- else -%}
+            <a href="{{ site.paginate_path | relative_url | replace: ':num', nummer }}">{{ nummer }}</a>
+          {%- endif -%}
+        </li>
+        {%- endfor -%}
+        <li>
+          {%- if paginator.next_page -%}
+            <a href="{{ paginator.next_page_path | relative_url }}" title="Ältere Beiträge">&raquo;</a>
+          {%- else -%}
+            <span class="aus">&raquo;</span>
+          {%- endif -%}
+        </li>
+      </ul>
+    </nav>
+    {%- endif -%}
+
+    <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p>
+  {%- endif -%}
+
+</div>
