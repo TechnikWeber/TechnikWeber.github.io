@@ -27,7 +27,7 @@
   fetch('https://technikweber.goatcounter.com/counter/TOTAL.json')
     .then(function (r) { return r.ok ? r.json() : null })
     .then(function (d) {
-      if (!d || !d.count) return
+      if (!d || !d.count || d.count === '0') return
       var el = document.getElementById('besuche')
       el.textContent = ' · ' + d.count + ' Besuche'
       el.hidden = false
