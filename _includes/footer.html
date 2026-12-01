@@ -7,8 +7,30 @@
 
     <p>{{ site.description | escape }}</p>
 
-    <p>&copy; {{ site.time | date: '%Y' }} {{ site.author | default: site.title | escape }}</p>
+    <p>&copy; {{ site.time | date: '%Y' }} {{ site.author | default: site.title | escape }}<span id="besuche" hidden></span></p>
 
   </div>
 
 </footer>
+
+{%- comment -%}
+  Besucherzählung mit GoatCounter – ohne Cookies, keine IP-Speicherung,
+  Server in der EU (siehe /datenschutz/, Punkt 6). count.js liegt im Repo,
+  damit kein weiterer Server (CDN) aufgerufen wird.
+  Die Zahl im Footer erscheint nur, wenn in GoatCounter unter Settings
+  "Allow adding visitor counts on your website" eingeschaltet ist –
+  sonst bleibt die Zeile unsichtbar.
+{%- endcomment -%}
+<script data-goatcounter="https://technikweber.goatcounter.com/count"
+        async src="{{ "/assets/js/count.js" | relative_url }}"></script>
+<script>
+  fetch('https://technikweber.goatcounter.com/counter/TOTAL.json')
+    .then(function (r) { return r.ok ? r.json() : null })
+    .then(function (d) {
+      if (!d || !d.count) return
+      var el = document.getElementById('besuche')
+      el.textContent = ' · ' + d.count + ' Besuche'
+      el.hidden = false
+    })
+    .catch(function () {})
+</script>

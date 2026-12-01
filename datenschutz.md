@@ -17,10 +17,11 @@ E-Mail: philipp@online-weber.de
 ## 2. Allgemeines zur Datenverarbeitung
 
 Diese Website ist eine statische Website ohne eigene Datenbank, ohne
-Nutzerkonten, ohne Kommentarfunktion und ohne Tracking- oder Analyse-Werkzeuge.
-Es werden keine Cookies zu Analyse- oder Marketingzwecken gesetzt. Eine
-Verarbeitung personenbezogener Daten findet im Wesentlichen nur technisch bedingt
-durch den Hosting-Anbieter statt (siehe Punkt 3).
+Nutzerkonten und ohne Kommentarfunktion. Zur Zählung der Besuche nutze ich den
+datensparsamen Dienst GoatCounter (siehe Punkt 6). Es werden keine Cookies
+gesetzt. Darüber hinaus findet eine Verarbeitung personenbezogener Daten im
+Wesentlichen nur technisch bedingt durch den Hosting-Anbieter statt (siehe
+Punkt 3).
 
 ## 3. Hosting über GitHub Pages und Datenübermittlung in die USA
 
@@ -67,7 +68,25 @@ Diese Daten werden ausschließlich zur Auslieferung der Website sowie zur
 Gewährleistung von Sicherheit und Stabilität verarbeitet. Rechtsgrundlage ist
 Art. 6 Abs. 1 lit. f DSGVO.
 
-## 6. Kontaktaufnahme per E-Mail
+## 6. Besucherzählung mit GoatCounter
+
+Zur Zählung der Seitenaufrufe nutze ich GoatCounter, betrieben von Martin
+Tournoij, Irland. Die Daten liegen auf Servern der Hetzner Online GmbH in
+Deutschland und Finnland.
+
+Beim Aufruf einer Seite werden die aufgerufene Adresse, die verweisende Seite
+(Referrer), Bildschirmgröße, Browser, Betriebssystem und das aus der IP-Adresse
+abgeleitete Land übermittelt. Die IP-Adresse selbst und eine dauerhafte Kennung
+werden nicht gespeichert. Um wiederholte Aufrufe zu erkennen, bleiben
+IP-Adresse und Browserkennung höchstens 8 Stunden im Arbeitsspeicher.
+Gespeichert werden nur zusammengefasste Zahlen. Cookies oder andere Speicher im
+Browser werden nicht verwendet.
+
+Rechtsgrundlage ist mein berechtigtes Interesse an einer anonymen
+Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen:
+https://www.goatcounter.com/help/privacy
+
+## 7. Kontaktaufnahme per E-Mail
 
 Wenn Sie mir per E-Mail schreiben, werden Ihre Angaben zum Zweck der Bearbeitung
 der Anfrage und für mögliche Anschlussfragen gespeichert. Rechtsgrundlage ist
@@ -76,13 +95,13 @@ Diese Daten gebe ich nicht ohne Ihre Einwilligung weiter und lösche sie, sobald
 sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten
 entgegenstehen.
 
-## 7. Verschlüsselung (SSL/TLS)
+## 8. Verschlüsselung (SSL/TLS)
 
 Diese Website nutzt aus Sicherheitsgründen eine SSL-/TLS-Verschlüsselung.
 Eine verschlüsselte Verbindung erkennen Sie an „https://" in der Adresszeile
 Ihres Browsers.
 
-## 8. Ihre Rechte
+## 9. Ihre Rechte
 
 Sie haben im Rahmen der gesetzlichen Bestimmungen jederzeit das Recht auf:
 
@@ -96,12 +115,12 @@ Sie haben im Rahmen der gesetzlichen Bestimmungen jederzeit das Recht auf:
 Zur Ausübung Ihrer Rechte genügt eine Nachricht an die oben genannte
 Kontaktadresse.
 
-## 9. Beschwerderecht bei der Aufsichtsbehörde
+## 10. Beschwerderecht bei der Aufsichtsbehörde
 
 Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die
 Verarbeitung Ihrer personenbezogenen Daten zu beschweren (Art. 77 DSGVO).
 
-## 10. Aktualität und Änderung dieser Datenschutzerklärung
+## 11. Aktualität und Änderung dieser Datenschutzerklärung
 
 Diese Datenschutzerklärung ist aktuell gültig. Durch die Weiterentwicklung der
 Website oder aufgrund geänderter gesetzlicher bzw. behördlicher Vorgaben kann es
