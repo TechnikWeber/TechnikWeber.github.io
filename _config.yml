@@ -38,6 +38,8 @@ defaults:
 # (nur in index.html wirksam, nicht in index.md)
 paginate: 4
 paginate_path: "/seite/:num/"
+# Fenstertitel ab Seite 2 auf Deutsch statt "Page 2 of 11 for …"
+seo_paginator_message: "Seite %<current>s von %<total>s – "
 
 plugins:
   - jekyll-paginate
