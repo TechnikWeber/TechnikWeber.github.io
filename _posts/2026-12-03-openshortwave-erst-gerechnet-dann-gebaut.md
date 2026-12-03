@@ -15,7 +15,7 @@ Simulation des Senders und die Firmware für einen ersten Test auf dem
 Steckbrett. Hier steht, was dabei herausgekommen ist. Neue Ergebnisse kommen
 als Update.
 
-*Update 03.12.2026: Web-Flasher für den Schnelltest und der erste Schaltplan der Entwicklungsplatine – [zum Update](#update-2026-12-03).*
+*Update 03.12.2026: Web-Flasher für den Schnelltest, Schaltplan, simulierte Endstufe und die vorbereitete Platine – [zum Update](#update-2026-12-03).*
 
 ## Das Konzept
 
@@ -980,6 +980,32 @@ Seit dem Beitrag ist einiges dazugekommen, gebaut ist aber noch nichts.
   [Schaltplan als PDF](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard.pdf),
   [KiCad-Projekt](https://github.com/TechnikWeber/OpenShortWave/tree/main/hardware)
   (englisch).
+- **Endstufe simuliert:** Die Klasse-E-Stufe mit drei BS170 und das
+  Hüllkurvenfilter sind jetzt mit den echten Bauteilwerten gerechnet. Bei 12 V
+  kommen 5,9 W bei 80 % Wirkungsgrad heraus, die Drainspannung erreicht 47 V.
+  Das Filter musste ich auf die tatsächliche Last von 20 Ω nachstimmen. Die
+  Intermodulation entspricht den Annahmen der Polar-Simulation, die
+  Ergebnisse oben gelten also weiter
+  ([Simulation](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/pa),
+  englisch).
+- **Platine vorbereitet:** vier Lagen, 180 × 120 mm, alle Bauteile nach
+  Funktionsgruppen platziert, Leiterbahnklassen und Designregeln eingerichtet.
+  Der Begrenzer sitzt am linken Rand, 137 mm von der Endstufe entfernt.
+  Geroutet ist noch nichts. Worauf es dabei ankommt, steht im
+  [Layout-Leitfaden](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/LAYOUT.md)
+  (englisch).
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-03-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d.jpg">
+    <img src="/assets/2026-12-03-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d.jpg"
+         alt="3D-Ansicht der Entwicklungsplatine von oben: links unten der Pico 2,
+              vorne drei Klinkenbuchsen und Bedienelemente, hinten rechts die
+              BNC-Buchse, rechts Ringkerne und die drei Endstufentransistoren,
+              links der Rahmen für das Abschirmblech des Begrenzers">
+  </a>
+  <figcaption>Entwicklungsplatine v0.1, platziert, noch ohne Leiterbahnen.</figcaption>
+</figure>
 
 Recherche und Architektur gibt es jetzt auch auf Englisch im Repository. Als
-Nächstes baue ich den Schnelltest auf und gehe parallel den Schaltplan durch.
+Nächstes route ich die Platine, baue den Schnelltest auf und gehe parallel den
+Schaltplan durch.
