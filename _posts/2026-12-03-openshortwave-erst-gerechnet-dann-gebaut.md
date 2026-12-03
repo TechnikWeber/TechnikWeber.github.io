@@ -1707,9 +1707,9 @@ entscheidet, ob die Schaltung so arbeitet wie gerechnet.
    seinen Pads, sonst misst der Widerstand der Leiterbahn mit.
 5. **Empfänger:** Mischer und I/Q-Verstärker arbeiten mit Mikrovolt. Takte und
    Digitalleitungen bleiben fern.
-6. **Si5351 und Takte:** Die Taktleitungen laufen bis zu 160 mm weit und sind
-   bei diesen Flanken schon HF-Leitungen: über durchgehender Masse, ohne
-   Abzweige, nie parallel zu empfindlichen Signalen.
+6. **Si5351 und Takte:** Die längsten Taktleitungen werden 160 mm und länger
+   und sind bei diesen Flanken schon HF-Leitungen: über durchgehender Masse,
+   ohne Abzweige, nie parallel zu empfindlichen Signalen.
 7. **Tiefpass:** Er dämpft die zweite Oberwelle um 45 dB und die dritte um
    73 dB, aber nur, wenn nichts vom Eingang am Filter vorbei zum Ausgang
    koppelt. Deshalb ist er als U angeordnet, Ein- und Ausgang liegen weit
