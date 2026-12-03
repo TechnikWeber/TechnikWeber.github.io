@@ -15,6 +15,8 @@ Simulation des Senders und die Firmware für einen ersten Test auf dem
 Steckbrett. Hier steht, was dabei herausgekommen ist. Neue Ergebnisse kommen
 als Update.
 
+*Update 03.12.2026: Web-Flasher für den Schnelltest und der erste Schaltplan der Entwicklungsplatine – [zum Update](#update-2026-12-03).*
+
 ## Das Konzept
 
 - **Kern:** Raspberry Pi Pico 2 (RP2350) und ein Si5351-Synthesizer, dazu
@@ -951,3 +953,33 @@ messe. Die Ergebnisse kommen hier als Update.
   Simulation, Firmware und Fahrplan
 - [Forschungsbericht zur Simulation](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/02-polar-simulation.md) (englisch)
 - [Anleitung zum Si5351-Schnelltest](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/si5351-quicktest) (englisch)
+
+## Update vom 03.12.2026
+{: .update #update-2026-12-03}
+
+Seit dem Beitrag ist einiges dazugekommen, gebaut ist aber noch nichts.
+
+- **Web-Flasher:** Die Firmware für den Schnelltest kommt jetzt direkt aus dem
+  Browser auf den Pico 2. Pico mit gedrückter BOOTSEL-Taste anstecken, den
+  [Web-Flasher](https://technikweber.github.io/OpenShortWave/flash/) in Chrome
+  oder Edge öffnen und das Laufwerk des Pico auswählen. Wer die Datei lieber
+  selbst kopiert, findet sie im
+  [Release 0.1.0](https://github.com/TechnikWeber/OpenShortWave/releases/tag/si5351-quicktest-v0.1.0).
+  Ausprobiert ist beides mangels Hardware noch nicht.
+- **Rückkopplung:** Ein kleiner Teil des Sendesignals gelangt immer zurück an
+  den Begrenzer der Hybrid-Option. Die Simulation sagt, wie wenig es sein
+  darf: Bei 5 W muss der Begrenzereingang mindestens 63 dB vom Ausgang
+  entkoppelt sein, bei 25 W etwa 70 dB. Das ist eine Vorgabe fürs Layout. Mit
+  dem Si5351 als Phasenquelle, der Standardbestückung, ist die Rückkopplung
+  rund 35 dB weniger kritisch.
+- **Schaltplan:** Die Entwicklungsplatine v0.1 ist in KiCad gezeichnet, auf
+  zehn Blättern von der Stromversorgung über Empfänger, Codec und
+  Hüllkurvenmodulator bis zur Endstufe. Die elektrische Regelprüfung läuft
+  ohne Fehler durch. Die Werte sind erste Ansätze und noch nicht geprüft,
+  bestellt wird davon noch nichts:
+  [Schaltplan als PDF](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard.pdf),
+  [KiCad-Projekt](https://github.com/TechnikWeber/OpenShortWave/tree/main/hardware)
+  (englisch).
+
+Recherche und Architektur gibt es jetzt auch auf Englisch im Repository. Als
+Nächstes baue ich den Schnelltest auf und gehe parallel den Schaltplan durch.
