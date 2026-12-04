@@ -3242,6 +3242,20 @@ Ab hier wird es grundsätzlich. Zuerst, was in den Kurven immer wieder vorkommt:
   sich im Takt der Sprache. SSB ist nichts anderes als das Sprachsignal, auf
   die Sendefrequenz verschoben: Ein Ton mit 1 kHz wird im oberen Seitenband zu
   einem Sinus 1 kHz über der eingestellten Frequenz.
+- **Träger und Seitenband:** Der Träger ist die eingestellte Frequenz. SSB
+  sendet ihn nicht mit, nur ein Seitenband daneben, das obere oder das untere.
+  In den Spektren ist der unterdrückte Träger der Nullpunkt der Achse.
+- **I und Q:** zwei Tonfrequenzsignale, um eine Viertelperiode gegeneinander
+  versetzt. Zusammen beschreiben sie Amplitude und Phase des HF-Signals
+  vollständig. Nur so kann die Software Signale über und unter der
+  eingestellten Frequenz auseinanderhalten.
+- **QSD und QSE:** Quadrature Sampling Detector und Quadrature Sampling
+  Exciter. Der QSD ist der Tayloe-Detektor im Empfänger (siehe unten): Er
+  tastet das HF-Signal mit vier Kondensatoren ab und liefert I und Q als
+  Tonfrequenz. Der QSE ist dieselbe Schaltung, rückwärts betrieben: Er bekommt
+  I und Q vom Digital-Analog-Wandler (DAC) des Codecs und macht daraus ein
+  kleines, fertiges SSB-Signal auf der Sendefrequenz. Der lineare Sender und
+  der Hybrid brauchen ihn.
 - **Oberwellen:** Vielfache der Sendefrequenz, bei 14 MHz also 28, 42 und
   56 MHz. Jede Schaltendstufe erzeugt sie, ein Tiefpass entfernt sie.
 - **Zweiton und IMD3:** Der Sender bekommt zwei gleich laute Töne, hier 700 und
@@ -3254,6 +3268,9 @@ Ab hier wird es grundsätzlich. Zuerst, was in den Kurven immer wieder vorkommt:
 - **Nachbarkanal:** die Leistung in den 3 kHz breiten Kanälen links und rechts
   des eigenen, bezogen auf den eigenen. Das Maß für Sprache: Wie viel hört der
   Nachbar?
+- **Update-Rate:** wie oft pro Sekunde die Firmware dem Si5351 eine neue
+  Frequenz schreibt. Die Diagramme geben sie in kS/s an, in tausend pro
+  Sekunde: 16 kS/s sind 16 000 Updates.
 - **Crestfaktor:** Spitze zu Mittelwert der Leistung. Ein Dauerträger hat
   0 dB, der Zweiton 3 dB, unbearbeitete Sprache 16 dB (Abb. 8).
 - **AM-AM und AM-PM:** wie Amplitude und Phase am Ausgang von der Aussteuerung
@@ -3270,6 +3287,13 @@ Ab hier wird es grundsätzlich. Zuerst, was in den Kurven immer wieder vorkommt:
   es 25 %.
 - **Laufzeit:** wie lange ein Signal durch ein Filter braucht. Ist sie für alle
   Frequenzen gleich, kommt es verzögert an, aber unverzerrt.
+- **SDR:** Software Defined Radio. Filter, Demodulation und Modulation rechnet
+  ein Prozessor, die Hardware setzt nur um und wandelt.
+- **CW und FT8:** Betriebsarten. CW ist Morsetelegrafie, FT8 eine digitale
+  Betriebsart über den Rechner. Beide senden mit konstanter Amplitude, also mit
+  voller Leistung, solange gesendet wird. Deshalb zählen sie bei Strom und
+  Wärme.
+- **OSW:** kurz für OpenShortWave, so steht es in den Diagrammen.
 
 ### Der Empfänger
 {: #empfaenger}
