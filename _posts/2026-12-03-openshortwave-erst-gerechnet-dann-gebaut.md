@@ -15,7 +15,7 @@ Simulation des Senders und die Firmware für einen ersten Test auf dem
 Steckbrett. Hier steht, was dabei herausgekommen ist. Neue Ergebnisse kommen
 als Update.
 
-*Update 04.12.2026: Vier Bänder auf einer Platine, Kopplung am Tiefpass und Wärme in der Endstufe nachgerechnet, kein Kühlkörper nötig – [zum Update](#update-2026-12-04).*
+*Update 04.12.2026: Vier Bänder auf einer Platine, kein Kühlkörper nötig, und ausführlich erklärt: Empfänger, Sender, warum polar und was jede Kurve bedeutet – [zum Update](#update-2026-12-04).*
 
 ## Das Konzept
 
@@ -1738,7 +1738,22 @@ Entwicklungsplatine. Gebaut ist weiter nichts, aber die Platine ist neu
 platziert, und zwei Fragen sind nachgerechnet: Wie viel Kopplung verträgt der
 Tiefpass, und braucht die Endstufe einen Kühlkörper?
 
+Dazu kommt ein ausführlicher Teil für alle, die Elektrotechnik kennen, aber
+nicht tief in der HF-Technik stecken: wie Empfänger und Sender arbeiten, warum
+ich polar statt linear gewählt habe, wie der Hybrid funktioniert und was die
+Kurven aus den Simulationen bedeuten. Gemessen ist noch nichts, alle Kurven
+sind gerechnet. Wer mit dBc, IMD3 oder SWR wenig anfangen kann, liest am
+besten zuerst die [Begriffe](#begriffe).
+
+- **Neu auf der Platine:** [Vier Bänder](#vier-baender) ·
+  [Kopplung am Tiefpass](#kopplung-am-tiefpass) ·
+  [Kühlkörper](#kuehlkoerper) · [Platine](#platine-neu-platziert)
+- **Ausführlich erklärt:** [Begriffe](#begriffe) · [Empfänger](#empfaenger) ·
+  [Drei Wege zum SSB-Signal](#drei-wege) · [Warum polar](#warum-polar) ·
+  [Alle Kurven der Polar-Simulation](#kurven-polar)
+
 ### Vier Bänder
+{: #vier-baender}
 
 Statt steckbarer Bandmodule hat jedes Band sein eigenes Klasse-E-Netzwerk,
 einen Tiefpass und einen Bandpass, jeweils hinter einem Relais. Im HF-Weg gibt
@@ -1753,17 +1768,426 @@ Lötbrücke und in der Firmware gesperrt.
 | 40 m | 5,0–6,0 W | 82–83 % | −61,0 dBc |
 | 20 m | 5,2–5,6 W | 83–84 % | −52,1 dBc |
 | 10 m | 5,4–6,2 W | 81–84 % | −47,2 dBc |
+{: .messwerte}
 
 Die unteren Bänder sind die saubereren: Je höher das Band, desto stärker wirkt
 die spannungsabhängige Kapazität der Transistoren. Auch 10 m bleibt nach der
 Vorverzerrung 53 dB unter der Spitzenleistung.
 
-### Kopplung am Tiefpass
+Was hinter der Tabelle steckt, zeigen drei Kurven, jeweils in der Mitte des
+Bandes gerechnet. Zuerst der Wirkungsgrad, also der Anteil der zugeführten
+Leistung, der als HF herauskommt:
 
-Jeder Tiefpass dämpft die zweite Oberwelle seines Bandes um 40 dB und mehr,
-aber nur, wenn nichts an ihm vorbei koppelt. Genau das tun die Relais: Ihre
-Kontakte für Eingang und Ausgang liegen dicht beieinander. Ich habe
-nachgerechnet, wie viel Kapazität vom Eingang zum Ausgang erlaubt ist.
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 300" role="img"
+         aria-label="Liniendiagramm: Wirkungsgrad der Endstufe in der Bandmitte über der Versorgungsspannung von 1 bis 12 Volt, für 80, 40, 20 und 10 Meter. Alle Linien verlaufen fast waagrecht: 80 Meter 81,4 bis 82,3 Prozent, 40 Meter 82,8 bis 83,7, 20 Meter 83,9 bis 84,8, 10 Meter 79,6 bis 82,8 Prozent, dort am niedrigsten bei kleiner Spannung.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="38.0" y="16.0">80 m</text>
+        <line x1="85.0" y1="12.0" x2="107.0" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="113.0" y="16.0">40 m</text>
+        <line x1="159.9" y1="12.0" x2="181.9" y2="12.0" stroke="#333" stroke-width="2"/>
+        <text x="187.9" y="16.0">20 m</text>
+        <line x1="234.9" y1="12.0" x2="256.9" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="262.9" y="16.0">10 m</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">Wirkungsgrad der Endstufe in %</text>
+        <line x1="52.0" y1="244.0" x2="560.0" y2="244.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="248.0" text-anchor="end">75</text>
+        <line x1="52.0" y1="180.0" x2="560.0" y2="180.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="184.0" text-anchor="end">80</text>
+        <line x1="52.0" y1="116.0" x2="560.0" y2="116.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="120.0" text-anchor="end">85</text>
+        <line x1="52.0" y1="52.0" x2="560.0" y2="52.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="56.0" text-anchor="end">90</text>
+        <line x1="52.0" y1="52.0" x2="52.0" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="133.3" y1="52.0" x2="133.3" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="214.6" y1="52.0" x2="214.6" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="295.8" y1="52.0" x2="295.8" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="377.1" y1="52.0" x2="377.1" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="458.4" y1="52.0" x2="458.4" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="539.7" y1="52.0" x2="539.7" y2="244.0" stroke="#e8e5e0"/>
+        <path d="M92.6 150.6L133.3 154.4L173.9 157.0L214.6 158.2L295.8 159.5L377.1 160.8L458.4 160.8L499.0 162.1L539.7 162.1" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <circle cx="92.6" cy="150.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="133.3" cy="154.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.9" cy="157.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="214.6" cy="158.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="295.8" cy="159.5" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="377.1" cy="160.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="458.4" cy="160.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="499.0" cy="162.1" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="539.7" cy="162.1" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M92.6 132.6L133.3 137.8L173.9 140.3L214.6 140.3L295.8 141.6L377.1 142.9L458.4 142.9L499.0 144.2L539.7 144.2" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="92.6" cy="132.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="133.3" cy="137.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.9" cy="140.3" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="214.6" cy="140.3" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="295.8" cy="141.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="377.1" cy="142.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="458.4" cy="142.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="499.0" cy="144.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="539.7" cy="144.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M92.6 118.6L133.3 123.7L173.9 125.0L214.6 126.2L295.8 127.5L377.1 128.8L458.4 130.1L499.0 130.1L539.7 130.1" fill="none" stroke="#333" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="92.6" cy="118.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="133.3" cy="123.7" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.9" cy="125.0" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="214.6" cy="126.2" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="295.8" cy="127.5" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="377.1" cy="128.8" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="458.4" cy="130.1" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="499.0" cy="130.1" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="539.7" cy="130.1" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <path d="M92.6 185.1L133.3 167.2L173.9 157.0L214.6 151.8L295.8 146.7L377.1 144.2L458.4 144.2L499.0 144.2L539.7 144.2" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="92.6" cy="185.1" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="133.3" cy="167.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.9" cy="157.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="214.6" cy="151.8" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="295.8" cy="146.7" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="377.1" cy="144.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="458.4" cy="144.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="499.0" cy="144.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="539.7" cy="144.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <line x1="52.0" y1="244.0" x2="560.0" y2="244.0" stroke="#b8b5ae"/>
+        <line x1="52.0" y1="244.0" x2="52.0" y2="248.0" stroke="#b8b5ae"/>
+        <text x="52.0" y="261.0" text-anchor="middle">0</text>
+        <line x1="133.3" y1="244.0" x2="133.3" y2="248.0" stroke="#b8b5ae"/>
+        <text x="133.3" y="261.0" text-anchor="middle">2</text>
+        <line x1="214.6" y1="244.0" x2="214.6" y2="248.0" stroke="#b8b5ae"/>
+        <text x="214.6" y="261.0" text-anchor="middle">4</text>
+        <line x1="295.8" y1="244.0" x2="295.8" y2="248.0" stroke="#b8b5ae"/>
+        <text x="295.8" y="261.0" text-anchor="middle">6</text>
+        <line x1="377.1" y1="244.0" x2="377.1" y2="248.0" stroke="#b8b5ae"/>
+        <text x="377.1" y="261.0" text-anchor="middle">8</text>
+        <line x1="458.4" y1="244.0" x2="458.4" y2="248.0" stroke="#b8b5ae"/>
+        <text x="458.4" y="261.0" text-anchor="middle">10</text>
+        <line x1="539.7" y1="244.0" x2="539.7" y2="248.0" stroke="#b8b5ae"/>
+        <text x="539.7" y="261.0" text-anchor="middle">12</text>
+        <text x="306.0" y="280.0" text-anchor="middle">Versorgungsspannung V_ENV in V</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Wirkungsgrad über der Versorgung, Mitte jedes Bandes.</figcaption>
+</figure>
+
+Die Linien liegen fast waagrecht: Zwischen 1 und 12 V ändert sich der
+Wirkungsgrad auf 80, 40 und 20 m um weniger als einen Prozentpunkt, auf 10 m
+um gut drei. Darauf baut der Polar-Sender. Ein linearer Verstärker erreicht
+etwa 50 % nur bei voller Leistung, bei halber Amplitude noch die Hälfte davon.
+Weil Sprache die meiste Zeit leise ist, spart Polar beim Sprechen so viel Strom
+(Abb. 9).
+
+Wie genau die Ausgangsamplitude der Versorgung folgt, heißt AM-AM. Ideal ist
+eine Gerade durch null und den Wert bei 12 V, das Diagramm zeigt die Abweichung
+davon:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 300" role="img"
+         aria-label="Liniendiagramm: Abweichung der Ausgangsamplitude von der idealen Geraden durch den Wert bei 12 Volt, über der Versorgungsspannung von 1 bis 12 Volt. 80 Meter bleibt innerhalb von 0,2 Prozent, 40 Meter liegt bis zu 1,6 Prozent darüber, 20 und 10 Meter fallen zu kleiner Spannung hin auf −5,5 und −4,8 Prozent.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="38.0" y="16.0">80 m</text>
+        <line x1="85.0" y1="12.0" x2="107.0" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="113.0" y="16.0">40 m</text>
+        <line x1="159.9" y1="12.0" x2="181.9" y2="12.0" stroke="#333" stroke-width="2"/>
+        <text x="187.9" y="16.0">20 m</text>
+        <line x1="234.9" y1="12.0" x2="256.9" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="262.9" y="16.0">10 m</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">Abweichung der Amplitude von der Geraden in %</text>
+        <line x1="52.0" y1="244.0" x2="560.0" y2="244.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="248.0" text-anchor="end">−6</text>
+        <line x1="52.0" y1="196.0" x2="560.0" y2="196.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="200.0" text-anchor="end">−4</text>
+        <line x1="52.0" y1="148.0" x2="560.0" y2="148.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="152.0" text-anchor="end">−2</text>
+        <line x1="52.0" y1="100.0" x2="560.0" y2="100.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="104.0" text-anchor="end">0</text>
+        <line x1="52.0" y1="52.0" x2="560.0" y2="52.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="56.0" text-anchor="end">2</text>
+        <line x1="52.0" y1="52.0" x2="52.0" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="133.3" y1="52.0" x2="133.3" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="214.6" y1="52.0" x2="214.6" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="295.8" y1="52.0" x2="295.8" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="377.1" y1="52.0" x2="377.1" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="458.4" y1="52.0" x2="458.4" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="539.7" y1="52.0" x2="539.7" y2="244.0" stroke="#e8e5e0"/>
+        <path d="M92.6 102.4L133.3 104.8L173.9 104.8L214.6 102.4L295.8 102.4L377.1 100.0L458.4 100.0L499.0 100.0L539.7 100.0" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <circle cx="92.6" cy="102.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="133.3" cy="104.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.9" cy="104.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="214.6" cy="102.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="295.8" cy="102.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="377.1" cy="100.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="458.4" cy="100.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="499.0" cy="100.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="539.7" cy="100.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M92.6 76.0L133.3 61.6L173.9 73.6L214.6 80.8L295.8 90.4L377.1 95.2L458.4 97.6L499.0 100.0L539.7 100.0" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="92.6" cy="76.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="133.3" cy="61.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.9" cy="73.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="214.6" cy="80.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="295.8" cy="90.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="377.1" cy="95.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="458.4" cy="97.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="499.0" cy="100.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="539.7" cy="100.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M92.6 232.0L133.3 205.6L173.9 184.0L214.6 167.2L295.8 143.2L377.1 124.0L458.4 109.6L499.0 104.8L539.7 100.0" fill="none" stroke="#333" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="92.6" cy="232.0" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="133.3" cy="205.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.9" cy="184.0" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="214.6" cy="167.2" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="295.8" cy="143.2" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="377.1" cy="124.0" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="458.4" cy="109.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="499.0" cy="104.8" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="539.7" cy="100.0" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <path d="M92.6 215.2L133.3 212.8L173.9 196.0L214.6 181.6L295.8 155.2L377.1 133.6L458.4 114.4L499.0 107.2L539.7 100.0" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="92.6" cy="215.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="133.3" cy="212.8" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.9" cy="196.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="214.6" cy="181.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="295.8" cy="155.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="377.1" cy="133.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="458.4" cy="114.4" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="499.0" cy="107.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="539.7" cy="100.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <line x1="52.0" y1="244.0" x2="560.0" y2="244.0" stroke="#b8b5ae"/>
+        <line x1="52.0" y1="244.0" x2="52.0" y2="248.0" stroke="#b8b5ae"/>
+        <text x="52.0" y="261.0" text-anchor="middle">0</text>
+        <line x1="133.3" y1="244.0" x2="133.3" y2="248.0" stroke="#b8b5ae"/>
+        <text x="133.3" y="261.0" text-anchor="middle">2</text>
+        <line x1="214.6" y1="244.0" x2="214.6" y2="248.0" stroke="#b8b5ae"/>
+        <text x="214.6" y="261.0" text-anchor="middle">4</text>
+        <line x1="295.8" y1="244.0" x2="295.8" y2="248.0" stroke="#b8b5ae"/>
+        <text x="295.8" y="261.0" text-anchor="middle">6</text>
+        <line x1="377.1" y1="244.0" x2="377.1" y2="248.0" stroke="#b8b5ae"/>
+        <text x="377.1" y="261.0" text-anchor="middle">8</text>
+        <line x1="458.4" y1="244.0" x2="458.4" y2="248.0" stroke="#b8b5ae"/>
+        <text x="458.4" y="261.0" text-anchor="middle">10</text>
+        <line x1="539.7" y1="244.0" x2="539.7" y2="248.0" stroke="#b8b5ae"/>
+        <text x="539.7" y="261.0" text-anchor="middle">12</text>
+        <text x="306.0" y="280.0" text-anchor="middle">Versorgungsspannung V_ENV in V</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>AM-AM: Abweichung von der idealen Geraden.</figcaption>
+</figure>
+
+Auf 80 und 40 m bleibt sie unter 2 %, auf 20 und 10 m fehlen bei kleiner
+Spannung bis zu 5,5 %. Wichtiger ist die Phase, die AM-PM:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 300" role="img"
+         aria-label="Liniendiagramm: Phasenverschiebung des Ausgangssignals über der Versorgungsspannung, bezogen auf 12 Volt. Alle Kurven fallen zu kleinen Spannungen hin ab, umso stärker, je höher das Band: bei 1 Volt −4,5 Grad auf 80 Meter, −6,2 auf 40 Meter, −15,5 auf 20 Meter und −22,7 Grad auf 10 Meter.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="38.0" y="16.0">80 m</text>
+        <line x1="85.0" y1="12.0" x2="107.0" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="113.0" y="16.0">40 m</text>
+        <line x1="159.9" y1="12.0" x2="181.9" y2="12.0" stroke="#333" stroke-width="2"/>
+        <text x="187.9" y="16.0">20 m</text>
+        <line x1="234.9" y1="12.0" x2="256.9" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="262.9" y="16.0">10 m</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">Phase in Grad, bezogen auf 12 V</text>
+        <line x1="52.0" y1="244.0" x2="560.0" y2="244.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="248.0" text-anchor="end">−25</text>
+        <line x1="52.0" y1="208.4" x2="560.0" y2="208.4" stroke="#e8e5e0"/>
+        <text x="45.0" y="212.4" text-anchor="end">−20</text>
+        <line x1="52.0" y1="172.9" x2="560.0" y2="172.9" stroke="#e8e5e0"/>
+        <text x="45.0" y="176.9" text-anchor="end">−15</text>
+        <line x1="52.0" y1="137.3" x2="560.0" y2="137.3" stroke="#e8e5e0"/>
+        <text x="45.0" y="141.3" text-anchor="end">−10</text>
+        <line x1="52.0" y1="101.8" x2="560.0" y2="101.8" stroke="#e8e5e0"/>
+        <text x="45.0" y="105.8" text-anchor="end">−5</text>
+        <line x1="52.0" y1="66.2" x2="560.0" y2="66.2" stroke="#e8e5e0"/>
+        <text x="45.0" y="70.2" text-anchor="end">0</text>
+        <line x1="52.0" y1="52.0" x2="52.0" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="133.3" y1="52.0" x2="133.3" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="214.6" y1="52.0" x2="214.6" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="295.8" y1="52.0" x2="295.8" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="377.1" y1="52.0" x2="377.1" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="458.4" y1="52.0" x2="458.4" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="539.7" y1="52.0" x2="539.7" y2="244.0" stroke="#e8e5e0"/>
+        <path d="M92.6 98.2L133.3 86.1L173.9 80.4L214.6 76.9L295.8 72.6L377.1 69.8L458.4 67.6L499.0 66.9L539.7 66.2" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <circle cx="92.6" cy="98.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="133.3" cy="86.1" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.9" cy="80.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="214.6" cy="76.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="295.8" cy="72.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="377.1" cy="69.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="458.4" cy="67.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="499.0" cy="66.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="539.7" cy="66.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M92.6 110.3L133.3 90.4L173.9 84.0L214.6 79.7L295.8 74.0L377.1 70.5L458.4 68.4L499.0 66.9L539.7 66.2" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="92.6" cy="110.3" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="133.3" cy="90.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.9" cy="84.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="214.6" cy="79.7" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="295.8" cy="74.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="377.1" cy="70.5" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="458.4" cy="68.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="499.0" cy="66.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="539.7" cy="66.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M92.6 176.4L133.3 140.9L173.9 121.7L214.6 109.6L295.8 92.5L377.1 81.2L458.4 72.6L499.0 69.1L539.7 66.2" fill="none" stroke="#333" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="92.6" cy="176.4" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="133.3" cy="140.9" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.9" cy="121.7" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="214.6" cy="109.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="295.8" cy="92.5" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="377.1" cy="81.2" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="458.4" cy="72.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="499.0" cy="69.1" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="539.7" cy="66.2" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <path d="M92.6 227.6L133.3 183.6L173.9 158.0L214.6 139.5L295.8 112.4L377.1 93.2L458.4 78.3L499.0 71.9L539.7 66.2" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="92.6" cy="227.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="133.3" cy="183.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.9" cy="158.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="214.6" cy="139.5" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="295.8" cy="112.4" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="377.1" cy="93.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="458.4" cy="78.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="499.0" cy="71.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="539.7" cy="66.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <line x1="52.0" y1="244.0" x2="560.0" y2="244.0" stroke="#b8b5ae"/>
+        <line x1="52.0" y1="244.0" x2="52.0" y2="248.0" stroke="#b8b5ae"/>
+        <text x="52.0" y="261.0" text-anchor="middle">0</text>
+        <line x1="133.3" y1="244.0" x2="133.3" y2="248.0" stroke="#b8b5ae"/>
+        <text x="133.3" y="261.0" text-anchor="middle">2</text>
+        <line x1="214.6" y1="244.0" x2="214.6" y2="248.0" stroke="#b8b5ae"/>
+        <text x="214.6" y="261.0" text-anchor="middle">4</text>
+        <line x1="295.8" y1="244.0" x2="295.8" y2="248.0" stroke="#b8b5ae"/>
+        <text x="295.8" y="261.0" text-anchor="middle">6</text>
+        <line x1="377.1" y1="244.0" x2="377.1" y2="248.0" stroke="#b8b5ae"/>
+        <text x="377.1" y="261.0" text-anchor="middle">8</text>
+        <line x1="458.4" y1="244.0" x2="458.4" y2="248.0" stroke="#b8b5ae"/>
+        <text x="458.4" y="261.0" text-anchor="middle">10</text>
+        <line x1="539.7" y1="244.0" x2="539.7" y2="248.0" stroke="#b8b5ae"/>
+        <text x="539.7" y="261.0" text-anchor="middle">12</text>
+        <text x="306.0" y="280.0" text-anchor="middle">Versorgungsspannung V_ENV in V</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>AM-PM: Phasendrehung bei sinkender Versorgung.</figcaption>
+</figure>
+
+Die Ausgangskapazität der BS170 gehört zum Schwingkreis und hängt von der
+Drainspannung ab. Sinkt die Versorgung, wächst sie, und der Kreis verstimmt
+sich ein wenig. Je höher das Band, desto größer ihr Anteil an der Kapazität des
+Kreises: Auf 80 m dreht die Phase bei 1 V um 4,5°, auf 10 m um 23°. Beides
+gleicht die Vorverzerrung aus, so gut das eingemessene Modell stimmt. Was übrig
+bleibt, steht in der letzten Spalte der Tabelle. Leistung und Wirkungsgrad
+schwanken außerdem über das Band, weil der Schwingkreis nur auf einer Frequenz
+genau abgestimmt ist; die Tabelle nennt die Spannweite.
+
+### Kopplung am Tiefpass
+{: #kopplung-am-tiefpass}
+
+Eine Schaltendstufe erzeugt neben der Sendefrequenz auch deren Vielfache, die
+Oberwellen. Hinter dem Klasse-E-Netzwerk rechne ich vorsichtig mit −25 dBc für
+die zweite Oberwelle. An der Antenne erlaubt sind bei 5 W −50 dBc, mein Ziel
+sind −60 dBc. Den Rest erledigt je Band ein Tiefpass 7. Ordnung:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 330" role="img"
+         aria-label="Liniendiagramm: Durchlass der Sende-Tiefpässe über der Frequenz von 0,5 bis 200 Megahertz, logarithmisch, für 80, 40, 20 und 10 Meter. Jede Kurve ist bis knapp über ihr Band flach bei 0 dB und fällt dann steil ab. Auf der doppelten Frequenz liegt sie je nach Band mindestens 40,5 bis 48,4 dB tiefer, auf der dreifachen 69,8 bis 81 dB, markiert als Balken.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="38.0" y="16.0">80 m</text>
+        <line x1="85.0" y1="12.0" x2="107.0" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="113.0" y="16.0">40 m</text>
+        <line x1="159.9" y1="12.0" x2="181.9" y2="12.0" stroke="#333" stroke-width="2"/>
+        <text x="187.9" y="16.0">20 m</text>
+        <line x1="234.9" y1="12.0" x2="256.9" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="262.9" y="16.0">10 m</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">Durchlass in dB</text>
+        <rect x="217.0" y="52.0" width="7.0" height="222.0" fill="#f6e6da"/>
+        <rect x="275.8" y="52.0" width="2.4" height="222.0" fill="#f6e6da"/>
+        <rect x="334.5" y="52.0" width="2.1" height="222.0" fill="#f6e6da"/>
+        <rect x="393.3" y="52.0" width="5.0" height="222.0" fill="#f6e6da"/>
+        <line x1="52.0" y1="274.0" x2="560.0" y2="274.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="278.0" text-anchor="end">−140</text>
+        <line x1="52.0" y1="243.4" x2="560.0" y2="243.4" stroke="#e8e5e0"/>
+        <text x="45.0" y="247.4" text-anchor="end">−120</text>
+        <line x1="52.0" y1="212.8" x2="560.0" y2="212.8" stroke="#e8e5e0"/>
+        <text x="45.0" y="216.8" text-anchor="end">−100</text>
+        <line x1="52.0" y1="182.1" x2="560.0" y2="182.1" stroke="#e8e5e0"/>
+        <text x="45.0" y="186.1" text-anchor="end">−80</text>
+        <line x1="52.0" y1="151.5" x2="560.0" y2="151.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="155.5" text-anchor="end">−60</text>
+        <line x1="52.0" y1="120.9" x2="560.0" y2="120.9" stroke="#e8e5e0"/>
+        <text x="45.0" y="124.9" text-anchor="end">−40</text>
+        <line x1="52.0" y1="90.3" x2="560.0" y2="90.3" stroke="#e8e5e0"/>
+        <text x="45.0" y="94.3" text-anchor="end">−20</text>
+        <line x1="52.0" y1="59.7" x2="560.0" y2="59.7" stroke="#e8e5e0"/>
+        <text x="45.0" y="63.7" text-anchor="end">0</text>
+        <line x1="52.0" y1="52.0" x2="52.0" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="110.8" y1="52.0" x2="110.8" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="169.5" y1="52.0" x2="169.5" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="217.0" y1="52.0" x2="217.0" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="275.8" y1="52.0" x2="275.8" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="334.5" y1="52.0" x2="334.5" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="393.3" y1="52.0" x2="393.3" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="442.5" y1="52.0" x2="442.5" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="501.2" y1="52.0" x2="501.2" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="560.0" y1="52.0" x2="560.0" y2="274.0" stroke="#e8e5e0"/>
+        <path d="M52.0 59.8L53.8 59.8L55.6 59.8L57.5 59.8L59.3 59.8L61.1 59.8L62.9 59.8L64.7 59.8L66.6 59.8L68.4 59.8L70.2 59.8L72.0 59.8L73.8 59.8L75.7 59.8L77.5 59.8L79.3 59.8L81.1 59.8L83.0 59.8L84.8 59.8L86.6 59.8L88.4 59.8L90.2 59.8L92.1 59.8L93.9 59.8L95.7 59.8L97.5 59.8L99.3 59.8L101.2 59.8L103.0 59.8L104.8 59.9L106.6 59.9L108.4 59.9L110.3 59.9L112.1 59.9L113.9 59.9L115.7 59.9L117.5 59.9L119.4 59.9L121.2 59.9L123.0 59.9L124.8 59.9L126.7 59.9L128.5 59.9L130.3 59.9L132.1 59.9L133.9 59.9L135.8 59.8L137.6 59.8L139.4 59.8L141.2 59.8L143.0 59.8L144.9 59.8L146.7 59.8L148.5 59.8L150.3 59.8L152.1 59.8L154.0 59.8L155.8 59.8L157.6 59.8L159.4 59.8L161.2 59.8L163.1 59.8L164.9 59.8L166.7 59.8L168.5 59.8L170.4 59.8L172.2 59.8L174.0 59.8L175.8 59.8L177.6 59.8L179.5 59.8L181.3 59.9L183.1 59.9L184.9 59.9L186.7 59.9L188.6 59.9L190.4 59.9L192.2 59.9L194.0 59.9L195.8 60.0L197.7 60.0L199.5 60.0L201.3 60.0L203.1 60.0L204.9 60.0L206.8 60.0L208.6 60.0L210.4 60.0L212.2 60.0L214.1 60.0L215.9 60.0L217.7 60.0L219.5 60.1L221.3 60.1L223.2 60.1L225.0 60.2L226.8 60.2L228.6 60.2L230.4 60.3L232.3 60.2L234.1 60.3L235.9 60.5L237.7 61.0L239.5 62.1L241.4 64.0L243.2 66.7L245.0 69.9L246.8 73.4L248.6 77.0L250.5 80.5L252.3 84.0L254.1 87.4L255.9 90.6L257.7 93.8L259.6 96.9L261.4 99.9L263.2 102.8L265.0 105.7L266.9 108.5L268.7 111.3L270.5 114.0L272.3 116.7L274.1 119.3L276.0 121.9L277.8 124.5L279.6 127.0L281.4 129.5L283.2 132.0L285.1 134.4L286.9 136.9L288.7 139.3L290.5 141.7L292.3 144.0L294.2 146.4L296.0 148.7L297.8 151.1L299.6 153.4L301.4 155.7L303.3 158.0L305.1 160.3L306.9 162.5L308.7 164.8L310.6 167.1L312.4 169.3L314.2 171.5L316.0 173.8L317.8 176.0L319.7 178.2L321.5 180.5L323.3 182.7L325.1 184.9L326.9 187.1L328.8 189.3L330.6 191.5L332.4 193.7L334.2 195.9L336.0 198.1L337.9 200.3L339.7 202.5L341.5 204.7L343.3 206.9L345.1 209.1L347.0 211.4L348.8 213.6L350.6 215.8L352.4 218.0L354.3 220.2L356.1 222.5L357.9 224.7L359.7 226.9L361.5 229.2L363.4 231.4L365.2 233.7L367.0 235.9L368.8 238.2L370.6 240.5L372.5 242.8L374.3 245.1L376.1 247.4L377.9 249.7L379.7 252.0L381.6 254.4L383.4 256.8L385.2 259.1L387.0 261.5L388.8 263.9L390.7 266.4L392.5 268.8L394.3 271.3L396.1 273.8L396.3 274.0" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <line x1="275.8" y1="121.6" x2="282.7" y2="121.6" stroke="#8a8a85" stroke-width="4" stroke-opacity="0.6"/>
+        <line x1="310.1" y1="166.5" x2="317.1" y2="166.5" stroke="#8a8a85" stroke-width="4" stroke-opacity="0.6"/>
+        <line x1="334.5" y1="196.3" x2="341.5" y2="196.3" stroke="#8a8a85" stroke-width="4" stroke-opacity="0.6"/>
+        <line x1="353.4" y1="219.2" x2="360.4" y2="219.2" stroke="#8a8a85" stroke-width="4" stroke-opacity="0.6"/>
+        <path d="M52.0 59.7L53.8 59.7L55.6 59.7L57.5 59.7L59.3 59.7L61.1 59.7L62.9 59.7L64.7 59.7L66.6 59.7L68.4 59.7L70.2 59.7L72.0 59.7L73.8 59.7L75.7 59.7L77.5 59.7L79.3 59.7L81.1 59.7L83.0 59.7L84.8 59.7L86.6 59.7L88.4 59.7L90.2 59.7L92.1 59.7L93.9 59.7L95.7 59.7L97.5 59.7L99.3 59.8L101.2 59.8L103.0 59.8L104.8 59.8L106.6 59.8L108.4 59.8L110.3 59.8L112.1 59.8L113.9 59.8L115.7 59.8L117.5 59.8L119.4 59.8L121.2 59.8L123.0 59.8L124.8 59.8L126.7 59.8L128.5 59.8L130.3 59.8L132.1 59.8L133.9 59.8L135.8 59.8L137.6 59.8L139.4 59.8L141.2 59.8L143.0 59.8L144.9 59.8L146.7 59.8L148.5 59.8L150.3 59.8L152.1 59.9L154.0 59.9L155.8 59.9L157.6 59.9L159.4 59.9L161.2 59.9L163.1 59.9L164.9 59.9L166.7 59.9L168.5 59.9L170.4 59.9L172.2 59.9L174.0 59.9L175.8 59.9L177.6 59.9L179.5 59.9L181.3 59.9L183.1 59.8L184.9 59.8L186.7 59.8L188.6 59.8L190.4 59.8L192.2 59.8L194.0 59.8L195.8 59.8L197.7 59.8L199.5 59.8L201.3 59.8L203.1 59.8L204.9 59.8L206.8 59.8L208.6 59.8L210.4 59.8L212.2 59.8L214.1 59.8L215.9 59.8L217.7 59.8L219.5 59.8L221.3 59.8L223.2 59.8L225.0 59.8L226.8 59.8L228.6 59.8L230.4 59.8L232.3 59.9L234.1 59.9L235.9 59.9L237.7 59.9L239.5 59.9L241.4 59.9L243.2 60.0L245.0 60.0L246.8 60.0L248.6 60.0L250.5 60.0L252.3 60.0L254.1 60.0L255.9 60.0L257.7 60.0L259.6 59.9L261.4 59.9L263.2 59.9L265.0 59.9L266.9 59.9L268.7 59.9L270.5 60.0L272.3 60.0L274.1 60.0L276.0 60.1L277.8 60.1L279.6 60.2L281.4 60.2L283.2 60.2L285.1 60.2L286.9 60.2L288.7 60.6L290.5 61.5L292.3 63.2L294.2 65.8L296.0 69.1L297.8 72.7L299.6 76.4L301.4 80.1L303.3 83.7L305.1 87.2L306.9 90.5L308.7 93.8L310.6 97.0L312.4 100.1L314.2 103.1L316.0 106.0L317.8 108.9L319.7 111.7L321.5 114.5L323.3 117.2L325.1 119.9L326.9 122.5L328.8 125.1L330.6 127.7L332.4 130.2L334.2 132.8L336.0 135.3L337.9 137.7L339.7 140.2L341.5 142.6L343.3 145.0L345.1 147.4L347.0 149.8L348.8 152.2L350.6 154.5L352.4 156.9L354.3 159.2L356.1 161.6L357.9 163.9L359.7 166.2L361.5 168.5L363.4 170.8L365.2 173.1L367.0 175.4L368.8 177.7L370.6 180.0L372.5 182.3L374.3 184.6L376.1 186.8L377.9 189.1L379.7 191.4L381.6 193.7L383.4 196.0L385.2 198.3L387.0 200.6L388.8 202.9L390.7 205.2L392.5 207.5L394.3 209.8L396.1 212.1L397.9 214.4L399.8 216.8L401.6 219.1L403.4 221.5L405.2 223.8L407.1 226.2L408.9 228.6L410.7 231.0L412.5 233.4L414.3 235.9L416.2 238.3L418.0 240.8L419.8 243.3L421.6 245.8L423.4 248.3L425.3 250.8L427.1 253.4L428.9 256.0L430.7 258.7L432.5 261.3L434.4 264.0L436.2 266.8L438.0 269.5L439.8 272.3L440.9 274.0" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round"/>
+        <line x1="334.5" y1="133.2" x2="337.5" y2="133.2" stroke="#8a8a85" stroke-width="4" stroke-opacity="0.6"/>
+        <line x1="368.9" y1="177.8" x2="371.9" y2="177.8" stroke="#8a8a85" stroke-width="4" stroke-opacity="0.6"/>
+        <line x1="393.3" y1="208.5" x2="396.3" y2="208.5" stroke="#8a8a85" stroke-width="4" stroke-opacity="0.6"/>
+        <line x1="412.2" y1="233.0" x2="415.2" y2="233.0" stroke="#8a8a85" stroke-width="4" stroke-opacity="0.6"/>
+        <path d="M52.0 59.7L53.8 59.7L55.6 59.7L57.5 59.7L59.3 59.7L61.1 59.7L62.9 59.7L64.7 59.7L66.6 59.7L68.4 59.7L70.2 59.7L72.0 59.7L73.8 59.7L75.7 59.7L77.5 59.7L79.3 59.7L81.1 59.7L83.0 59.7L84.8 59.7L86.6 59.7L88.4 59.7L90.2 59.7L92.1 59.7L93.9 59.7L95.7 59.7L97.5 59.7L99.3 59.7L101.2 59.7L103.0 59.7L104.8 59.7L106.6 59.7L108.4 59.7L110.3 59.7L112.1 59.7L113.9 59.7L115.7 59.7L117.5 59.7L119.4 59.7L121.2 59.7L123.0 59.7L124.8 59.7L126.7 59.7L128.5 59.7L130.3 59.7L132.1 59.7L133.9 59.7L135.8 59.7L137.6 59.7L139.4 59.7L141.2 59.7L143.0 59.7L144.9 59.7L146.7 59.7L148.5 59.7L150.3 59.7L152.1 59.7L154.0 59.7L155.8 59.7L157.6 59.7L159.4 59.7L161.2 59.7L163.1 59.7L164.9 59.7L166.7 59.8L168.5 59.8L170.4 59.8L172.2 59.8L174.0 59.8L175.8 59.8L177.6 59.8L179.5 59.8L181.3 59.8L183.1 59.8L184.9 59.8L186.7 59.8L188.6 59.8L190.4 59.8L192.2 59.8L194.0 59.8L195.8 59.8L197.7 59.8L199.5 59.8L201.3 59.8L203.1 59.8L204.9 59.8L206.8 59.8L208.6 59.8L210.4 59.8L212.2 59.8L214.1 59.8L215.9 59.8L217.7 59.8L219.5 59.8L221.3 59.8L223.2 59.8L225.0 59.8L226.8 59.8L228.6 59.8L230.4 59.8L232.3 59.8L234.1 59.8L235.9 59.8L237.7 59.8L239.5 59.8L241.4 59.8L243.2 59.8L245.0 59.8L246.8 59.8L248.6 59.8L250.5 59.8L252.3 59.8L254.1 59.8L255.9 59.8L257.7 59.8L259.6 59.8L261.4 59.8L263.2 59.8L265.0 59.8L266.9 59.8L268.7 59.8L270.5 59.8L272.3 59.8L274.1 59.8L276.0 59.8L277.8 59.8L279.6 59.8L281.4 59.8L283.2 59.8L285.1 59.8L286.9 59.8L288.7 59.8L290.5 59.8L292.3 59.8L294.2 59.8L296.0 59.8L297.8 59.9L299.6 59.9L301.4 59.9L303.3 59.9L305.1 59.9L306.9 59.9L308.7 59.9L310.6 59.9L312.4 60.0L314.2 60.0L316.0 59.9L317.8 59.9L319.7 59.9L321.5 59.9L323.3 59.9L325.1 59.9L326.9 59.9L328.8 59.9L330.6 59.9L332.4 60.0L334.2 60.0L336.0 60.0L337.9 60.1L339.7 60.1L341.5 60.1L343.3 60.1L345.1 60.1L347.0 60.1L348.8 60.2L350.6 60.6L352.4 61.5L354.3 63.2L356.1 65.8L357.9 69.0L359.7 72.6L361.5 76.3L363.4 79.9L365.2 83.5L367.0 87.0L368.8 90.3L370.6 93.6L372.5 96.8L374.3 99.9L376.1 102.9L377.9 105.9L379.7 108.8L381.6 111.6L383.4 114.4L385.2 117.2L387.0 119.9L388.8 122.6L390.7 125.3L392.5 127.9L394.3 130.5L396.1 133.0L397.9 135.6L399.8 138.1L401.6 140.6L403.4 143.1L405.2 145.6L407.1 148.1L408.9 150.6L410.7 153.0L412.5 155.5L414.3 157.9L416.2 160.3L418.0 162.8L419.8 165.2L421.6 167.6L423.4 170.0L425.3 172.4L427.1 174.9L428.9 177.3L430.7 179.7L432.5 182.2L434.4 184.6L436.2 187.0L438.0 189.5L439.8 192.0L441.6 194.4L443.5 196.9L445.3 199.4L447.1 201.9L448.9 204.4L450.8 207.0L452.6 209.5L454.4 212.1L456.2 214.7L458.0 217.3L459.9 220.0L461.7 222.7L463.5 225.4L465.3 228.1L467.1 230.9L469.0 233.7L470.8 236.5L472.6 239.4L474.4 242.3L476.2 245.3L478.1 248.3L479.9 251.4L481.7 254.6L483.5 257.8L485.3 261.1L487.2 264.5L489.0 267.9L490.8 271.5L492.0 274.0" fill="none" stroke="#333" stroke-width="2.0" stroke-linejoin="round"/>
+        <line x1="393.3" y1="129.0" x2="396.3" y2="129.0" stroke="#333" stroke-width="4" stroke-opacity="0.6"/>
+        <line x1="427.7" y1="175.7" x2="430.7" y2="175.7" stroke="#333" stroke-width="4" stroke-opacity="0.6"/>
+        <line x1="452.1" y1="208.8" x2="455.1" y2="208.8" stroke="#333" stroke-width="4" stroke-opacity="0.6"/>
+        <line x1="471.0" y1="236.8" x2="474.0" y2="236.8" stroke="#333" stroke-width="4" stroke-opacity="0.6"/>
+        <path d="M52.0 59.7L53.8 59.7L55.6 59.7L57.5 59.7L59.3 59.7L61.1 59.7L62.9 59.7L64.7 59.7L66.6 59.7L68.4 59.7L70.2 59.7L72.0 59.7L73.8 59.7L75.7 59.7L77.5 59.7L79.3 59.7L81.1 59.7L83.0 59.7L84.8 59.7L86.6 59.7L88.4 59.7L90.2 59.7L92.1 59.7L93.9 59.7L95.7 59.7L97.5 59.7L99.3 59.7L101.2 59.7L103.0 59.7L104.8 59.7L106.6 59.7L108.4 59.7L110.3 59.7L112.1 59.7L113.9 59.7L115.7 59.7L117.5 59.7L119.4 59.7L121.2 59.7L123.0 59.7L124.8 59.7L126.7 59.7L128.5 59.7L130.3 59.7L132.1 59.7L133.9 59.7L135.8 59.7L137.6 59.7L139.4 59.7L141.2 59.7L143.0 59.7L144.9 59.7L146.7 59.7L148.5 59.7L150.3 59.7L152.1 59.7L154.0 59.7L155.8 59.7L157.6 59.7L159.4 59.7L161.2 59.7L163.1 59.7L164.9 59.7L166.7 59.7L168.5 59.7L170.4 59.7L172.2 59.7L174.0 59.7L175.8 59.7L177.6 59.7L179.5 59.7L181.3 59.7L183.1 59.7L184.9 59.7L186.7 59.7L188.6 59.7L190.4 59.7L192.2 59.7L194.0 59.7L195.8 59.7L197.7 59.7L199.5 59.7L201.3 59.7L203.1 59.7L204.9 59.7L206.8 59.7L208.6 59.7L210.4 59.7L212.2 59.7L214.1 59.7L215.9 59.7L217.7 59.7L219.5 59.7L221.3 59.7L223.2 59.7L225.0 59.7L226.8 59.8L228.6 59.8L230.4 59.8L232.3 59.8L234.1 59.8L235.9 59.8L237.7 59.8L239.5 59.8L241.4 59.8L243.2 59.8L245.0 59.8L246.8 59.8L248.6 59.8L250.5 59.8L252.3 59.8L254.1 59.8L255.9 59.8L257.7 59.8L259.6 59.8L261.4 59.8L263.2 59.8L265.0 59.8L266.9 59.8L268.7 59.8L270.5 59.8L272.3 59.8L274.1 59.8L276.0 59.8L277.8 59.8L279.6 59.8L281.4 59.8L283.2 59.8L285.1 59.8L286.9 59.8L288.7 59.8L290.5 59.8L292.3 59.8L294.2 59.8L296.0 59.8L297.8 59.8L299.6 59.8L301.4 59.8L303.3 59.8L305.1 59.8L306.9 59.8L308.7 59.8L310.6 59.8L312.4 59.8L314.2 59.8L316.0 59.8L317.8 59.8L319.7 59.8L321.5 59.8L323.3 59.8L325.1 59.8L326.9 59.8L328.8 59.8L330.6 59.8L332.4 59.8L334.2 59.8L336.0 59.8L337.9 59.8L339.7 59.8L341.5 59.8L343.3 59.8L345.1 59.8L347.0 59.8L348.8 59.8L350.6 59.8L352.4 59.8L354.3 59.8L356.1 59.8L357.9 59.9L359.7 59.9L361.5 59.9L363.4 59.9L365.2 59.9L367.0 59.9L368.8 59.9L370.6 59.9L372.5 59.9L374.3 59.9L376.1 59.9L377.9 59.9L379.7 59.9L381.6 59.9L383.4 59.9L385.2 59.9L387.0 59.9L388.8 59.9L390.7 60.0L392.5 60.0L394.3 60.0L396.1 60.0L397.9 60.1L399.8 60.1L401.6 60.1L403.4 60.2L405.2 60.4L407.1 61.0L408.9 62.2L410.7 64.1L412.5 66.8L414.3 70.1L416.2 73.6L418.0 77.2L419.8 80.8L421.6 84.3L423.4 87.7L425.3 91.1L427.1 94.3L428.9 97.5L430.7 100.7L432.5 103.7L434.4 106.7L436.2 109.7L438.0 112.5L439.8 115.4L441.6 118.2L443.5 121.0L445.3 123.8L447.1 126.5L448.9 129.2L450.8 131.9L452.6 134.6L454.4 137.2L456.2 139.9L458.0 142.5L459.9 145.1L461.7 147.8L463.5 150.4L465.3 153.0L467.1 155.6L469.0 158.2L470.8 160.8L472.6 163.4L474.4 166.1L476.2 168.7L478.1 171.3L479.9 174.0L481.7 176.6L483.5 179.3L485.3 182.0L487.2 184.7L489.0 187.5L490.8 190.2L492.6 193.0L494.5 195.8L496.3 198.7L498.1 201.6L499.9 204.5L501.7 207.5L503.6 210.5L505.4 213.5L507.2 216.6L509.0 219.8L510.8 223.0L512.7 226.3L514.5 229.7L516.3 233.1L518.1 236.7L519.9 240.3L521.8 244.1L523.6 247.9L525.4 252.0L527.2 256.2L529.0 260.5L530.9 265.1L532.7 269.9L534.2 274.0" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <line x1="452.1" y1="133.8" x2="457.1" y2="133.8" stroke="#b3541e" stroke-width="4" stroke-opacity="0.6"/>
+        <line x1="486.4" y1="183.7" x2="491.4" y2="183.7" stroke="#b3541e" stroke-width="4" stroke-opacity="0.6"/>
+        <line x1="510.8" y1="223.0" x2="515.8" y2="223.0" stroke="#b3541e" stroke-width="4" stroke-opacity="0.6"/>
+        <line x1="529.8" y1="262.3" x2="534.8" y2="262.3" stroke="#b3541e" stroke-width="4" stroke-opacity="0.6"/>
+        <text x="60.1" y="255.6" text-anchor="start" font-size="11">Balken: Oberwellen 2f bis 5f jedes Bandes</text>
+        <line x1="52.0" y1="274.0" x2="560.0" y2="274.0" stroke="#b8b5ae"/>
+        <line x1="52.0" y1="274.0" x2="52.0" y2="278.0" stroke="#b8b5ae"/>
+        <text x="52.0" y="291.0" text-anchor="middle">0,5</text>
+        <line x1="110.8" y1="274.0" x2="110.8" y2="278.0" stroke="#b8b5ae"/>
+        <text x="110.8" y="291.0" text-anchor="middle">1</text>
+        <line x1="169.5" y1="274.0" x2="169.5" y2="278.0" stroke="#b8b5ae"/>
+        <text x="169.5" y="291.0" text-anchor="middle">2</text>
+        <line x1="217.0" y1="274.0" x2="217.0" y2="278.0" stroke="#b8b5ae"/>
+        <text x="217.0" y="291.0" text-anchor="middle">3,5</text>
+        <line x1="275.8" y1="274.0" x2="275.8" y2="278.0" stroke="#b8b5ae"/>
+        <text x="275.8" y="291.0" text-anchor="middle">7</text>
+        <line x1="334.5" y1="274.0" x2="334.5" y2="278.0" stroke="#b8b5ae"/>
+        <text x="334.5" y="291.0" text-anchor="middle">14</text>
+        <line x1="393.3" y1="274.0" x2="393.3" y2="278.0" stroke="#b8b5ae"/>
+        <text x="393.3" y="291.0" text-anchor="middle">28</text>
+        <line x1="442.5" y1="274.0" x2="442.5" y2="278.0" stroke="#b8b5ae"/>
+        <text x="442.5" y="291.0" text-anchor="middle">50</text>
+        <line x1="501.2" y1="274.0" x2="501.2" y2="278.0" stroke="#b8b5ae"/>
+        <text x="501.2" y="291.0" text-anchor="middle">100</text>
+        <line x1="560.0" y1="274.0" x2="560.0" y2="278.0" stroke="#b8b5ae"/>
+        <text x="560.0" y="291.0" text-anchor="middle">200</text>
+        <text x="306.0" y="310.0" text-anchor="middle">Frequenz in MHz, logarithmisch</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Sende-Tiefpass jedes Bandes, allein an 50 Ω.</figcaption>
+</figure>
+
+Im eigenen Band, hinterlegt, kostet er 0,2 bis 0,3 dB. Die zweite Oberwelle
+dämpft er je nach Band um mindestens 40 bis 48 dB, die dritte um mindestens 70
+bis 81 dB. An der Antenne liegt die zweite Oberwelle damit bei −65 bis
+−73 dBc. Das gilt aber nur, wenn nichts am Tiefpass vorbei koppelt. Genau das
+tun die Relais: Ihre Kontakte für Eingang und Ausgang liegen dicht
+beieinander. Ich habe nachgerechnet, wie viel Kapazität vom Eingang zum Ausgang
+erlaubt ist.
 
 <figure class="abb">
   <div class="rahmen">
@@ -1841,6 +2265,73 @@ Auch die Ringkerne eines Filters dürfen sich kaum sehen: Der Kopplungsfaktor
 der beiden äußeren muss unter 0,015 bleiben. Stehend, mit dem mittleren quer
 dazwischen, kommen sie auf etwa 0,0001.
 
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 318" role="img"
+         aria-label="Liniendiagramm: zweite Oberwelle an der Antenne über dem Kopplungsfaktor zwischen den beiden äußeren Ringkernen eines Tiefpasses, von minus 0,05 bis plus 0,05, für 80, 40, 20 und 10 Meter. Ohne Kopplung liegen die Bänder bei −73,4 bis −65,5 dBc. Zu negativen Werten steigen alle Kurven an, 80 Meter überschreitet minus 60 dBc bei etwa minus 0,02. Zu positiven Werten fallen sie erst in ein tiefes Tal und steigen dann wieder. Hinterlegt ist die Vorgabe von höchstens 0,015, schmal in der Mitte der Bereich unter 0,001, den die stehenden Ringkerne erreichen.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="38.0" y="16.0">80 m</text>
+        <line x1="85.0" y1="12.0" x2="107.0" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="113.0" y="16.0">40 m</text>
+        <line x1="159.9" y1="12.0" x2="181.9" y2="12.0" stroke="#333" stroke-width="2"/>
+        <text x="187.9" y="16.0">20 m</text>
+        <line x1="234.9" y1="12.0" x2="256.9" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="262.9" y="16.0">10 m</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">2. Oberwelle an der Antenne in dBc</text>
+        <rect x="229.8" y="52.0" width="152.4" height="210.0" fill="#f6e6da"/>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="266.0" text-anchor="end">−100</text>
+        <line x1="52.0" y1="223.8" x2="560.0" y2="223.8" stroke="#e8e5e0"/>
+        <text x="45.0" y="227.8" text-anchor="end">−90</text>
+        <line x1="52.0" y1="185.6" x2="560.0" y2="185.6" stroke="#e8e5e0"/>
+        <text x="45.0" y="189.6" text-anchor="end">−80</text>
+        <line x1="52.0" y1="147.5" x2="560.0" y2="147.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="151.5" text-anchor="end">−70</text>
+        <line x1="52.0" y1="109.3" x2="560.0" y2="109.3" stroke="#e8e5e0"/>
+        <text x="45.0" y="113.3" text-anchor="end">−60</text>
+        <line x1="52.0" y1="71.1" x2="560.0" y2="71.1" stroke="#e8e5e0"/>
+        <text x="45.0" y="75.1" text-anchor="end">−50</text>
+        <line x1="102.8" y1="52.0" x2="102.8" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="204.4" y1="52.0" x2="204.4" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="306.0" y1="52.0" x2="306.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="407.6" y1="52.0" x2="407.6" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="509.2" y1="52.0" x2="509.2" y2="262.0" stroke="#e8e5e0"/>
+        <rect x="300.9" y="52.0" width="10.2" height="210.0" fill="#b8b5ae"/>
+        <text x="232.3" y="62.7" text-anchor="start" font-size="11">Vorgabe: |k| unter 0,015</text>
+        <text x="297.9" y="250.5" text-anchor="end" font-size="11">stehend: |k| unter 0,001</text>
+        <line x1="52.0" y1="109.3" x2="560.0" y2="109.3" stroke="#333" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="556.0" y="104.3" text-anchor="end" font-size="11">Ziel des Projekts: −60 dBc</text>
+        <line x1="52.0" y1="71.1" x2="560.0" y2="71.1" stroke="#8a8a85" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <text x="556.0" y="66.1" text-anchor="end" font-size="11">Grenzwert bei 5 W: −50 dBc</text>
+        <path d="M52.0 89.0L54.5 89.3L57.1 89.5L59.6 89.8L62.2 90.0L64.7 90.3L67.2 90.5L69.8 90.8L72.3 91.0L74.9 91.3L77.4 91.5L79.9 91.8L82.5 92.1L85.0 92.3L87.6 92.6L90.1 92.8L92.6 93.1L95.2 93.4L97.7 93.7L100.3 93.9L102.8 94.2L105.3 94.5L107.9 94.8L110.4 95.0L113.0 95.3L115.5 95.6L118.0 95.9L120.6 96.2L123.1 96.5L125.7 96.8L128.2 97.1L130.7 97.4L133.3 97.7L135.8 98.0L138.4 98.3L140.9 98.6L143.4 99.0L146.0 99.3L148.5 99.6L151.1 99.9L153.6 100.3L156.1 100.6L158.7 100.9L161.2 101.3L163.8 101.6L166.3 102.0L168.8 102.3L171.4 102.7L173.9 103.0L176.5 103.4L179.0 103.7L181.5 104.1L184.1 104.5L186.6 104.9L189.2 105.2L191.7 105.6L194.2 106.0L196.8 106.4L199.3 106.8L201.9 107.2L204.4 107.6L206.9 108.0L209.5 108.5L212.0 108.9L214.6 109.3L217.1 109.7L219.6 110.2L222.2 110.6L224.7 111.1L227.3 111.5L229.8 112.0L232.3 112.5L234.9 113.0L237.4 113.4L240.0 113.9L242.5 114.4L245.0 114.9L247.6 115.5L250.1 116.0L252.7 116.5L255.2 117.0L257.7 117.6L260.3 118.2L262.8 118.7L265.4 119.3L267.9 119.9L270.4 120.5L273.0 121.1L275.5 121.7L278.1 122.3L280.6 123.0L283.1 123.6L285.7 124.3L288.2 125.0L290.8 125.7L293.3 126.4L295.8 127.1L298.4 127.9L300.9 128.6L303.5 129.4L306.0 130.2L308.5 131.0L311.1 131.8L313.6 132.7L316.2 133.6L318.7 134.5L321.2 135.4L323.8 136.4L326.3 137.4L328.9 138.4L331.4 139.4L333.9 140.5L336.5 141.6L339.0 142.8L341.6 144.0L344.1 145.2L346.6 146.5L349.2 147.8L351.7 149.2L354.3 150.7L356.8 152.2L359.3 153.8L361.9 155.5L364.4 157.3L367.0 159.1L369.5 161.1L372.0 163.2L374.6 165.5L377.1 167.9L379.7 170.5L382.2 173.3L384.7 176.4L387.3 179.8L389.8 183.6L392.4 187.9L394.9 192.8L397.4 196.4L400.0 192.4L402.5 188.9L405.1 185.7L407.6 182.8L410.1 180.1L412.7 177.7L415.2 175.4L417.8 173.2L420.3 171.2L422.8 169.3L425.4 167.5L427.9 165.8L430.5 164.1L433.0 162.6L435.5 161.1L438.1 159.7L440.6 158.3L443.2 157.0L445.7 155.8L448.2 154.5L450.8 153.4L453.3 152.2L455.9 151.2L458.4 150.1L460.9 149.1L463.5 148.1L466.0 147.1L468.6 146.1L471.1 145.1L473.6 144.2L476.2 143.2L478.7 142.3L481.3 141.4L483.8 140.5L486.3 139.6L488.9 138.7L491.4 137.8L494.0 137.0L496.5 136.2L499.0 135.3L501.6 134.5L504.1 133.7L506.7 132.9L509.2 132.1L511.7 131.3L514.3 130.5L516.8 129.8L519.4 129.0L521.9 128.2L524.4 127.5L527.0 126.7L529.5 126.0L532.1 125.3L534.6 124.6L537.1 124.0L539.7 123.3L542.2 122.6L544.8 122.0L547.3 121.4L549.8 120.8L552.4 120.2L554.9 119.6L557.5 119.0L560.0 118.4" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <path d="M52.0 107.1L54.5 107.3L57.1 107.6L59.6 107.9L62.2 108.1L64.7 108.4L67.2 108.7L69.8 109.0L72.3 109.2L74.9 109.5L77.4 109.8L79.9 110.1L82.5 110.4L85.0 110.7L87.6 111.0L90.1 111.3L92.6 111.6L95.2 111.9L97.7 112.2L100.3 112.5L102.8 112.8L105.3 113.1L107.9 113.5L110.4 113.8L113.0 114.1L115.5 114.4L118.0 114.8L120.6 115.1L123.1 115.4L125.7 115.8L128.2 116.1L130.7 116.5L133.3 116.8L135.8 117.2L138.4 117.5L140.9 117.9L143.4 118.3L146.0 118.6L148.5 119.0L151.1 119.4L153.6 119.8L156.1 120.2L158.7 120.6L161.2 121.0L163.8 121.4L166.3 121.8L168.8 122.2L171.4 122.6L173.9 123.0L176.5 123.4L179.0 123.9L181.5 124.3L184.1 124.8L186.6 125.2L189.2 125.7L191.7 126.1L194.2 126.6L196.8 127.1L199.3 127.5L201.9 128.0L204.4 128.5L206.9 129.0L209.5 129.5L212.0 130.1L214.6 130.6L217.1 131.1L219.6 131.7L222.2 132.2L224.7 132.8L227.3 133.4L229.8 133.9L232.3 134.5L234.9 135.1L237.4 135.8L240.0 136.4L242.5 137.0L245.0 137.7L247.6 138.3L250.1 139.0L252.7 139.7L255.2 140.4L257.7 141.1L260.3 141.9L262.8 142.6L265.4 143.4L267.9 144.2L270.4 145.0L273.0 145.8L275.5 146.7L278.1 147.5L280.6 148.4L283.1 149.3L285.7 150.3L288.2 151.3L290.8 152.3L293.3 153.3L295.8 154.4L298.4 155.5L300.9 156.6L303.5 157.8L306.0 159.0L308.5 160.3L311.1 161.6L313.6 163.0L316.2 164.4L318.7 165.9L321.2 167.5L323.8 169.1L326.3 170.8L328.9 172.7L331.4 174.6L333.9 176.7L336.5 178.9L339.0 181.2L341.6 183.7L344.1 186.5L346.6 189.4L349.2 192.7L351.7 196.3L354.3 200.4L356.8 205.1L359.3 210.5L361.9 216.9L364.4 224.9L367.0 235.5L369.5 251.1L372.0 239.4L374.6 228.8L377.1 220.7L379.7 214.3L382.2 208.9L384.7 204.2L387.3 200.1L389.8 196.5L392.4 193.2L394.9 190.2L397.4 187.5L400.0 185.0L402.5 182.6L405.1 180.4L407.6 178.4L410.1 176.5L412.7 174.6L415.2 172.9L417.8 171.2L420.3 169.7L422.8 168.2L425.4 166.7L427.9 165.4L430.5 164.0L433.0 162.8L435.5 161.6L438.1 160.4L440.6 159.2L443.2 158.0L445.7 156.9L448.2 155.8L450.8 154.7L453.3 153.6L455.9 152.5L458.4 151.5L460.9 150.6L463.5 149.6L466.0 148.7L468.6 147.8L471.1 146.9L473.6 146.0L476.2 145.2L478.7 144.4L481.3 143.6L483.8 142.8L486.3 142.1L488.9 141.3L491.4 140.6L494.0 139.9L496.5 139.2L499.0 138.5L501.6 137.9L504.1 137.2L506.7 136.6L509.2 135.9L511.7 135.3L514.3 134.7L516.8 134.1L519.4 133.5L521.9 133.0L524.4 132.4L527.0 131.8L529.5 131.3L532.1 130.7L534.6 130.2L537.1 129.7L539.7 129.2L542.2 128.7L544.8 128.2L547.3 127.7L549.8 127.2L552.4 126.7L554.9 126.3L557.5 125.8L560.0 125.3" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round"/>
+        <path d="M52.0 99.6L54.5 99.9L57.1 100.2L59.6 100.4L62.2 100.7L64.7 101.0L67.2 101.2L69.8 101.5L72.3 101.8L74.9 102.1L77.4 102.3L79.9 102.6L82.5 102.9L85.0 103.2L87.6 103.5L90.1 103.8L92.6 104.1L95.2 104.4L97.7 104.7L100.3 105.0L102.8 105.3L105.3 105.6L107.9 105.9L110.4 106.2L113.0 106.5L115.5 106.8L118.0 107.2L120.6 107.5L123.1 107.8L125.7 108.1L128.2 108.5L130.7 108.8L133.3 109.1L135.8 109.5L138.4 109.8L140.9 110.2L143.4 110.5L146.0 110.9L148.5 111.3L151.1 111.6L153.6 112.0L156.1 112.4L158.7 112.8L161.2 113.1L163.8 113.5L166.3 113.9L168.8 114.3L171.4 114.7L173.9 115.1L176.5 115.5L179.0 115.9L181.5 116.4L184.1 116.8L186.6 117.2L189.2 117.7L191.7 118.1L194.2 118.5L196.8 119.0L199.3 119.5L201.9 119.9L204.4 120.4L206.9 120.9L209.5 121.4L212.0 121.9L214.6 122.4L217.1 122.9L219.6 123.4L222.2 123.9L224.7 124.5L227.3 125.0L229.8 125.5L232.3 126.1L234.9 126.7L237.4 127.3L240.0 127.9L242.5 128.5L245.0 129.1L247.6 129.7L250.1 130.3L252.7 131.0L255.2 131.6L257.7 132.3L260.3 133.0L262.8 133.7L265.4 134.4L267.9 135.1L270.4 135.9L273.0 136.7L275.5 137.4L278.1 138.2L280.6 139.1L283.1 139.9L285.7 140.8L288.2 141.7L290.8 142.6L293.3 143.5L295.8 144.5L298.4 145.5L300.9 146.5L303.5 147.6L306.0 148.7L308.5 149.8L311.1 151.0L313.6 152.2L316.2 153.4L318.7 154.7L321.2 156.1L323.8 157.5L326.3 159.0L328.9 160.6L331.4 162.2L333.9 163.9L336.5 165.7L339.0 167.6L341.6 169.7L344.1 171.8L346.6 174.1L349.2 176.6L351.7 179.3L354.3 182.2L356.8 185.4L359.3 189.0L361.9 192.9L364.4 197.4L367.0 202.7L369.5 208.8L372.0 216.5L374.6 226.3L377.1 240.4L379.7 233.7L382.2 222.8L384.7 214.5L387.3 207.9L389.8 202.4L392.4 197.7L394.9 193.6L397.4 189.9L400.0 186.6L402.5 183.6L405.1 180.9L407.6 178.3L410.1 175.9L412.7 173.7L415.2 171.7L417.8 169.7L420.3 167.9L422.8 166.1L425.4 164.5L427.9 162.9L430.5 161.4L433.0 160.0L435.5 158.6L438.1 157.3L440.6 156.0L443.2 154.8L445.7 153.6L448.2 152.4L450.8 151.3L453.3 150.3L455.9 149.2L458.4 148.2L460.9 147.2L463.5 146.2L466.0 145.2L468.6 144.2L471.1 143.3L473.6 142.3L476.2 141.4L478.7 140.5L481.3 139.7L483.8 138.8L486.3 138.0L488.9 137.2L491.4 136.4L494.0 135.7L496.5 134.9L499.0 134.2L501.6 133.5L504.1 132.8L506.7 132.1L509.2 131.4L511.7 130.8L514.3 130.1L516.8 129.5L519.4 128.9L521.9 128.3L524.4 127.7L527.0 127.1L529.5 126.5L532.1 126.0L534.6 125.4L537.1 124.8L539.7 124.3L542.2 123.8L544.8 123.3L547.3 122.7L549.8 122.2L552.4 121.7L554.9 121.2L557.5 120.8L560.0 120.3" fill="none" stroke="#333" stroke-width="2.0" stroke-linejoin="round"/>
+        <path d="M52.0 103.8L54.5 104.1L57.1 104.4L59.6 104.7L62.2 105.0L64.7 105.2L67.2 105.5L69.8 105.8L72.3 106.1L74.9 106.4L77.4 106.7L79.9 107.0L82.5 107.3L85.0 107.6L87.6 107.9L90.1 108.2L92.6 108.5L95.2 108.9L97.7 109.2L100.3 109.5L102.8 109.8L105.3 110.2L107.9 110.5L110.4 110.8L113.0 111.2L115.5 111.5L118.0 111.9L120.6 112.2L123.1 112.6L125.7 112.9L128.2 113.3L130.7 113.6L133.3 114.0L135.8 114.4L138.4 114.8L140.9 115.1L143.4 115.5L146.0 115.9L148.5 116.3L151.1 116.7L153.6 117.1L156.1 117.5L158.7 117.9L161.2 118.4L163.8 118.8L166.3 119.2L168.8 119.6L171.4 120.1L173.9 120.5L176.5 121.0L179.0 121.4L181.5 121.9L184.1 122.4L186.6 122.9L189.2 123.3L191.7 123.8L194.2 124.3L196.8 124.8L199.3 125.4L201.9 125.9L204.4 126.4L206.9 127.0L209.5 127.5L212.0 128.1L214.6 128.6L217.1 129.2L219.6 129.8L222.2 130.4L224.7 131.0L227.3 131.6L229.8 132.2L232.3 132.9L234.9 133.5L237.4 134.2L240.0 134.9L242.5 135.6L245.0 136.3L247.6 137.0L250.1 137.8L252.7 138.5L255.2 139.3L257.7 140.1L260.3 140.9L262.8 141.8L265.4 142.6L267.9 143.5L270.4 144.4L273.0 145.3L275.5 146.3L278.1 147.3L280.6 148.3L283.1 149.3L285.7 150.4L288.2 151.5L290.8 152.7L293.3 153.9L295.8 155.1L298.4 156.4L300.9 157.8L303.5 159.2L306.0 160.6L308.5 162.2L311.1 163.8L313.6 165.4L316.2 167.2L318.7 169.1L321.2 171.1L323.8 173.2L326.3 175.4L328.9 177.9L331.4 180.5L333.9 183.3L336.5 186.4L339.0 189.8L341.6 193.6L344.1 197.9L346.6 202.9L349.2 208.7L351.7 215.8L354.3 224.7L356.8 228.1L359.3 220.2L361.9 213.7L364.4 208.4L367.0 203.7L369.5 199.7L372.0 196.1L374.6 192.8L377.1 189.8L379.7 187.1L382.2 184.6L384.7 182.3L387.3 180.1L389.8 178.0L392.4 176.1L394.9 174.3L397.4 172.5L400.0 170.9L402.5 169.3L405.1 167.8L407.6 166.3L410.1 164.9L412.7 163.5L415.2 162.1L417.8 160.7L420.3 159.4L422.8 158.1L425.4 156.9L427.9 155.6L430.5 154.4L433.0 153.2L435.5 152.0L438.1 150.9L440.6 149.8L443.2 148.7L445.7 147.7L448.2 146.7L450.8 145.7L453.3 144.8L455.9 143.9L458.4 143.0L460.9 142.1L463.5 141.3L466.0 140.5L468.6 139.6L471.1 138.9L473.6 138.1L476.2 137.3L478.7 136.6L481.3 135.9L483.8 135.2L486.3 134.5L488.9 133.8L491.4 133.2L494.0 132.5L496.5 131.9L499.0 131.3L501.6 130.6L504.1 130.0L506.7 129.5L509.2 128.9L511.7 128.3L514.3 127.7L516.8 127.2L519.4 126.6L521.9 126.1L524.4 125.6L527.0 125.1L529.5 124.6L532.1 124.1L534.6 123.6L537.1 123.1L539.7 122.6L542.2 122.1L544.8 121.7L547.3 121.2L549.8 120.7L552.4 120.3L554.9 119.8L557.5 119.4L560.0 119.0" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#b8b5ae"/>
+        <line x1="102.8" y1="262.0" x2="102.8" y2="266.0" stroke="#b8b5ae"/>
+        <text x="102.8" y="279.0" text-anchor="middle">−0,04</text>
+        <line x1="204.4" y1="262.0" x2="204.4" y2="266.0" stroke="#b8b5ae"/>
+        <text x="204.4" y="279.0" text-anchor="middle">−0,02</text>
+        <line x1="306.0" y1="262.0" x2="306.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="306.0" y="279.0" text-anchor="middle">0,00</text>
+        <line x1="407.6" y1="262.0" x2="407.6" y2="266.0" stroke="#b8b5ae"/>
+        <text x="407.6" y="279.0" text-anchor="middle">0,02</text>
+        <line x1="509.2" y1="262.0" x2="509.2" y2="266.0" stroke="#b8b5ae"/>
+        <text x="509.2" y="279.0" text-anchor="middle">0,04</text>
+        <text x="306.0" y="298.0" text-anchor="middle">Kopplungsfaktor k der beiden äußeren Ringkerne (Vorzeichen: Wickelsinn)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Kopplung zwischen den äußeren Ringkernen eines Tiefpasses.</figcaption>
+</figure>
+
+Der Kopplungsfaktor k sagt, welcher Teil des Magnetfelds der einen Spule auch
+die andere durchsetzt, sein Vorzeichen hängt vom Wickelsinn ab. In der einen
+Richtung wird es schnell schlechter: Auf 80 m verfehlt die zweite Oberwelle ab
+k = −0,019 das Ziel. In der anderen liegt erst ein Tal, wieder eine zufällige
+Auslöschung.
+
 Beim Sende-Empfangs-Relais (Stelle 9) liegt der Abgriff für die
 Selbstkalibrierung 65 dB unter der Antennenleitung, nicht 60 dB. Das Relais
 selbst lässt das Sendesignal je nach Band 1,5 bis 8 dB unter diesem Abgriff
@@ -1848,10 +2339,217 @@ zum Empfänger durch. Das stört nicht: Diese Kopplung ist linear und bleibt
 während des Sendens gleich, die Kalibrierung rechnet sie heraus.
 
 ### Kühlkörper? Nein
+{: #kuehlkoerper}
 
 Die drei BS170 sitzen ohne Kühlkörper auf der Platine. Ob das reicht, habe ich
 für jedes Band durchgerechnet, an 50 Ω und an Fehlanpassung bis SWR 3, mit
 Dauerträger und heißem Transistor.
+
+Fehlanpassung heißt: Die Antenne hat nicht genau 50 Ω, und ein Teil der
+Leistung läuft zurück, bei SWR 2 sind es 11 %. Die Endstufe sieht dann eine
+andere Last, ihr Schwingkreis arbeitet nicht mehr sauber in Klasse E. Was
+passiert, hängt davon ab, mit welcher Phase die Reflexion ankommt, also auch
+von der Länge des Kabels:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 318" role="img"
+         aria-label="Liniendiagramm: Spitze der Drainspannung bei 11 Volt und SWR 2 über der Phase der Reflexion von 0 bis 360 Grad, in der Mitte jedes Bandes. Alle Kurven bilden einen Bogen mit dem Maximum zwischen 120 und 210 Grad: 80 Meter 28,9 bis 53,4 Volt, 40 Meter 36,4 bis 58,9, 20 Meter 31,6 bis 55, 10 Meter 30,9 bis 59,2 Volt. Markiert sind die 60 Volt, die der BS170 verträgt, und die Grenze der Firmware bei 54 Volt.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="38.0" y="16.0">80 m</text>
+        <line x1="85.0" y1="12.0" x2="107.0" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="113.0" y="16.0">40 m</text>
+        <line x1="159.9" y1="12.0" x2="181.9" y2="12.0" stroke="#333" stroke-width="2"/>
+        <text x="187.9" y="16.0">20 m</text>
+        <line x1="234.9" y1="12.0" x2="256.9" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="262.9" y="16.0">10 m</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">Drainspitze in V, bei 11 V und SWR 2</text>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="266.0" text-anchor="end">25</text>
+        <line x1="52.0" y1="209.5" x2="560.0" y2="209.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="213.5" text-anchor="end">35</text>
+        <line x1="52.0" y1="157.0" x2="560.0" y2="157.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="161.0" text-anchor="end">45</text>
+        <line x1="52.0" y1="104.5" x2="560.0" y2="104.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="108.5" text-anchor="end">55</text>
+        <line x1="52.0" y1="52.0" x2="560.0" y2="52.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="56.0" text-anchor="end">65</text>
+        <line x1="52.0" y1="52.0" x2="52.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="136.7" y1="52.0" x2="136.7" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="221.3" y1="52.0" x2="221.3" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="306.0" y1="52.0" x2="306.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="390.7" y1="52.0" x2="390.7" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="475.3" y1="52.0" x2="475.3" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="560.0" y1="52.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="52.0" y1="78.2" x2="560.0" y2="78.2" stroke="#333" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="556.0" y="73.2" text-anchor="end" font-size="11">Grenze des BS170: 60 V</text>
+        <line x1="52.0" y1="109.8" x2="560.0" y2="109.8" stroke="#8a8a85" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <text x="210.0" y="104.8" text-anchor="end" font-size="11">Grenze der Firmware: 54 V</text>
+        <path d="M52.0 190.6L94.3 156.7L136.7 135.6L179.0 120.5L221.3 112.7L263.7 119.3L306.0 146.8L348.3 189.5L390.7 197.8L433.0 216.4L475.3 241.7L517.7 221.8L560.0 190.6" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <circle cx="52.0" cy="190.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="94.3" cy="156.7" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="136.7" cy="135.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="179.0" cy="120.5" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="221.3" cy="112.7" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="263.7" cy="119.3" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.0" cy="146.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="348.3" cy="189.5" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="390.7" cy="197.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="433.0" cy="216.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="475.3" cy="241.7" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="517.7" cy="221.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="190.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M52.0 202.1L94.3 181.7L136.7 149.8L179.0 128.9L221.3 112.9L263.7 100.0L306.0 90.0L348.3 84.2L390.7 89.6L433.0 117.9L475.3 161.2L517.7 196.0L560.0 202.1" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="202.1" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="94.3" cy="181.7" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="136.7" cy="149.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="179.0" cy="128.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="221.3" cy="112.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="263.7" cy="100.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.0" cy="90.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="348.3" cy="84.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="390.7" cy="89.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="433.0" cy="117.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="475.3" cy="161.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="517.7" cy="196.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="202.1" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M52.0 199.2L94.3 170.3L136.7 146.2L179.0 128.4L221.3 114.6L263.7 105.3L306.0 104.6L348.3 124.7L390.7 170.5L433.0 210.1L475.3 227.1L517.7 220.6L560.0 199.2" fill="none" stroke="#333" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="199.2" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="94.3" cy="170.3" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="136.7" cy="146.2" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="179.0" cy="128.4" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="221.3" cy="114.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="263.7" cy="105.3" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.0" cy="104.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="348.3" cy="124.7" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="390.7" cy="170.5" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="433.0" cy="210.1" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="475.3" cy="227.1" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="517.7" cy="220.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="199.2" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <path d="M52.0 212.0L94.3 183.8L136.7 150.5L179.0 121.0L221.3 100.3L263.7 86.4L306.0 82.4L348.3 99.9L390.7 151.3L433.0 202.0L475.3 215.3L517.7 231.2L560.0 212.0" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="212.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="94.3" cy="183.8" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="136.7" cy="150.5" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="179.0" cy="121.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="221.3" cy="100.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="263.7" cy="86.4" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.0" cy="82.4" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="348.3" cy="99.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="390.7" cy="151.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="433.0" cy="202.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="475.3" cy="215.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="517.7" cy="231.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="212.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#b8b5ae"/>
+        <line x1="52.0" y1="262.0" x2="52.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="52.0" y="279.0" text-anchor="middle">0</text>
+        <line x1="136.7" y1="262.0" x2="136.7" y2="266.0" stroke="#b8b5ae"/>
+        <text x="136.7" y="279.0" text-anchor="middle">60</text>
+        <line x1="221.3" y1="262.0" x2="221.3" y2="266.0" stroke="#b8b5ae"/>
+        <text x="221.3" y="279.0" text-anchor="middle">120</text>
+        <line x1="306.0" y1="262.0" x2="306.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="306.0" y="279.0" text-anchor="middle">180</text>
+        <line x1="390.7" y1="262.0" x2="390.7" y2="266.0" stroke="#b8b5ae"/>
+        <text x="390.7" y="279.0" text-anchor="middle">240</text>
+        <line x1="475.3" y1="262.0" x2="475.3" y2="266.0" stroke="#b8b5ae"/>
+        <text x="475.3" y="279.0" text-anchor="middle">300</text>
+        <line x1="560.0" y1="262.0" x2="560.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="560.0" y="279.0" text-anchor="middle">360</text>
+        <text x="306.0" y="298.0" text-anchor="middle">Phase der Reflexion in Grad</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Drainspitze bei SWR 2, je nach Phase der Reflexion.</figcaption>
+</figure>
+
+Je nach Phase liegt die Spitze der Drainspannung zwischen 29 und 59 V, der
+BS170 verträgt 60 V. Für die Firmware zählt der ungünstigste Fall über alle
+Phasen und das ganze Band:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 318" role="img"
+         aria-label="Liniendiagramm: höchste Spitze der Drainspannung bei 11 Volt über dem SWR von 1 bis 3, über alle Phasen und Frequenzen des Bandes. An 50 Ohm liegen 80 Meter bei 45,6, 20 Meter bei 46,4, 10 Meter bei 48,3 und 40 Meter bei 51,3 Volt. Mit dem SWR steigen alle an, bei SWR 3 auf 57,7 bis 64,5 Volt. Die Grenze der Firmware von 54 Volt kreuzen sie bei SWR 1,3 (40 Meter), 1,4 (10 Meter), 1,8 (20 Meter) und 2,0 (80 Meter).">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="38.0" y="16.0">80 m</text>
+        <line x1="85.0" y1="12.0" x2="107.0" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="113.0" y="16.0">40 m</text>
+        <line x1="159.9" y1="12.0" x2="181.9" y2="12.0" stroke="#333" stroke-width="2"/>
+        <text x="187.9" y="16.0">20 m</text>
+        <line x1="234.9" y1="12.0" x2="256.9" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="262.9" y="16.0">10 m</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">Drainspitze in V, ungünstigste Phase, bei 11 V</text>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="266.0" text-anchor="end">40</text>
+        <line x1="52.0" y1="221.6" x2="560.0" y2="221.6" stroke="#e8e5e0"/>
+        <text x="45.0" y="225.6" text-anchor="end">45</text>
+        <line x1="52.0" y1="181.2" x2="560.0" y2="181.2" stroke="#e8e5e0"/>
+        <text x="45.0" y="185.2" text-anchor="end">50</text>
+        <line x1="52.0" y1="140.8" x2="560.0" y2="140.8" stroke="#e8e5e0"/>
+        <text x="45.0" y="144.8" text-anchor="end">55</text>
+        <line x1="52.0" y1="100.5" x2="560.0" y2="100.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="104.5" text-anchor="end">60</text>
+        <line x1="52.0" y1="60.1" x2="560.0" y2="60.1" stroke="#e8e5e0"/>
+        <text x="45.0" y="64.1" text-anchor="end">65</text>
+        <line x1="52.0" y1="52.0" x2="52.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="115.5" y1="52.0" x2="115.5" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="179.0" y1="52.0" x2="179.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="306.0" y1="52.0" x2="306.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="433.0" y1="52.0" x2="433.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="560.0" y1="52.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="52.0" y1="100.5" x2="560.0" y2="100.5" stroke="#333" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="209.5" y="95.5" text-anchor="end" font-size="11">Grenze des BS170: 60 V</text>
+        <line x1="52.0" y1="148.9" x2="560.0" y2="148.9" stroke="#8a8a85" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <text x="556.0" y="162.9" text-anchor="end" font-size="11">Grenze der Firmware: 54 V</text>
+        <path d="M52.0 216.8L115.5 190.9L179.0 173.2L306.0 148.9L560.0 119.0" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <circle cx="52.0" cy="216.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="115.5" cy="190.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="179.0" cy="173.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.0" cy="148.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="119.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M52.0 170.7L115.5 150.5L179.0 133.6L306.0 108.5L560.0 75.4" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="170.7" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="115.5" cy="150.5" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="179.0" cy="133.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.0" cy="108.5" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="75.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M52.0 210.3L115.5 184.5L179.0 165.9L306.0 139.2L560.0 103.7" fill="none" stroke="#333" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="210.3" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="115.5" cy="184.5" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="179.0" cy="165.9" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.0" cy="139.2" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="103.7" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <path d="M52.0 195.0L115.5 161.8L179.0 139.2L306.0 106.9L560.0 64.1" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="195.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="115.5" cy="161.8" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="179.0" cy="139.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.0" cy="106.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="64.1" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#b8b5ae"/>
+        <line x1="52.0" y1="262.0" x2="52.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="52.0" y="279.0" text-anchor="middle">1</text>
+        <line x1="115.5" y1="262.0" x2="115.5" y2="266.0" stroke="#b8b5ae"/>
+        <text x="115.5" y="279.0" text-anchor="middle">1,25</text>
+        <line x1="179.0" y1="262.0" x2="179.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="179.0" y="279.0" text-anchor="middle">1,5</text>
+        <line x1="306.0" y1="262.0" x2="306.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="306.0" y="279.0" text-anchor="middle">2</text>
+        <line x1="433.0" y1="262.0" x2="433.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="433.0" y="279.0" text-anchor="middle">2,5</text>
+        <line x1="560.0" y1="262.0" x2="560.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="560.0" y="279.0" text-anchor="middle">3</text>
+        <text x="306.0" y="298.0" text-anchor="middle">SWR</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Höchste Drainspitze über dem SWR.</figcaption>
+</figure>
+
+An 50 Ω bleiben alle Bänder unter 52 V. Wo eine Kurve die 54-V-Linie kreuzt,
+muss die Firmware die Versorgung zurücknehmen. Dann die Wärme:
 
 <figure class="abb">
   <div class="rahmen">
@@ -1954,7 +2652,145 @@ Dafür bekommt die Firmware zwei Grenzen:
 
 Ein Temperatursensor direkt an den Transistoren passt zusätzlich auf.
 
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 318" role="img"
+         aria-label="Zwei Liniendiagramme nebeneinander: die höchste Versorgungsspannung, die die Firmware über dem SWR von 1 bis 3 erlaubt, für 80, 40, 20 und 10 Meter. Links die Grenze für die Spannung, die immer gilt: 11 Volt bis SWR 1,25 auf allen Bändern, bei SWR 3 noch 9,2 bis 10,3 Volt. Rechts die Grenze für die Wärme bei langen Trägern: Sie sinkt früher, bei SWR 2 auf 7,5 bis 8,7 Volt, bei SWR 3 auf 6 bis 6,8 Volt.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="38.0" y="16.0">80 m</text>
+        <line x1="85.0" y1="12.0" x2="107.0" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="113.0" y="16.0">40 m</text>
+        <line x1="159.9" y1="12.0" x2="181.9" y2="12.0" stroke="#333" stroke-width="2"/>
+        <text x="187.9" y="16.0">20 m</text>
+        <line x1="234.9" y1="12.0" x2="256.9" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="262.9" y="16.0">10 m</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">erlaubte Versorgung V_ENV in V</text>
+        <text x="52.0" y="64.0" font-size="12" fill="#333">Spannung: gilt immer</text>
+        <line x1="52.0" y1="262.0" x2="290.0" y2="262.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="266.0" text-anchor="end">5</text>
+        <line x1="52.0" y1="232.8" x2="290.0" y2="232.8" stroke="#e8e5e0"/>
+        <text x="45.0" y="236.8" text-anchor="end">6</text>
+        <line x1="52.0" y1="203.5" x2="290.0" y2="203.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="207.5" text-anchor="end">7</text>
+        <line x1="52.0" y1="174.3" x2="290.0" y2="174.3" stroke="#e8e5e0"/>
+        <text x="45.0" y="178.3" text-anchor="end">8</text>
+        <line x1="52.0" y1="145.1" x2="290.0" y2="145.1" stroke="#e8e5e0"/>
+        <text x="45.0" y="149.1" text-anchor="end">9</text>
+        <line x1="52.0" y1="115.8" x2="290.0" y2="115.8" stroke="#e8e5e0"/>
+        <text x="45.0" y="119.8" text-anchor="end">10</text>
+        <line x1="52.0" y1="86.6" x2="290.0" y2="86.6" stroke="#e8e5e0"/>
+        <text x="45.0" y="90.6" text-anchor="end">11</text>
+        <line x1="52.0" y1="72.0" x2="52.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="111.5" y1="72.0" x2="111.5" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="171.0" y1="72.0" x2="171.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="230.5" y1="72.0" x2="230.5" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="290.0" y1="72.0" x2="290.0" y2="262.0" stroke="#e8e5e0"/>
+        <path d="M52.0 86.6L81.8 86.6L111.5 86.6L171.0 86.6L290.0 107.4" fill="none" stroke="#8a8a85" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <circle cx="52.0" cy="86.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="81.8" cy="86.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="111.5" cy="86.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="171.0" cy="86.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="290.0" cy="107.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M52.0 86.6L81.8 86.6L111.5 97.7L171.0 113.8L290.0 133.1" fill="none" stroke="#8a8a85" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="86.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="81.8" cy="86.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="111.5" cy="97.7" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="171.0" cy="113.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="290.0" cy="133.1" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M52.0 86.6L81.8 86.6L111.5 86.6L171.0 93.3L290.0 116.7" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="86.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="81.8" cy="86.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="111.5" cy="86.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="171.0" cy="93.3" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="290.0" cy="116.7" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <path d="M52.0 86.6L81.8 86.6L111.5 93.3L171.0 115.0L290.0 138.9" fill="none" stroke="#b3541e" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="86.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="81.8" cy="86.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="111.5" cy="93.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="171.0" cy="115.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="290.0" cy="138.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <line x1="52.0" y1="262.0" x2="290.0" y2="262.0" stroke="#b8b5ae"/>
+        <line x1="52.0" y1="262.0" x2="52.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="52.0" y="279.0" text-anchor="middle">1</text>
+        <line x1="111.5" y1="262.0" x2="111.5" y2="266.0" stroke="#b8b5ae"/>
+        <text x="111.5" y="279.0" text-anchor="middle">1,5</text>
+        <line x1="171.0" y1="262.0" x2="171.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="171.0" y="279.0" text-anchor="middle">2</text>
+        <line x1="230.5" y1="262.0" x2="230.5" y2="266.0" stroke="#b8b5ae"/>
+        <text x="230.5" y="279.0" text-anchor="middle">2,5</text>
+        <line x1="290.0" y1="262.0" x2="290.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="290.0" y="279.0" text-anchor="middle">3</text>
+        <text x="171.0" y="298.0" text-anchor="middle">SWR</text>
+        <text x="330.0" y="64.0" font-size="12" fill="#333">Wärme: bei langen Trägern</text>
+        <line x1="330.0" y1="262.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <text x="323.0" y="266.0" text-anchor="end">5</text>
+        <line x1="330.0" y1="232.8" x2="560.0" y2="232.8" stroke="#e8e5e0"/>
+        <text x="323.0" y="236.8" text-anchor="end">6</text>
+        <line x1="330.0" y1="203.5" x2="560.0" y2="203.5" stroke="#e8e5e0"/>
+        <text x="323.0" y="207.5" text-anchor="end">7</text>
+        <line x1="330.0" y1="174.3" x2="560.0" y2="174.3" stroke="#e8e5e0"/>
+        <text x="323.0" y="178.3" text-anchor="end">8</text>
+        <line x1="330.0" y1="145.1" x2="560.0" y2="145.1" stroke="#e8e5e0"/>
+        <text x="323.0" y="149.1" text-anchor="end">9</text>
+        <line x1="330.0" y1="115.8" x2="560.0" y2="115.8" stroke="#e8e5e0"/>
+        <text x="323.0" y="119.8" text-anchor="end">10</text>
+        <line x1="330.0" y1="86.6" x2="560.0" y2="86.6" stroke="#e8e5e0"/>
+        <text x="323.0" y="90.6" text-anchor="end">11</text>
+        <line x1="330.0" y1="72.0" x2="330.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="387.5" y1="72.0" x2="387.5" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="445.0" y1="72.0" x2="445.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="502.5" y1="72.0" x2="502.5" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="560.0" y1="72.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <path d="M330.0 86.6L358.8 86.6L387.5 127.2L445.0 177.2L560.0 224.6" fill="none" stroke="#8a8a85" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <circle cx="330.0" cy="86.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="358.8" cy="86.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="387.5" cy="127.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="445.0" cy="177.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="224.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M330.0 86.6L358.8 86.6L387.5 111.2L445.0 161.2L560.0 209.4" fill="none" stroke="#8a8a85" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="330.0" cy="86.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="358.8" cy="86.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="387.5" cy="111.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="445.0" cy="161.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="209.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M330.0 86.6L358.8 86.6L387.5 94.2L445.0 152.7L560.0 209.7" fill="none" stroke="#333" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="330.0" cy="86.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="358.8" cy="86.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="387.5" cy="94.2" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="445.0" cy="152.7" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="209.7" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <path d="M330.0 86.6L358.8 104.7L387.5 142.4L445.0 188.9L560.0 234.2" fill="none" stroke="#b3541e" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="330.0" cy="86.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="358.8" cy="104.7" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="387.5" cy="142.4" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="445.0" cy="188.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="234.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <line x1="330.0" y1="262.0" x2="560.0" y2="262.0" stroke="#b8b5ae"/>
+        <line x1="330.0" y1="262.0" x2="330.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="330.0" y="279.0" text-anchor="middle">1</text>
+        <line x1="387.5" y1="262.0" x2="387.5" y2="266.0" stroke="#b8b5ae"/>
+        <text x="387.5" y="279.0" text-anchor="middle">1,5</text>
+        <line x1="445.0" y1="262.0" x2="445.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="445.0" y="279.0" text-anchor="middle">2</text>
+        <line x1="502.5" y1="262.0" x2="502.5" y2="266.0" stroke="#b8b5ae"/>
+        <text x="502.5" y="279.0" text-anchor="middle">2,5</text>
+        <line x1="560.0" y1="262.0" x2="560.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="560.0" y="279.0" text-anchor="middle">3</text>
+        <text x="445.0" y="298.0" text-anchor="middle">SWR</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Höchste Versorgung, die die Firmware zulässt.</figcaption>
+</figure>
+
+Links die Grenze für die Spannung: bis SWR 1,25 überall 11 V, bei SWR 3 noch
+9,2 bis 10,3 V, also 70 bis 88 % der Leistung. Rechts die Grenze für die Wärme
+bei langen Trägern. Sie senkt die Versorgung früher, bei SWR 2 auf 7,5 bis
+8,7 V und bei SWR 3 auf 6,0 bis 6,8 V, etwa ein Drittel der Leistung.
+
 ### Die Platine, neu platziert
+{: #platine-neu-platziert}
 
 Alle Ringkerne stehen jetzt, beide Drahtenden auf Pads unter dem Kern. So
 passen die Tiefpässe über die Netzwerke der Endstufe, und die Platine wächst
@@ -2389,8 +3225,1594 @@ Die kritischen Stellen sind dieselben geblieben. Neu sind die vier Relais am
 Drainknoten (Stelle 2) und die Bank aus vier Tiefpässen (Stelle 7). Der
 Begrenzer liegt jetzt 142 mm von der Endstufe entfernt.
 
+### Die wichtigsten Begriffe
+{: #begriffe}
+
+Ab hier wird es grundsätzlich. Zuerst, was in den Kurven immer wieder vorkommt:
+
+- **dB:** ein Verhältnis zweier Leistungen, logarithmisch. 3 dB sind etwa
+  Faktor 2, 10 dB Faktor 10, 20 dB Faktor 100, 60 dB Faktor eine Million.
+  Negative Werte heißen: so viel weniger.
+- **dBc:** dB bezogen auf das eigentliche Signal. Beim Zweiton ist das einer
+  der beiden Töne: −40 dBc ist ein Zehntausendstel von dessen Leistung.
+- **PEP:** die Spitzenleistung, also die Leistung im lautesten Moment. »5 W«
+  heißt bei SSB immer 5 W PEP. Beim Zweiton liegt jeder Ton 6 dB darunter.
+- **Hüllkurve und Phase:** Das Sendesignal ist ein Sinus mit 14 MHz. Seine
+  Amplitude, die Hüllkurve, und seine Phase, also wo er gerade steht, ändern
+  sich im Takt der Sprache. SSB ist nichts anderes als das Sprachsignal, auf
+  die Sendefrequenz verschoben: Ein Ton mit 1 kHz wird im oberen Seitenband zu
+  einem Sinus 1 kHz über der eingestellten Frequenz.
+- **Oberwellen:** Vielfache der Sendefrequenz, bei 14 MHz also 28, 42 und
+  56 MHz. Jede Schaltendstufe erzeugt sie, ein Tiefpass entfernt sie.
+- **Zweiton und IMD3:** Der Sender bekommt zwei gleich laute Töne, hier 700 und
+  1900 Hz. Ein idealer Sender gibt genau diese beiden aus. Jede Verzerrung
+  erzeugt daneben neue Linien im Abstand der Töne, die Intermodulation (IMD).
+  Die nächsten beiden heißen IMD3, die übernächsten IMD5. Sie liegen so dicht
+  am Signal, dass kein Filter sie entfernen kann, und landen bei den Nachbarn.
+  In den Zweiton-Spektren (Abb. 7) sind das alle Linien neben den beiden hohen.
+  Je tiefer, desto besser.
+- **Nachbarkanal:** die Leistung in den 3 kHz breiten Kanälen links und rechts
+  des eigenen, bezogen auf den eigenen. Das Maß für Sprache: Wie viel hört der
+  Nachbar?
+- **Crestfaktor:** Spitze zu Mittelwert der Leistung. Ein Dauerträger hat
+  0 dB, der Zweiton 3 dB, unbearbeitete Sprache 16 dB (Abb. 8).
+- **AM-AM und AM-PM:** wie Amplitude und Phase am Ausgang von der Aussteuerung
+  abhängen, beim Polar-Sender also von der Versorgungsspannung der Endstufe.
+  Ideal ist die Amplitude proportional zur Spannung und die Phase fest.
+- **Durchgriff:** was bei 0 V Versorgung trotzdem am Ausgang ankommt. Der
+  Ansteuertakt koppelt über die Kapazität zwischen Gate und Drain durch.
+- **Vorverzerrung:** Die Firmware kennt die Fehler der Endstufe aus einer
+  Messung und verbiegt das Signal vorher in die Gegenrichtung. »Modellfehler
+  10 %« heißt: Die Messung trifft die Fehler auf 10 % genau, es bleibt etwa ein
+  Zehntel übrig, und die Verzerrung sinkt um rund 20 dB.
+- **SWR:** das Stehwellenverhältnis, ein Maß dafür, wie gut die Antenne zu den
+  50 Ω passt. 1 ist perfekt, bei 2 laufen 11 % der Leistung zurück, bei 3 sind
+  es 25 %.
+- **Laufzeit:** wie lange ein Signal durch ein Filter braucht. Ist sie für alle
+  Frequenzen gleich, kommt es verzögert an, aber unverzerrt.
+
+### Der Empfänger
+{: #empfaenger}
+
+Der Empfänger ist ein Direktmischer: Er setzt das Signal von der Antenne in
+einem Schritt auf Tonfrequenz um, ohne Zwischenfrequenz. Alles Weitere, also
+Filter, Demodulation und Lautstärkeregelung, rechnet der Pico 2.
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 362" role="img"
+         aria-label="Blockschaltbild des Empfängers. Oben die Kette: Antenne, Tiefpass des Bandes, Bandpass des Bandes, Tayloe-Detektor, zwei Operationsverstärker für I und Q, 24-bit-Codec, Pico 2. Darunter vergrößert der Tayloe-Detektor: Ein Umschalter 74CBT3253 verbindet den Eingang reihum mit vier Kondensatoren von 33 Nanofarad für 0, 90, 180 und 270 Grad. Den Takt liefert der Si5351 mit der vierfachen Empfangsfrequenz, ein Teiler durch vier (74AC74) schaltet den Umschalter weiter. Zwei Differenzverstärker bilden aus 0 und 180 Grad das Signal I und aus 90 und 270 Grad das Signal Q, beide gehen zum Codec.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="24.0" y1="63.0" x2="24.0" y2="63.0" stroke="#333" stroke-width="1.6"/>
+        <line x1="24.0" y1="63.0" x2="24.0" y2="33.0" stroke="#333" stroke-width="1.6"/>
+        <path d="M15.0 33.0L33.0 33.0L24.0 47.0Z" fill="none" stroke="#333" stroke-width="1.6"/>
+        <text x="24.0" y="81.0" text-anchor="middle" font-size="11">Antenne</text>
+        <path d="M24.0 63.0L52.0 63.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M52.0 63.0L44.0 67.0L44.0 59.0Z" fill="#333"/>
+        <rect x="52.0" y="40.0" width="72.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="88.0" y="60.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Tiefpass</text>
+        <text x="88.0" y="75.0" text-anchor="middle" font-size="11.5">des Bandes</text>
+        <rect x="140.0" y="40.0" width="72.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="176.0" y="60.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Bandpass</text>
+        <text x="176.0" y="75.0" text-anchor="middle" font-size="11.5">des Bandes</text>
+        <path d="M124.0 63.0L140.0 63.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M140.0 63.0L132.0 67.0L132.0 59.0Z" fill="#333"/>
+        <rect x="228.0" y="40.0" width="72.0" height="46.0" rx="5" fill="#fff" stroke="#b3541e" stroke-width="1.4"/>
+        <text x="264.0" y="60.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Tayloe-</text>
+        <text x="264.0" y="75.0" text-anchor="middle" font-size="11.5">Detektor</text>
+        <path d="M212.0 63.0L228.0 63.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M228.0 63.0L220.0 67.0L220.0 59.0Z" fill="#333"/>
+        <rect x="316.0" y="40.0" width="72.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="352.0" y="60.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">2 × OPV</text>
+        <text x="352.0" y="75.0" text-anchor="middle" font-size="11.5">I und Q</text>
+        <path d="M300.0 63.0L316.0 63.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M316.0 63.0L308.0 67.0L308.0 59.0Z" fill="#333"/>
+        <rect x="404.0" y="40.0" width="72.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="440.0" y="60.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Codec</text>
+        <text x="440.0" y="75.0" text-anchor="middle" font-size="11.5">24 bit</text>
+        <path d="M388.0 63.0L404.0 63.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M404.0 63.0L396.0 67.0L396.0 59.0Z" fill="#333"/>
+        <rect x="492.0" y="40.0" width="72.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="528.0" y="60.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Pico 2</text>
+        <text x="528.0" y="75.0" text-anchor="middle" font-size="11.5">Software</text>
+        <path d="M476.0 63.0L492.0 63.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M492.0 63.0L484.0 67.0L484.0 59.0Z" fill="#333"/>
+        <path d="M228.0 86.0L20.0 108.0M300.0 86.0L560.0 108.0" fill="none" stroke="#b3541e" stroke-width="1" stroke-dasharray="3 3"/>
+        <rect x="20.0" y="108.0" width="540.0" height="244.0" rx="6" fill="none" stroke="#b3541e" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="30.0" y="126.0" text-anchor="start" font-size="12" fill="#333" font-weight="600">Tayloe-Detektor, vergrößert</text>
+        <text x="200.0" y="149.0" text-anchor="middle" font-size="11">Umschalter 74CBT3253</text>
+        <rect x="160" y="156" width="80" height="116" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="40.0" y="206.0" text-anchor="start" font-size="11">vom Bandpass</text>
+        <line x1="30.0" y1="214.0" x2="180.0" y2="214.0" stroke="#333" stroke-width="1.6"/>
+        <circle cx="180.0" cy="214.0" r="3" fill="#333"/>
+        <line x1="180.0" y1="214.0" x2="226.0" y2="170.0" stroke="#b3541e" stroke-width="2"/>
+        <circle cx="228.0" cy="170.0" r="2.6" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <line x1="230.6" y1="170.0" x2="380.0" y2="170.0" stroke="#333" stroke-width="1.6"/>
+        <text x="246.0" y="166.0" text-anchor="start" font-size="11">0°</text>
+        <circle cx="292" cy="170.0" r="2.2" fill="#333"/>
+        <path d="M292 170.0V177.0M284 177.0H300M284 181.0H300M292 181.0V186.0M285 186.0H299M287.5 189.0H296.5M290 192.0H294" fill="none" stroke="#333" stroke-width="1.4"/>
+        <circle cx="228.0" cy="198.0" r="2.6" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <line x1="230.6" y1="198.0" x2="380.0" y2="198.0" stroke="#333" stroke-width="1.6"/>
+        <text x="246.0" y="194.0" text-anchor="start" font-size="11">180°</text>
+        <circle cx="292" cy="198.0" r="2.2" fill="#333"/>
+        <path d="M292 198.0V205.0M284 205.0H300M284 209.0H300M292 209.0V214.0M285 214.0H299M287.5 217.0H296.5M290 220.0H294" fill="none" stroke="#333" stroke-width="1.4"/>
+        <circle cx="228.0" cy="226.0" r="2.6" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <line x1="230.6" y1="226.0" x2="380.0" y2="226.0" stroke="#333" stroke-width="1.6"/>
+        <text x="246.0" y="222.0" text-anchor="start" font-size="11">90°</text>
+        <circle cx="292" cy="226.0" r="2.2" fill="#333"/>
+        <path d="M292 226.0V233.0M284 233.0H300M284 237.0H300M292 237.0V242.0M285 242.0H299M287.5 245.0H296.5M290 248.0H294" fill="none" stroke="#333" stroke-width="1.4"/>
+        <circle cx="228.0" cy="254.0" r="2.6" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <line x1="230.6" y1="254.0" x2="380.0" y2="254.0" stroke="#333" stroke-width="1.6"/>
+        <text x="246.0" y="250.0" text-anchor="start" font-size="11">270°</text>
+        <circle cx="292" cy="254.0" r="2.2" fill="#333"/>
+        <path d="M292 254.0V261.0M284 261.0H300M284 265.0H300M292 265.0V270.0M285 270.0H299M287.5 273.0H296.5M290 276.0H294" fill="none" stroke="#333" stroke-width="1.4"/>
+        <text x="292.0" y="296.0" text-anchor="middle" font-size="11">4 × 33 nF</text>
+        <path d="M380.0 158.0L380.0 210.0L428.0 184.0Z" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="388.0" y="174.0" text-anchor="start" font-size="12">−</text>
+        <text x="388.0" y="202.0" text-anchor="start" font-size="12">+</text>
+        <path d="M428.0 184.0L470.0 184.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M470.0 184.0L462.0 188.0L462.0 180.0Z" fill="#333"/>
+        <text x="478.0" y="189.0" text-anchor="start" font-size="13" fill="#333" font-weight="600">I</text>
+        <path d="M380.0 214.0L380.0 266.0L428.0 240.0Z" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="388.0" y="230.0" text-anchor="start" font-size="12">−</text>
+        <text x="388.0" y="258.0" text-anchor="start" font-size="12">+</text>
+        <path d="M428.0 240.0L470.0 240.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M470.0 240.0L462.0 244.0L462.0 236.0Z" fill="#333"/>
+        <text x="478.0" y="245.0" text-anchor="start" font-size="13" fill="#333" font-weight="600">Q</text>
+        <text x="404.0" y="296.0" text-anchor="middle" font-size="11">2 × Differenzverstärker</text>
+        <text x="404.0" y="310.0" text-anchor="middle" font-size="11">LT6231, Verstärkung 100</text>
+        <text x="478.0" y="216.0" text-anchor="start" font-size="11">zum Codec</text>
+        <rect x="30.0" y="302.0" width="110.0" height="40.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="85.0" y="319.0" text-anchor="middle" font-size="12" font-weight="600" fill="#333">Si5351</text>
+        <text x="85.0" y="334.0" text-anchor="middle" font-size="11">4-fache Frequenz</text>
+        <rect x="160.0" y="302.0" width="80.0" height="40.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="200.0" y="319.0" text-anchor="middle" font-size="12" font-weight="600" fill="#333">÷ 4</text>
+        <text x="200.0" y="334.0" text-anchor="middle" font-size="11">74AC74</text>
+        <path d="M140.0 322.0L160.0 322.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M160.0 322.0L152.0 326.0L152.0 318.0Z" fill="#333"/>
+        <path d="M200.0 302.0L200.0 272.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M200.0 272.0L204.0 280.0L196.0 280.0Z" fill="#333"/>
+        <text x="194.0" y="290.0" text-anchor="end" font-size="11">schaltet reihum weiter</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Empfänger; vergrößert der Tayloe-Detektor.</figcaption>
+</figure>
+
+Herz des Empfängers ist der Tayloe-Detektor, ein Umschalter mit vier
+Stellungen. Er verbindet den Eingang reihum mit vier Kondensatoren, jeden für
+ein Viertel der HF-Periode. Den Takt liefert der Si5351 mit der vierfachen
+Empfangsfrequenz, ein Teiler aus zwei Flipflops macht daraus die vier
+Schaltstellungen. Jeder Kondensator mittelt so die Spannung in »seinem«
+Viertel der Periode.
+
+Liegt ein Sender genau auf der Empfangsfrequenz, sieht jeder Kondensator immer
+dasselbe Stück der Sinuswelle und lädt sich auf eine Gleichspannung auf. Liegt
+der Sender 1 kHz daneben, wandert dieses Stück langsam weiter, und die Spannung
+schwankt mit 1 kHz. An den Kondensatoren liegt also das Signal, auf
+Tonfrequenz heruntergesetzt. 0° und 180° sehen dasselbe Signal mit
+umgekehrtem Vorzeichen, ein Differenzverstärker macht daraus das Signal I. Aus
+90° und 270° entsteht Q, eine Viertelperiode versetzt. Mit I und Q
+unterscheidet die Software Signale oberhalb und unterhalb der
+Empfangsfrequenz. So behält sie das gewünschte Seitenband und unterdrückt das
+andere.
+
+Warum so: Der Detektor besteht aus zwei billigen Logikbausteinen, es gibt
+nichts zu wickeln, er verliert wenig und verträgt starke Signale. Mit dem
+Widerstand der Quelle bilden die Kondensatoren außerdem ein schmales Filter um
+die Empfangsfrequenz, ±24 kHz breit. Rückwärts betrieben wird dieselbe
+Schaltung zum Modulator, dem QSE, den der lineare Sender und der Hybrid
+brauchen.
+
+Die beiden Tonfrequenzsignale digitalisiert ein 24-bit-Audio-Codec mit 96 000
+Werten pro Sekunde. Der eingebaute Wandler des Pico schafft effektiv nur etwa
+9 bit: Neben einem starken Sender ginge ein schwacher im Rauschen unter. Der
+Codec schafft rund 95 bis 100 dB Dynamik und hat außerdem den
+Digital-Analog-Wandler (DAC), den der Hybrid braucht.
+
+Die Schwäche des Detektors: Weil er hart umschaltet, empfängt er auch auf der
+dreifachen und fünffachen Frequenz. Auf 20 m würde man sonst einen Sender bei
+42 MHz mithören. Davor sitzen deshalb der Tiefpass des Bandes, derselbe wie
+beim Senden, und ein Bandpass:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 330" role="img"
+         aria-label="Liniendiagramm: Durchlass von Tiefpass und Bandpass im Empfangsweg über der Frequenz von 0,5 bis 200 Megahertz, logarithmisch, für 80, 40, 20 und 10 Meter. Jede Kurve hat ihren Gipfel im eigenen Band mit etwa 1 dB Verlust und fällt zu beiden Seiten ab, nach oben steil. Auf der dreifachen Frequenz, als Balken markiert, liegt sie 105,3 bis 119,6 dB tiefer. Das 11-Meter-Band liegt im Durchlass des 10-Meter-Filters, der UKW-Rundfunk mindestens 124,1 dB darunter.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="38.0" y="16.0">80 m</text>
+        <line x1="85.0" y1="12.0" x2="107.0" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="113.0" y="16.0">40 m</text>
+        <line x1="159.9" y1="12.0" x2="181.9" y2="12.0" stroke="#333" stroke-width="2"/>
+        <text x="187.9" y="16.0">20 m</text>
+        <line x1="234.9" y1="12.0" x2="256.9" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="262.9" y="16.0">10 m</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">Durchlass in dB</text>
+        <rect x="217.0" y="52.0" width="7.0" height="222.0" fill="#f6e6da"/>
+        <rect x="275.8" y="52.0" width="2.4" height="222.0" fill="#f6e6da"/>
+        <rect x="334.5" y="52.0" width="2.1" height="222.0" fill="#f6e6da"/>
+        <rect x="393.3" y="52.0" width="5.0" height="222.0" fill="#f6e6da"/>
+        <rect x="390.1" y="52.0" width="1.4" height="222.0" fill="#e8e5e0"/>
+        <rect x="489.9" y="52.0" width="17.8" height="222.0" fill="#e8e5e0"/>
+        <line x1="52.0" y1="274.0" x2="560.0" y2="274.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="278.0" text-anchor="end">−140</text>
+        <line x1="52.0" y1="243.4" x2="560.0" y2="243.4" stroke="#e8e5e0"/>
+        <text x="45.0" y="247.4" text-anchor="end">−120</text>
+        <line x1="52.0" y1="212.8" x2="560.0" y2="212.8" stroke="#e8e5e0"/>
+        <text x="45.0" y="216.8" text-anchor="end">−100</text>
+        <line x1="52.0" y1="182.1" x2="560.0" y2="182.1" stroke="#e8e5e0"/>
+        <text x="45.0" y="186.1" text-anchor="end">−80</text>
+        <line x1="52.0" y1="151.5" x2="560.0" y2="151.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="155.5" text-anchor="end">−60</text>
+        <line x1="52.0" y1="120.9" x2="560.0" y2="120.9" stroke="#e8e5e0"/>
+        <text x="45.0" y="124.9" text-anchor="end">−40</text>
+        <line x1="52.0" y1="90.3" x2="560.0" y2="90.3" stroke="#e8e5e0"/>
+        <text x="45.0" y="94.3" text-anchor="end">−20</text>
+        <line x1="52.0" y1="59.7" x2="560.0" y2="59.7" stroke="#e8e5e0"/>
+        <text x="45.0" y="63.7" text-anchor="end">0</text>
+        <line x1="52.0" y1="52.0" x2="52.0" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="110.8" y1="52.0" x2="110.8" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="169.5" y1="52.0" x2="169.5" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="217.0" y1="52.0" x2="217.0" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="275.8" y1="52.0" x2="275.8" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="334.5" y1="52.0" x2="334.5" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="393.3" y1="52.0" x2="393.3" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="442.5" y1="52.0" x2="442.5" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="501.2" y1="52.0" x2="501.2" y2="274.0" stroke="#e8e5e0"/>
+        <line x1="560.0" y1="52.0" x2="560.0" y2="274.0" stroke="#e8e5e0"/>
+        <text x="390.8" y="47.0" text-anchor="middle" font-size="11">11 m</text>
+        <text x="498.6" y="47.0" text-anchor="middle" font-size="11">UKW</text>
+        <path d="M52.0 135.1L53.8 134.5L55.6 134.0L57.5 133.4L59.3 132.9L61.1 132.3L62.9 131.7L64.7 131.2L66.6 130.6L68.4 130.0L70.2 129.5L72.0 128.9L73.8 128.3L75.7 127.8L77.5 127.2L79.3 126.6L81.1 126.0L83.0 125.5L84.8 124.9L86.6 124.3L88.4 123.7L90.2 123.1L92.1 122.5L93.9 121.9L95.7 121.3L97.5 120.7L99.3 120.1L101.2 119.5L103.0 118.9L104.8 118.3L106.6 117.7L108.4 117.0L110.3 116.4L112.1 115.7L113.9 115.1L115.7 114.4L117.5 113.7L119.4 113.1L121.2 112.4L123.0 111.7L124.8 111.0L126.7 110.2L128.5 109.5L130.3 108.8L132.1 108.0L133.9 107.2L135.8 106.5L137.6 105.7L139.4 104.8L141.2 104.0L143.0 103.2L144.9 102.3L146.7 101.4L148.5 100.5L150.3 99.6L152.1 98.7L154.0 97.8L155.8 96.8L157.6 95.9L159.4 94.9L161.2 93.9L163.1 92.9L164.9 91.9L166.7 90.9L168.5 89.9L170.4 88.9L172.2 87.8L174.0 86.8L175.8 85.8L177.6 84.8L179.5 83.7L181.3 82.7L183.1 81.6L184.9 80.5L186.7 79.4L188.6 78.3L190.4 77.1L192.2 75.8L194.0 74.5L195.8 73.2L197.7 71.8L199.5 70.3L201.3 68.9L203.1 67.4L204.9 66.1L206.8 64.8L208.6 63.8L210.4 63.0L212.2 62.4L214.1 62.1L215.9 61.8L217.7 61.7L219.5 61.7L221.3 61.7L223.2 61.7L225.0 61.7L226.8 61.8L228.6 62.0L230.4 62.2L232.3 62.6L234.1 63.3L235.9 64.7L237.7 66.6L239.5 68.8L241.4 71.0L243.2 72.9L245.0 74.0L246.8 74.0L248.6 72.6L250.5 72.3L252.3 80.5L254.1 90.4L255.9 98.8L257.7 106.1L259.6 112.6L261.4 118.5L263.2 124.0L265.0 129.2L266.9 134.1L268.7 138.8L270.5 143.3L272.3 147.6L274.1 151.8L276.0 155.9L277.8 159.9L279.6 163.8L281.4 167.6L283.2 171.3L285.1 175.0L286.9 178.6L288.7 182.1L290.5 185.6L292.3 189.1L294.2 192.5L296.0 195.8L297.8 199.2L299.6 202.5L301.4 205.7L303.3 209.0L305.1 212.2L306.9 215.3L308.7 218.5L310.6 221.7L312.4 224.8L314.2 227.9L316.0 231.0L317.8 234.1L319.7 237.1L321.5 240.2L323.3 243.2L325.1 246.3L326.9 249.3L328.8 252.3L330.6 255.3L332.4 258.4L334.2 261.4L336.0 264.4L337.9 267.4L339.7 270.4L341.5 273.4L341.8 274.0" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <line x1="310.1" y1="220.9" x2="317.1" y2="220.9" stroke="#8a8a85" stroke-width="4" stroke-opacity="0.6"/>
+        <path d="M52.0 152.8L53.8 152.2L55.6 151.6L57.5 151.1L59.3 150.5L61.1 149.9L62.9 149.4L64.7 148.8L66.6 148.3L68.4 147.7L70.2 147.1L72.0 146.6L73.8 146.0L75.7 145.5L77.5 144.9L79.3 144.4L81.1 143.8L83.0 143.2L84.8 142.7L86.6 142.1L88.4 141.6L90.2 141.0L92.1 140.5L93.9 139.9L95.7 139.3L97.5 138.8L99.3 138.2L101.2 137.7L103.0 137.1L104.8 136.6L106.6 136.0L108.4 135.5L110.3 134.9L112.1 134.3L113.9 133.8L115.7 133.2L117.5 132.7L119.4 132.1L121.2 131.5L123.0 131.0L124.8 130.4L126.7 129.9L128.5 129.3L130.3 128.7L132.1 128.2L133.9 127.6L135.8 127.0L137.6 126.4L139.4 125.9L141.2 125.3L143.0 124.7L144.9 124.1L146.7 123.5L148.5 122.9L150.3 122.3L152.1 121.7L154.0 121.1L155.8 120.5L157.6 119.9L159.4 119.3L161.2 118.6L163.1 118.0L164.9 117.4L166.7 116.7L168.5 116.1L170.4 115.4L172.2 114.7L174.0 114.0L175.8 113.3L177.6 112.6L179.5 111.9L181.3 111.2L183.1 110.4L184.9 109.7L186.7 108.9L188.6 108.2L190.4 107.4L192.2 106.6L194.0 105.7L195.8 104.9L197.7 104.0L199.5 103.2L201.3 102.3L203.1 101.4L204.9 100.5L206.8 99.6L208.6 98.7L210.4 97.7L212.2 96.8L214.1 95.8L215.9 94.9L217.7 93.9L219.5 93.0L221.3 92.0L223.2 91.1L225.0 90.2L226.8 89.2L228.6 88.3L230.4 87.4L232.3 86.5L234.1 85.6L235.9 84.6L237.7 83.7L239.5 82.7L241.4 81.7L243.2 80.6L245.0 79.5L246.8 78.3L248.6 77.0L250.5 75.7L252.3 74.3L254.1 72.8L255.9 71.2L257.7 69.6L259.6 68.1L261.4 66.6L263.2 65.2L265.0 64.1L266.9 63.3L268.7 62.7L270.5 62.3L272.3 62.1L274.1 61.9L276.0 61.8L277.8 61.8L279.6 61.8L281.4 61.9L283.2 62.0L285.1 62.3L286.9 62.9L288.7 64.0L290.5 65.6L292.3 67.5L294.2 69.3L296.0 70.6L297.8 71.2L299.6 71.0L301.4 72.4L303.3 79.3L305.1 88.3L306.9 96.4L308.7 103.7L310.6 110.3L312.4 116.3L314.2 122.0L316.0 127.3L317.8 132.3L319.7 137.1L321.5 141.8L323.3 146.2L325.1 150.6L326.9 154.8L328.8 158.9L330.6 162.9L332.4 166.8L334.2 170.6L336.0 174.4L337.9 178.1L339.7 181.8L341.5 185.4L343.3 188.9L345.1 192.5L347.0 195.9L348.8 199.4L350.6 202.8L352.4 206.2L354.3 209.5L356.1 212.9L357.9 216.2L359.7 219.5L361.5 222.8L363.4 226.0L365.2 229.3L367.0 232.6L368.8 235.8L370.6 239.0L372.5 242.3L374.3 245.5L376.1 248.8L377.9 252.0L379.7 255.3L381.6 258.5L383.4 261.8L385.2 265.0L387.0 268.3L388.8 271.6L390.1 274.0" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round"/>
+        <line x1="368.9" y1="236.0" x2="371.9" y2="236.0" stroke="#8a8a85" stroke-width="4" stroke-opacity="0.6"/>
+        <path d="M52.0 170.4L53.8 169.8L55.6 169.2L57.5 168.7L59.3 168.1L61.1 167.5L62.9 167.0L64.7 166.4L66.6 165.8L68.4 165.3L70.2 164.7L72.0 164.1L73.8 163.5L75.7 163.0L77.5 162.4L79.3 161.8L81.1 161.3L83.0 160.7L84.8 160.1L86.6 159.6L88.4 159.0L90.2 158.4L92.1 157.9L93.9 157.3L95.7 156.7L97.5 156.2L99.3 155.6L101.2 155.1L103.0 154.5L104.8 153.9L106.6 153.4L108.4 152.8L110.3 152.2L112.1 151.7L113.9 151.1L115.7 150.5L117.5 150.0L119.4 149.4L121.2 148.8L123.0 148.3L124.8 147.7L126.7 147.2L128.5 146.6L130.3 146.0L132.1 145.5L133.9 144.9L135.8 144.4L137.6 143.8L139.4 143.2L141.2 142.7L143.0 142.1L144.9 141.5L146.7 141.0L148.5 140.4L150.3 139.9L152.1 139.3L154.0 138.7L155.8 138.2L157.6 137.6L159.4 137.1L161.2 136.5L163.1 135.9L164.9 135.4L166.7 134.8L168.5 134.3L170.4 133.7L172.2 133.1L174.0 132.6L175.8 132.0L177.6 131.5L179.5 130.9L181.3 130.3L183.1 129.8L184.9 129.2L186.7 128.6L188.6 128.1L190.4 127.5L192.2 126.9L194.0 126.3L195.8 125.8L197.7 125.2L199.5 124.6L201.3 124.0L203.1 123.4L204.9 122.8L206.8 122.2L208.6 121.6L210.4 121.0L212.2 120.4L214.1 119.8L215.9 119.2L217.7 118.6L219.5 118.0L221.3 117.3L223.2 116.7L225.0 116.1L226.8 115.4L228.6 114.7L230.4 114.1L232.3 113.4L234.1 112.7L235.9 112.0L237.7 111.3L239.5 110.6L241.4 109.8L243.2 109.1L245.0 108.4L246.8 107.6L248.6 106.8L250.5 106.0L252.3 105.2L254.1 104.4L255.9 103.5L257.7 102.7L259.6 101.8L261.4 100.9L263.2 100.0L265.0 99.1L266.9 98.2L268.7 97.2L270.5 96.2L272.3 95.3L274.1 94.3L276.0 93.3L277.8 92.3L279.6 91.3L281.4 90.3L283.2 89.3L285.1 88.3L286.9 87.3L288.7 86.3L290.5 85.2L292.3 84.2L294.2 83.2L296.0 82.2L297.8 81.1L299.6 80.1L301.4 78.9L303.3 77.8L305.1 76.6L306.9 75.3L308.7 74.0L310.6 72.6L312.4 71.2L314.2 69.8L316.0 68.3L317.8 66.8L319.7 65.5L321.5 64.3L323.3 63.4L325.1 62.7L326.9 62.2L328.8 61.9L330.6 61.7L332.4 61.6L334.2 61.6L336.0 61.6L337.9 61.6L339.7 61.7L341.5 61.8L343.3 62.0L345.1 62.3L347.0 62.9L348.8 64.1L350.6 65.8L352.4 67.8L354.3 70.0L356.1 71.8L357.9 72.8L359.7 72.8L361.5 71.2L363.4 71.8L365.2 80.8L367.0 90.7L368.8 99.1L370.6 106.3L372.5 112.8L374.3 118.8L376.1 124.4L377.9 129.6L379.7 134.5L381.6 139.3L383.4 143.9L385.2 148.3L387.0 152.6L388.8 156.7L390.7 160.8L392.5 164.8L394.3 168.7L396.1 172.5L397.9 176.2L399.8 179.9L401.6 183.6L403.4 187.2L405.2 190.7L407.1 194.2L408.9 197.7L410.7 201.2L412.5 204.6L414.3 208.0L416.2 211.4L418.0 214.7L419.8 218.0L421.6 221.4L423.4 224.7L425.3 228.0L427.1 231.3L428.9 234.5L430.7 237.8L432.5 241.1L434.4 244.4L436.2 247.6L438.0 250.9L439.8 254.2L441.6 257.5L443.5 260.8L445.3 264.1L447.1 267.4L448.9 270.7L450.7 274.0" fill="none" stroke="#333" stroke-width="2.0" stroke-linejoin="round"/>
+        <line x1="427.7" y1="232.3" x2="430.7" y2="232.3" stroke="#333" stroke-width="4" stroke-opacity="0.6"/>
+        <path d="M52.0 187.9L53.8 187.3L55.6 186.7L57.5 186.1L59.3 185.6L61.1 185.0L62.9 184.4L64.7 183.9L66.6 183.3L68.4 182.7L70.2 182.1L72.0 181.6L73.8 181.0L75.7 180.4L77.5 179.9L79.3 179.3L81.1 178.7L83.0 178.2L84.8 177.6L86.6 177.0L88.4 176.4L90.2 175.9L92.1 175.3L93.9 174.7L95.7 174.2L97.5 173.6L99.3 173.0L101.2 172.5L103.0 171.9L104.8 171.3L106.6 170.7L108.4 170.2L110.3 169.6L112.1 169.0L113.9 168.5L115.7 167.9L117.5 167.3L119.4 166.8L121.2 166.2L123.0 165.6L124.8 165.1L126.7 164.5L128.5 163.9L130.3 163.4L132.1 162.8L133.9 162.2L135.8 161.7L137.6 161.1L139.4 160.5L141.2 159.9L143.0 159.4L144.9 158.8L146.7 158.2L148.5 157.7L150.3 157.1L152.1 156.5L154.0 156.0L155.8 155.4L157.6 154.9L159.4 154.3L161.2 153.7L163.1 153.2L164.9 152.6L166.7 152.0L168.5 151.5L170.4 150.9L172.2 150.3L174.0 149.8L175.8 149.2L177.6 148.6L179.5 148.1L181.3 147.5L183.1 146.9L184.9 146.4L186.7 145.8L188.6 145.3L190.4 144.7L192.2 144.1L194.0 143.6L195.8 143.0L197.7 142.5L199.5 141.9L201.3 141.3L203.1 140.8L204.9 140.2L206.8 139.6L208.6 139.1L210.4 138.5L212.2 138.0L214.1 137.4L215.9 136.8L217.7 136.3L219.5 135.7L221.3 135.2L223.2 134.6L225.0 134.0L226.8 133.5L228.6 132.9L230.4 132.3L232.3 131.8L234.1 131.2L235.9 130.7L237.7 130.1L239.5 129.5L241.4 129.0L243.2 128.4L245.0 127.8L246.8 127.2L248.6 126.7L250.5 126.1L252.3 125.5L254.1 124.9L255.9 124.3L257.7 123.8L259.6 123.2L261.4 122.6L263.2 122.0L265.0 121.4L266.9 120.8L268.7 120.2L270.5 119.6L272.3 119.0L274.1 118.3L276.0 117.7L277.8 117.1L279.6 116.4L281.4 115.8L283.2 115.1L285.1 114.5L286.9 113.8L288.7 113.1L290.5 112.4L292.3 111.7L294.2 111.0L296.0 110.3L297.8 109.6L299.6 108.8L301.4 108.1L303.3 107.3L305.1 106.5L306.9 105.7L308.7 104.9L310.6 104.1L312.4 103.2L314.2 102.4L316.0 101.5L317.8 100.6L319.7 99.7L321.5 98.8L323.3 97.8L325.1 96.9L326.9 95.9L328.8 94.9L330.6 93.9L332.4 92.9L334.2 91.9L336.0 90.9L337.9 89.8L339.7 88.8L341.5 87.8L343.3 86.7L345.1 85.7L347.0 84.6L348.8 83.5L350.6 82.5L352.4 81.4L354.3 80.3L356.1 79.1L357.9 78.0L359.7 76.7L361.5 75.5L363.4 74.1L365.2 72.7L367.0 71.3L368.8 69.8L370.6 68.3L372.5 66.7L374.3 65.3L376.1 64.0L377.9 62.9L379.7 62.1L381.6 61.5L383.4 61.2L385.2 61.0L387.0 61.0L388.8 60.9L390.7 60.9L392.5 61.0L394.3 61.0L396.1 61.1L397.9 61.2L399.8 61.4L401.6 61.9L403.4 62.8L405.2 64.3L407.1 66.5L408.9 69.0L410.7 71.5L412.5 73.6L414.3 75.0L416.2 75.2L418.0 73.3L419.8 69.9L421.6 77.7L423.4 89.4L425.3 98.8L427.1 106.5L428.9 113.4L430.7 119.6L432.5 125.3L434.4 130.7L436.2 135.8L438.0 140.7L439.8 145.4L441.6 149.9L443.5 154.3L445.3 158.6L447.1 162.8L448.9 166.9L450.8 170.9L452.6 174.9L454.4 178.8L456.2 182.6L458.0 186.4L459.9 190.2L461.7 193.9L463.5 197.6L465.3 201.2L467.1 204.8L469.0 208.5L470.8 212.1L472.6 215.6L474.4 219.2L476.2 222.8L478.1 226.4L479.9 229.9L481.7 233.5L483.5 237.1L485.3 240.7L487.2 244.3L489.0 247.9L490.8 251.5L492.6 255.2L494.5 258.8L496.3 262.6L498.1 266.3L499.9 270.1L501.7 273.9L501.8 274.0" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <line x1="486.4" y1="242.8" x2="491.4" y2="242.8" stroke="#b3541e" stroke-width="4" stroke-opacity="0.6"/>
+        <text x="60.1" y="255.6" text-anchor="start" font-size="11">Balken: Empfang auf der dreifachen Frequenz</text>
+        <line x1="52.0" y1="274.0" x2="560.0" y2="274.0" stroke="#b8b5ae"/>
+        <line x1="52.0" y1="274.0" x2="52.0" y2="278.0" stroke="#b8b5ae"/>
+        <text x="52.0" y="291.0" text-anchor="middle">0,5</text>
+        <line x1="110.8" y1="274.0" x2="110.8" y2="278.0" stroke="#b8b5ae"/>
+        <text x="110.8" y="291.0" text-anchor="middle">1</text>
+        <line x1="169.5" y1="274.0" x2="169.5" y2="278.0" stroke="#b8b5ae"/>
+        <text x="169.5" y="291.0" text-anchor="middle">2</text>
+        <line x1="217.0" y1="274.0" x2="217.0" y2="278.0" stroke="#b8b5ae"/>
+        <text x="217.0" y="291.0" text-anchor="middle">3,5</text>
+        <line x1="275.8" y1="274.0" x2="275.8" y2="278.0" stroke="#b8b5ae"/>
+        <text x="275.8" y="291.0" text-anchor="middle">7</text>
+        <line x1="334.5" y1="274.0" x2="334.5" y2="278.0" stroke="#b8b5ae"/>
+        <text x="334.5" y="291.0" text-anchor="middle">14</text>
+        <line x1="393.3" y1="274.0" x2="393.3" y2="278.0" stroke="#b8b5ae"/>
+        <text x="393.3" y="291.0" text-anchor="middle">28</text>
+        <line x1="442.5" y1="274.0" x2="442.5" y2="278.0" stroke="#b8b5ae"/>
+        <text x="442.5" y="291.0" text-anchor="middle">50</text>
+        <line x1="501.2" y1="274.0" x2="501.2" y2="278.0" stroke="#b8b5ae"/>
+        <text x="501.2" y="291.0" text-anchor="middle">100</text>
+        <line x1="560.0" y1="274.0" x2="560.0" y2="278.0" stroke="#b8b5ae"/>
+        <text x="560.0" y="291.0" text-anchor="middle">200</text>
+        <text x="306.0" y="310.0" text-anchor="middle">Frequenz in MHz, logarithmisch</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Empfangsweg: Tiefpass und Bandpass jedes Bandes.</figcaption>
+</figure>
+
+Im eigenen Band verliert das Signal 0,9 bis 1,4 dB. Auf der dreifachen
+Frequenz, den Balken, dämpfen die Filter um mindestens 105 dB, auf der
+fünffachen um mehr als 150 dB, das liegt unter dem Bildrand. UKW-Rundfunk
+kommt beim 10-m-Filter mit mindestens 124 dB Dämpfung an. 11 m liegt im
+Durchlass des 10-m-Filters, dort kann das Gerät also empfangen.
+
+Beim Senden schützen zwei Dioden den Detektor vor dem, was durch das
+Sende-Empfangs-Relais kommt. Und der Empfänger hört mit: Über den Abgriff 65 dB
+unter der Antennenleitung misst er den eigenen Sender. Daraus berechnet die
+Firmware die Vorverzerrung.
+
+### Drei Wege zum SSB-Signal
+{: #drei-wege}
+
+Ein SSB-Sender muss Amplitude und Phase des Sinus im Takt der Sprache genau
+treffen, und das mit 5 W. Dafür gibt es drei Wege:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 374" role="img"
+         aria-label="Blockschaltbild der drei Wege zum SSB-Signal, untereinander. Linear, nicht gebaut: Codec-DAC mit I und Q, QSE als I/Q-Mischer, Treiber mit zwei BD139, Endstufe Klasse AB mit Kühlkörper, Tiefpass, Antenne. Polar, der Standard: Der Si5351 liefert die Phase als Takt direkt an die Endstufe Klasse E aus drei BS170, ohne Kühlkörper. Darunter erzeugt der Pico 2 eine PWM mit 384 Kilohertz, ein Abwärtswandler mit LC-Filter macht daraus die Versorgungsspannung V_ENV der Endstufe. Dann Tiefpass und Antenne. Hybrid, die Option: Codec-DAC, QSE und Begrenzer liefern den Takt für dieselbe Endstufe, die Versorgung kommt wie bei Polar vom Abwärtswandler.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <text x="10.0" y="46.0" text-anchor="start" font-size="13" fill="#333" font-weight="600">Linear</text>
+        <text x="10.0" y="61.0" text-anchor="start" font-size="11">nicht gebaut</text>
+        <rect x="88.0" y="26.0" width="86.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="131.0" y="46.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Codec-DAC</text>
+        <text x="131.0" y="61.0" text-anchor="middle" font-size="11.5">I und Q</text>
+        <rect x="190.0" y="26.0" width="80.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="230.0" y="46.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">QSE</text>
+        <text x="230.0" y="61.0" text-anchor="middle" font-size="11.5">I/Q-Mischer</text>
+        <rect x="286.0" y="26.0" width="80.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="326.0" y="46.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Treiber</text>
+        <text x="326.0" y="61.0" text-anchor="middle" font-size="11.5">2 × BD139</text>
+        <rect x="382.0" y="26.0" width="88.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="426.0" y="46.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Endstufe</text>
+        <text x="426.0" y="61.0" text-anchor="middle" font-size="11.5">Klasse AB</text>
+        <path d="M174.0 49.0L190.0 49.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M190.0 49.0L182.0 53.0L182.0 45.0Z" fill="#333"/>
+        <path d="M270.0 49.0L286.0 49.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M286.0 49.0L278.0 53.0L278.0 45.0Z" fill="#333"/>
+        <path d="M366.0 49.0L382.0 49.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M382.0 49.0L374.0 53.0L374.0 45.0Z" fill="#333"/>
+        <text x="426.0" y="88.0" text-anchor="middle" font-size="11" fill="#8a8a85">mit Kühlkörper</text>
+        <rect x="486.0" y="26.0" width="52.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="512.0" y="46.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Tief-</text>
+        <text x="512.0" y="61.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">pass</text>
+        <path d="M470.0 49.0L486.0 49.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M486.0 49.0L478.0 53.0L478.0 45.0Z" fill="#333"/>
+        <line x1="538.0" y1="49.0" x2="560.0" y2="49.0" stroke="#333" stroke-width="1.6"/>
+        <line x1="560.0" y1="49.0" x2="560.0" y2="19.0" stroke="#333" stroke-width="1.6"/>
+        <path d="M551.0 19.0L569.0 19.0L560.0 33.0Z" fill="none" stroke="#333" stroke-width="1.6"/>
+        <line x1="10" y1="100" x2="570" y2="100" stroke="#e8e5e0"/>
+        <text x="10.0" y="164.0" text-anchor="start" font-size="13" fill="#b3541e" font-weight="600">Polar</text>
+        <text x="10.0" y="179.0" text-anchor="start" font-size="11" fill="#b3541e">Standard</text>
+        <rect x="88.0" y="114.0" width="86.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="131.0" y="134.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Si5351</text>
+        <text x="131.0" y="149.0" text-anchor="middle" font-size="11.5">Phase per I²C</text>
+        <path d="M174.0 137.0L382.0 137.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M382.0 137.0L374.0 141.0L374.0 133.0Z" fill="#333"/>
+        <text x="278.0" y="131.0" text-anchor="middle" font-size="11">Takt</text>
+        <rect x="88.0" y="174.0" width="86.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="131.0" y="194.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Pico 2</text>
+        <text x="131.0" y="209.0" text-anchor="middle" font-size="11.5">PWM 384 kHz</text>
+        <rect x="190.0" y="174.0" width="140.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="260.0" y="194.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Abwärtswandler</text>
+        <text x="260.0" y="209.0" text-anchor="middle" font-size="11.5">mit LC-Filter</text>
+        <path d="M174.0 197.0L190.0 197.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M190.0 197.0L182.0 201.0L182.0 193.0Z" fill="#333"/>
+        <path d="M330.0 197.0L382.0 197.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M382.0 197.0L374.0 201.0L374.0 193.0Z" fill="#333"/>
+        <text x="356.0" y="191.0" text-anchor="middle" font-size="11">V_ENV</text>
+        <rect x="382.0" y="114.0" width="88.0" height="106.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="426.0" y="156.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Endstufe</text>
+        <text x="426.0" y="171.5" text-anchor="middle" font-size="11.5">Klasse E</text>
+        <text x="426.0" y="186.5" text-anchor="middle" font-size="11.5">3 × BS170</text>
+        <text x="426.0" y="236.0" text-anchor="middle" font-size="11" fill="#8a8a85">ohne Kühlkörper</text>
+        <rect x="486.0" y="144.0" width="52.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="512.0" y="164.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Tief-</text>
+        <text x="512.0" y="179.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">pass</text>
+        <path d="M470.0 167.0L486.0 167.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M486.0 167.0L478.0 171.0L478.0 163.0Z" fill="#333"/>
+        <line x1="538.0" y1="167.0" x2="560.0" y2="167.0" stroke="#333" stroke-width="1.6"/>
+        <line x1="560.0" y1="167.0" x2="560.0" y2="137.0" stroke="#333" stroke-width="1.6"/>
+        <path d="M551.0 137.0L569.0 137.0L560.0 151.0Z" fill="none" stroke="#333" stroke-width="1.6"/>
+        <line x1="10" y1="252" x2="570" y2="252" stroke="#e8e5e0"/>
+        <text x="10.0" y="316.0" text-anchor="start" font-size="13" fill="#333" font-weight="600">Hybrid</text>
+        <text x="10.0" y="331.0" text-anchor="start" font-size="11">Option</text>
+        <rect x="88.0" y="266.0" width="86.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="131.0" y="286.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Codec-DAC</text>
+        <text x="131.0" y="301.0" text-anchor="middle" font-size="11.5">I und Q</text>
+        <rect x="190.0" y="266.0" width="80.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="230.0" y="286.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">QSE</text>
+        <text x="230.0" y="301.0" text-anchor="middle" font-size="11.5">I/Q-Mischer</text>
+        <rect x="286.0" y="266.0" width="80.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="326.0" y="286.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Begrenzer</text>
+        <text x="326.0" y="301.0" text-anchor="middle" font-size="11.5">Komparator</text>
+        <path d="M174.0 289.0L190.0 289.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M190.0 289.0L182.0 293.0L182.0 285.0Z" fill="#333"/>
+        <path d="M270.0 289.0L286.0 289.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M286.0 289.0L278.0 293.0L278.0 285.0Z" fill="#333"/>
+        <path d="M366.0 289.0L382.0 289.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M382.0 289.0L374.0 293.0L374.0 285.0Z" fill="#333"/>
+        <rect x="88.0" y="326.0" width="86.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="131.0" y="346.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Pico 2</text>
+        <text x="131.0" y="361.0" text-anchor="middle" font-size="11.5">PWM 384 kHz</text>
+        <rect x="190.0" y="326.0" width="140.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="260.0" y="346.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Abwärtswandler</text>
+        <text x="260.0" y="361.0" text-anchor="middle" font-size="11.5">mit LC-Filter</text>
+        <path d="M174.0 349.0L190.0 349.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M190.0 349.0L182.0 353.0L182.0 345.0Z" fill="#333"/>
+        <path d="M330.0 349.0L382.0 349.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M382.0 349.0L374.0 353.0L374.0 345.0Z" fill="#333"/>
+        <text x="356.0" y="343.0" text-anchor="middle" font-size="11">V_ENV</text>
+        <rect x="382.0" y="266.0" width="88.0" height="106.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="426.0" y="308.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Endstufe</text>
+        <text x="426.0" y="323.5" text-anchor="middle" font-size="11.5">Klasse E</text>
+        <text x="426.0" y="338.5" text-anchor="middle" font-size="11.5">3 × BS170</text>
+        <rect x="486.0" y="296.0" width="52.0" height="46.0" rx="5" fill="#fff" stroke="#333" stroke-width="1.4"/>
+        <text x="512.0" y="316.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">Tief-</text>
+        <text x="512.0" y="331.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#333">pass</text>
+        <path d="M470.0 319.0L486.0 319.0" fill="none" stroke="#333" stroke-width="1.6"/>
+        <path d="M486.0 319.0L478.0 323.0L478.0 315.0Z" fill="#333"/>
+        <line x1="538.0" y1="319.0" x2="560.0" y2="319.0" stroke="#333" stroke-width="1.6"/>
+        <line x1="560.0" y1="319.0" x2="560.0" y2="289.0" stroke="#333" stroke-width="1.6"/>
+        <path d="M551.0 289.0L569.0 289.0L560.0 303.0Z" fill="none" stroke="#333" stroke-width="1.6"/>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Drei Wege zum SSB-Signal; auf der Platine sind Polar und Hybrid.</figcaption>
+</figure>
+
+**Linear, so hätte er ausgesehen.** Der klassische Weg, wie in den meisten
+SDR-Transceivern. Der Pico rechnet das SSB-Signal als zwei Tonfrequenzsignale
+I und Q aus, der DAC des Codecs gibt sie aus, und ein QSE setzt sie auf 14 MHz
+um. Der QSE ist ein Tayloe-Schalter wie der Detektor, nur rückwärts betrieben.
+Heraus kommt ein fertiges SSB-Signal mit 0,1 bis 1 mW. Danach muss jede Stufe
+linear verstärken, das Signal also nur größer machen, ohne es zu verformen:
+eine Vorstufe mit 15 bis 20 dB, ein Treiber aus zwei BD139 auf 0,3 bis 0,5 W
+und eine Endstufe aus zwei IRF510 im Gegentakt, Klasse AB, mit Übertragern auf
+Ferritkernen.
+
+Linear heißt: Die Transistoren leiten immer ein Stück weit und arbeiten wie
+veränderliche Widerstände. Dabei wird viel Leistung zu Wärme. Bei voller
+Leistung schafft die Endstufe etwa 50 %, bei halber Amplitude nur noch die
+Hälfte davon. Bei FT8 oder CW werden 5 bis 6 W zu Wärme, also braucht es einen
+Kühlkörper. Dazu kommen ein Ruhestrom, den die Firmware nachregeln muss, zwei
+bis drei Übertrager zum Wickeln und 40 bis 50 dB Verstärkung auf einer
+Platine, die gern schwingt. Ohne digitale Vorverzerrung erreicht so eine
+Endstufe etwa −30 bis −36 dBc IMD3. Das sind Werte aus der Recherche, den
+linearen Weg habe ich nicht simuliert. Dafür ist er breitbandig: Nur die
+Filter hängen vom Band ab, und alle Betriebsarten laufen über denselben Weg.
+
+**Polar, der gewählte Weg.** Polar zerlegt das Signal in Hüllkurve und Phase
+und erzeugt beide getrennt. Die Phase steckt im Takt: Der Si5351 liefert ein
+Rechteck mit der Sendefrequenz, dessen Flanken dort liegen, wo der Sinus durch
+null gehen soll. Damit schalten drei BS170, die parallel arbeiten. Sie sind
+Schalter, keine Verstärker.
+
+Klasse E heißt: Ein Schwingkreis hinter dem Schalter formt aus dem Rechteck
+einen Sinus. Er ist so abgestimmt, dass die Drainspannung genau dann bei null
+ankommt, wenn der Transistor wieder einschaltet (Abb. 12). Strom und Spannung
+treffen kaum zusammen, also geht wenig verloren: 80 bis 85 % Wirkungsgrad, und
+das bei jeder Aussteuerung.
+
+Die Amplitude am Ausgang ist proportional zur Versorgungsspannung des
+Schalters (Abb. 13). Also steuert die Hüllkurve die Versorgung: Der Pico
+erzeugt eine PWM mit 384 kHz, ein Abwärtswandler aus zwei MOSFETs macht daraus
+eine Spannung von 0 bis 11 V, und ein LC-Filter 4. Ordnung glättet sie. Im
+Schaltplan heißt sie V_ENV.
+
+Der Haken: Der Si5351 kennt keine Phase, nur Frequenzen. Die Firmware schreibt
+ihm über den seriellen Bus I²C 16 000-mal pro Sekunde eine neue Frequenz, so
+gewählt, dass er beim nächsten Update die gewünschte Phase erreicht (Abb. 2
+und 3). Hüllkurve und Phase laufen durch verschiedene Wege und müssen trotzdem
+auf wenige Mikrosekunden genau zusammenpassen. Die Fehler der Endstufe gleicht
+eine Vorverzerrung aus, die das Gerät selbst einmisst. Die Qualität steckt also
+in der Firmware.
+
+**Hybrid, die Option auf derselben Platine.** Der Hybrid nimmt den Anfang des
+linearen Wegs und das Ende des polaren. DAC und QSE erzeugen wie beim linearen
+Sender ein kleines, fertiges SSB-Signal. Statt es linear zu verstärken, gibt
+der Hybrid es auf einen schnellen Komparator, den Begrenzer. Der kippt bei
+jedem Nulldurchgang und liefert ein Rechteck: Die Amplitude ist weg, die Phase
+bleibt. Ein Umschalter vor der Endstufe wählt, ob sie ihren Takt vom Si5351
+oder vom Begrenzer bekommt. Die Hüllkurve kommt in beiden Fällen vom
+Abwärtswandler.
+
+Der Vorteil: Die Phase entsteht ohne I²C-Updates, der DAC liefert 96 000 Werte
+pro Sekunde. Der Phasenpfad allein erreicht so −78 dBc statt −50 dBc (Abb. 4).
+Der Preis sind zwei neue Empfindlichkeiten. Ein Ungleichgewicht zwischen I und
+Q und ein Rest des Trägers bleiben beim linearen Sender schmale Linien, der
+Begrenzer macht daraus breitbandige Verzerrung. Und der Begrenzer arbeitet mit
+einem halben Volt, hinter ihm folgen 40 bis 50 dB Verstärkung bis zur Antenne:
+Was vom Ausgang zurückkoppelt, verbiegt die Phase. Beides zeigen die Kurven
+weiter unten.
+
+Die Teile des Hybrids sind auf der Platine bestückt, die Firmware schaltet um.
+Über die Buchse J601, zunächst unbestückt, lässt sich das QSE-Signal für eine
+lineare Endstufe herausführen, als Vergleich und Rückfallebene.
+
+| | linear | polar | hybrid |
+|---|---|---|---|
+| Phase aus | QSE | Si5351 | QSE und Begrenzer |
+| Endstufe | 2 × IRF510, Klasse AB | 3 × BS170, Klasse E | 3 × BS170, Klasse E |
+| Wirkungsgrad | ≈ 50 %, leise weniger | 80–85 % | 80–85 % |
+| Kühlkörper | ja | nein | nein |
+| IMD3 im Zweiton | −30 bis −36 dBc | −43 dBc | −51 dBc |
+| Strom bei FT8 | 0,91 A | 0,56 A | wie polar |
+| Strom bei Sprache | 0,31 A | 0,04 A | wie polar |
+| Teile des Senders | 7–11 € | 3–5 € | 4–8 € |
+| heikel | Schwingneigung, Wärme | Updates des Si5351 | I/Q-Abgleich, Rückkopplung |
+{: .messwerte}
+
+IMD3 linear: Recherche, ohne Vorverzerrung. Polar und Hybrid: simuliert, mit
+Vorverzerrung und angenommenen Werten der Endstufe. Strom bei 5 W PEP an 12 V,
+Sprache unbearbeitet, abgeschätzt.
+{: .legende}
+
+### Warum polar
+{: #warum-polar}
+
+Für polar habe ich mich aus vier Gründen entschieden:
+
+1. **Weniger Teile, keine Wärme:** kein Kühlkörper, keine Übertrager, keine 40
+   bis 50 dB lineare Verstärkung, die schwingen kann. Der Senderteil kostet 3
+   bis 5 € statt 7 bis 11 €.
+2. **Weniger Strom:** Beim Sprechen braucht Polar ein Fünftel bis ein Achtel
+   des Stroms. Mit einem 50-Wh-Akku und 20 % Sendeanteil läuft das Gerät etwa
+   29 statt 19 Stunden.
+3. **Die Qualität steckt in der Firmware:** Gerechnet sind −43 dBc mit dem
+   Si5351 und −51 dBc mit dem Hybrid. Ein linearer Sender ohne Vorverzerrung
+   liegt bei −30 bis −36 dBc, der QMX, der ebenfalls polar sendet, bei etwa
+   −34 dBc. Was die Firmware besser macht, bekommt jedes gebaute Gerät mit
+   einem Update.
+4. **Das Risiko ist abgefedert:** Ob der Si5351 die schnellen Updates
+   mitmacht, klärt der Schnelltest. Wenn nicht, schaltet die Firmware auf den
+   Hybrid um, ohne neue Platine.
+
+Der Preis: Polar hat mehr Fehlerquellen als linear, die Endstufe muss für
+jedes Band abgestimmt werden, und ohne Selbstkalibrierung über den Empfänger
+wird das Signal nicht sauber.
+
+### Alle Kurven der Polar-Simulation
+{: #kurven-polar}
+
+Die Simulation bildet den ganzen Sender im Rechner nach. Oben im Beitrag
+stehen die wichtigsten Ergebnisse, hier kommen alle übrigen Kurven. Fast alle
+zeigen eine Verzerrung in dB über einer Größe, die beim Bau oder in der
+Firmware festgelegt wird: je tiefer, desto sauberer. Das Ziel aus der
+Recherche: Alles Unerwünschte liegt mindestens 50 dB unter dem Nutzsignal.
+Zuerst eine Lesehilfe für die Kurven weiter oben:
+
+- **Abb. 4, IMD3 über der Update-Rate:** Die x-Achse ist logarithmisch. Jede
+  Verdopplung der Rate bringt etwa 12 dB, weil der Fehler zwischen zwei
+  Updates mit dem Quadrat ihres Abstands wächst. Hüllkurve und Endstufe sind
+  hier ideal, gezeigt ist nur der Phasenpfad.
+- **Abb. 5, AM-PM:** Ohne Korrektur kostet schon eine kleine Phasendrehung
+  viel. Je genauer das eingemessene Modell, desto tiefer die Kurve.
+- **Abb. 6, alle Fehler zusammen:** Jeder Punkt ist ein kompletter Sender mit
+  allen Fehlern gleichzeitig. Vier davon kommen in den Spektren unten wieder,
+  kurz S1 bis S4: S1 mit 12 000 Updates und unkalibrierter Endstufe, S2 die
+  QMX-Klasse, S3 OpenShortWave polar mit 16 000 Updates und S4 der gut
+  kalibrierte Hybrid.
+- **Abb. 7, Zweiton-Spektren:** Jede senkrechte Linie ist eine Frequenz. Die
+  beiden bei 0 dBc sind die Töne, alle anderen sind Verzerrung, im Abstand von
+  1200 Hz, dem Abstand der Töne.
+- **Abb. 8, Pegelstatistik:** Die Kurve zeigt, welchen Anteil der Zeit die
+  Leistung unter einem Pegel liegt. Echte Sprache ist fast die Hälfte der Zeit
+  mehr als 30 dB leiser als ihre Spitze.
+- **Abb. 9, Stromaufnahme:** abgeschätzt aus den Wirkungsgraden, nicht
+  simuliert.
+
+#### Phasenpfad mit Sprache
+
+Abb. 4 zeigt den Zweiton. Mit dem sprachähnlichen Signal, Rauschen zwischen
+300 und 2700 Hz, sieht es so aus:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 318" role="img"
+         aria-label="Liniendiagramm: Leistung im Nachbarkanal mit dem sprachähnlichen Signal über der Update-Rate des Si5351 von 4800 bis 48 000 pro Sekunde, logarithmisch. Drei fast gleiche, fallende Linien: Standard, mit Projektion und zusätzlich nullsynchron; bei 16 000 Updates pro Sekunde −45,2 und −47,3 dB. Die Kniffe bringen hier nur etwa 2 dB. Waagrechte Linie bei −92 dB: der Phasenpfad des Hybrids.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="38.0" y="16.0">Standard</text>
+        <line x1="109.9" y1="12.0" x2="131.9" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="137.9" y="16.0">+ Projektion</text>
+        <line x1="234.8" y1="12.0" x2="256.8" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="262.8" y="16.0">+ nullsynchron</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">Nachbarkanal in dB, tiefer ist besser</text>
+        <line x1="52.0" y1="249.6" x2="560.0" y2="249.6" stroke="#e8e5e0"/>
+        <text x="45.0" y="253.6" text-anchor="end">−90</text>
+        <line x1="52.0" y1="224.9" x2="560.0" y2="224.9" stroke="#e8e5e0"/>
+        <text x="45.0" y="228.9" text-anchor="end">−80</text>
+        <line x1="52.0" y1="200.2" x2="560.0" y2="200.2" stroke="#e8e5e0"/>
+        <text x="45.0" y="204.2" text-anchor="end">−70</text>
+        <line x1="52.0" y1="175.5" x2="560.0" y2="175.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="179.5" text-anchor="end">−60</text>
+        <line x1="52.0" y1="150.8" x2="560.0" y2="150.8" stroke="#e8e5e0"/>
+        <text x="45.0" y="154.8" text-anchor="end">−50</text>
+        <line x1="52.0" y1="126.1" x2="560.0" y2="126.1" stroke="#e8e5e0"/>
+        <text x="45.0" y="130.1" text-anchor="end">−40</text>
+        <line x1="52.0" y1="101.4" x2="560.0" y2="101.4" stroke="#e8e5e0"/>
+        <text x="45.0" y="105.4" text-anchor="end">−30</text>
+        <line x1="52.0" y1="76.7" x2="560.0" y2="76.7" stroke="#e8e5e0"/>
+        <text x="45.0" y="80.7" text-anchor="end">−20</text>
+        <line x1="52.0" y1="52.0" x2="560.0" y2="52.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="56.0" text-anchor="end">−10</text>
+        <line x1="69.9" y1="52.0" x2="69.9" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="175.0" y1="52.0" x2="175.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="258.4" y1="52.0" x2="258.4" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="317.6" y1="52.0" x2="317.6" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="401.0" y1="52.0" x2="401.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="460.1" y1="52.0" x2="460.1" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="543.5" y1="52.0" x2="543.5" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="52.0" y1="255.8" x2="560.0" y2="255.8" stroke="#8a8a85" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="556.0" y="250.8" text-anchor="end" font-size="11">Phasenpfad des Hybrids (DAC 96 kHz): −92 dB</text>
+        <path d="M69.9 60.9L115.8 81.7L175.0 101.2L212.5 112.3L258.4 124.9L317.6 138.9L355.1 147.9L401.0 157.4L460.1 168.7L543.5 187.0" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <circle cx="69.9" cy="60.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="115.8" cy="81.7" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="175.0" cy="101.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="212.5" cy="112.3" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="258.4" cy="124.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="317.6" cy="138.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="355.1" cy="147.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="401.0" cy="157.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="460.1" cy="168.7" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="543.5" cy="187.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M69.9 74.5L115.8 90.2L175.0 106.8L212.5 116.0L258.4 127.8L317.6 141.0L355.1 149.7L401.0 159.1L460.1 170.4L543.5 188.0" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="69.9" cy="74.5" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="115.8" cy="90.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="175.0" cy="106.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="212.5" cy="116.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="258.4" cy="127.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="317.6" cy="141.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="355.1" cy="149.7" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="401.0" cy="159.1" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="460.1" cy="170.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="543.5" cy="188.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M69.9 66.6L115.8 86.4L175.0 105.9L212.5 118.1L258.4 130.8L317.6 144.1L355.1 151.9L401.0 161.0L460.1 172.6L543.5 188.8" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="69.9" cy="66.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="115.8" cy="86.4" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="175.0" cy="105.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="212.5" cy="118.1" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="258.4" cy="130.8" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="317.6" cy="144.1" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="355.1" cy="151.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="401.0" cy="161.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="460.1" cy="172.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="543.5" cy="188.8" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <text x="329.5" y="135.2" text-anchor="start" font-size="11">−45,2</text>
+        <text x="307.0" y="152.7" text-anchor="end" font-size="11" fill="#b3541e">−47,3</text>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#b8b5ae"/>
+        <line x1="69.9" y1="262.0" x2="69.9" y2="266.0" stroke="#b8b5ae"/>
+        <text x="69.9" y="279.0" text-anchor="middle">4,8</text>
+        <line x1="175.0" y1="262.0" x2="175.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="175.0" y="279.0" text-anchor="middle">8</text>
+        <line x1="258.4" y1="262.0" x2="258.4" y2="266.0" stroke="#b8b5ae"/>
+        <text x="258.4" y="279.0" text-anchor="middle">12</text>
+        <line x1="317.6" y1="262.0" x2="317.6" y2="266.0" stroke="#b8b5ae"/>
+        <text x="317.6" y="279.0" text-anchor="middle">16</text>
+        <line x1="401.0" y1="262.0" x2="401.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="401.0" y="279.0" text-anchor="middle">24</text>
+        <line x1="460.1" y1="262.0" x2="460.1" y2="266.0" stroke="#b8b5ae"/>
+        <text x="460.1" y="279.0" text-anchor="middle">32</text>
+        <line x1="543.5" y1="262.0" x2="543.5" y2="266.0" stroke="#b8b5ae"/>
+        <text x="543.5" y="279.0" text-anchor="middle">48</text>
+        <text x="306.0" y="298.0" text-anchor="middle">Updates pro Sekunde, in Tausend, logarithmisch</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Nur der Phasenpfad, sprachähnliches Signal.</figcaption>
+</figure>
+
+Wieder bringt jede Verdopplung der Rate 12 dB und mehr. Die beiden Kniffe
+helfen hier aber nur etwa 2 dB: Die Zweiton-Hüllkurve hat echte Nullstellen,
+Sprache dagegen viele flache Einbrüche, bei denen sich die Phase schnell
+dreht, aber ohne Sprung. Mit 16 000 Updates pro Sekunde liegt der
+Nachbarkanal bei −47 dB.
+
+Abb. 7 zeigt die Zweiton-Spektren von S2 und S3. Hier die von S1 und S4:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 338" role="img"
+         aria-label="Zwei Spektren übereinander, Abstand vom Träger minus 10 bis plus 12,5 kHz, im Stil der Zweiton-Spektren weiter oben. Oben 12 000 Updates ohne Kalibrierung der Endstufe: IMD3 −30 dBc, die Intermodulationslinien links und rechts der Töne liegen zwischen minus 28 und minus 47 dBc. Unten der gut kalibrierte Hybrid: IMD3 −51 dBc, viele kleinere Linien zwischen minus 55 und minus 100 dBc, auch zwischen den Intermodulationslinien.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <text x="10.0" y="24.0" font-weight="600" fill="#333">12 kS/s, Endstufe unkalibriert</text>
+        <text x="560.0" y="24.0" text-anchor="end" font-weight="600" fill="#333">IMD3 −30 dBc</text>
+        <line x1="52.0" y1="142.0" x2="560.0" y2="142.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="146.0" text-anchor="end">−100</text>
+        <line x1="52.0" y1="120.8" x2="560.0" y2="120.8" stroke="#e8e5e0"/>
+        <text x="45.0" y="124.8" text-anchor="end">−80</text>
+        <line x1="52.0" y1="99.6" x2="560.0" y2="99.6" stroke="#e8e5e0"/>
+        <text x="45.0" y="103.6" text-anchor="end">−60</text>
+        <line x1="52.0" y1="78.4" x2="560.0" y2="78.4" stroke="#e8e5e0"/>
+        <text x="45.0" y="82.4" text-anchor="end">−40</text>
+        <line x1="52.0" y1="57.2" x2="560.0" y2="57.2" stroke="#e8e5e0"/>
+        <text x="45.0" y="61.2" text-anchor="end">−20</text>
+        <line x1="52.0" y1="36.0" x2="560.0" y2="36.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="40.0" text-anchor="end">0</text>
+        <path d="M58.5 142.0V72.5M84.7 142.0V71.0M110.9 142.0V69.9M137.0 142.0V69.1M163.2 142.0V68.6M189.4 142.0V68.6M215.5 142.0V69.2M241.7 142.0V70.0M267.8 142.0V66.4M294.0 142.0V35.7M320.2 142.0V36.3M346.3 142.0V70.4M372.5 142.0V69.4M398.7 142.0V71.0M424.8 142.0V72.6M451.0 142.0V74.2M477.2 142.0V76.2M503.3 142.0V78.5M529.5 142.0V81.5M555.6 142.0V85.3" stroke="#333" stroke-width="1.6" fill="none"/>
+        <line x1="52.0" y1="142.0" x2="560.0" y2="142.0" stroke="#b8b5ae"/>
+        <line x1="60.7" y1="142.0" x2="60.7" y2="146.0" stroke="#b8b5ae"/>
+        <line x1="115.2" y1="142.0" x2="115.2" y2="146.0" stroke="#b8b5ae"/>
+        <line x1="169.7" y1="142.0" x2="169.7" y2="146.0" stroke="#b8b5ae"/>
+        <line x1="224.2" y1="142.0" x2="224.2" y2="146.0" stroke="#b8b5ae"/>
+        <line x1="278.7" y1="142.0" x2="278.7" y2="146.0" stroke="#b8b5ae"/>
+        <line x1="333.3" y1="142.0" x2="333.3" y2="146.0" stroke="#b8b5ae"/>
+        <line x1="387.8" y1="142.0" x2="387.8" y2="146.0" stroke="#b8b5ae"/>
+        <line x1="442.3" y1="142.0" x2="442.3" y2="146.0" stroke="#b8b5ae"/>
+        <line x1="496.8" y1="142.0" x2="496.8" y2="146.0" stroke="#b8b5ae"/>
+        <line x1="551.3" y1="142.0" x2="551.3" y2="146.0" stroke="#b8b5ae"/>
+        <text x="10.0" y="172.0" font-weight="600" fill="#333">OSW hybrid: QSE und Begrenzer, gut kalibriert</text>
+        <text x="560.0" y="172.0" text-anchor="end" font-weight="600" fill="#b3541e">IMD3 −51 dBc</text>
+        <line x1="52.0" y1="290.0" x2="560.0" y2="290.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="294.0" text-anchor="end">−100</text>
+        <line x1="52.0" y1="268.8" x2="560.0" y2="268.8" stroke="#e8e5e0"/>
+        <text x="45.0" y="272.8" text-anchor="end">−80</text>
+        <line x1="52.0" y1="247.6" x2="560.0" y2="247.6" stroke="#e8e5e0"/>
+        <text x="45.0" y="251.6" text-anchor="end">−60</text>
+        <line x1="52.0" y1="226.4" x2="560.0" y2="226.4" stroke="#e8e5e0"/>
+        <text x="45.0" y="230.4" text-anchor="end">−40</text>
+        <line x1="52.0" y1="205.2" x2="560.0" y2="205.2" stroke="#e8e5e0"/>
+        <text x="45.0" y="209.2" text-anchor="end">−20</text>
+        <line x1="52.0" y1="184.0" x2="560.0" y2="184.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="188.0" text-anchor="end">0</text>
+        <path d="M58.5 290.0V257.4M69.4 290.0V287.2M84.7 290.0V256.9M95.6 290.0V286.2M106.5 290.0V289.7M110.9 290.0V256.1M121.8 290.0V284.7M132.7 290.0V285.6M137.0 290.0V254.9M147.9 290.0V282.5M152.3 290.0V289.0M158.8 290.0V281.8M163.2 290.0V253.2M174.1 290.0V278.1M178.5 290.0V287.1M185.0 290.0V277.5M189.4 290.0V250.9M193.7 290.0V288.6M200.3 290.0V273.5M204.6 290.0V284.2M211.2 290.0V273.9M215.5 290.0V247.9M219.9 290.0V287.1M226.4 290.0V265.8M230.8 290.0V278.9M237.3 290.0V243.4M241.7 290.0V244.4M246.0 290.0V284.2M252.6 290.0V251.1M256.9 290.0V273.9M263.5 290.0V243.4M267.8 290.0V238.2M272.2 290.0V280.4M278.7 290.0V241.2M283.1 290.0V266.0M289.6 290.0V274.1M294.0 290.0V184.0M298.4 290.0V276.5M304.9 290.0V251.2M309.3 290.0V251.2M315.8 290.0V277.4M320.2 290.0V184.0M324.5 290.0V273.0M331.1 290.0V265.9M335.4 290.0V241.2M342.0 290.0V281.6M346.3 290.0V240.6M350.7 290.0V243.4M357.2 290.0V273.4M361.6 290.0V251.2M368.1 290.0V285.5M372.5 290.0V248.2M376.9 290.0V243.4M383.4 290.0V278.9M387.8 290.0V266.0M394.3 290.0V289.4M398.7 290.0V254.1M403.0 290.0V273.3M409.6 290.0V281.9M413.9 290.0V273.4M424.8 290.0V261.6M429.2 290.0V276.7M435.7 290.0V285.5M440.1 290.0V278.9M451.0 290.0V272.3M455.3 290.0V280.8M461.9 290.0V289.3M466.2 290.0V282.1M477.2 290.0V272.7M481.5 290.0V285.1M492.4 290.0V285.5M503.3 290.0V267.3M507.7 290.0V288.1M518.6 290.0V287.3M529.5 290.0V264.6M555.6 290.0V263.1" stroke="#b3541e" stroke-width="1.6" fill="none"/>
+        <line x1="52.0" y1="290.0" x2="560.0" y2="290.0" stroke="#b8b5ae"/>
+        <line x1="60.7" y1="290.0" x2="60.7" y2="294.0" stroke="#b8b5ae"/>
+        <text x="60.7" y="307.0" text-anchor="middle">−10</text>
+        <line x1="115.2" y1="290.0" x2="115.2" y2="294.0" stroke="#b8b5ae"/>
+        <text x="115.2" y="307.0" text-anchor="middle">−7,5</text>
+        <line x1="169.7" y1="290.0" x2="169.7" y2="294.0" stroke="#b8b5ae"/>
+        <text x="169.7" y="307.0" text-anchor="middle">−5</text>
+        <line x1="224.2" y1="290.0" x2="224.2" y2="294.0" stroke="#b8b5ae"/>
+        <text x="224.2" y="307.0" text-anchor="middle">−2,5</text>
+        <line x1="278.7" y1="290.0" x2="278.7" y2="294.0" stroke="#b8b5ae"/>
+        <text x="278.7" y="307.0" text-anchor="middle">0</text>
+        <line x1="333.3" y1="290.0" x2="333.3" y2="294.0" stroke="#b8b5ae"/>
+        <text x="333.3" y="307.0" text-anchor="middle">2,5</text>
+        <line x1="387.8" y1="290.0" x2="387.8" y2="294.0" stroke="#b8b5ae"/>
+        <text x="387.8" y="307.0" text-anchor="middle">5</text>
+        <line x1="442.3" y1="290.0" x2="442.3" y2="294.0" stroke="#b8b5ae"/>
+        <text x="442.3" y="307.0" text-anchor="middle">7,5</text>
+        <line x1="496.8" y1="290.0" x2="496.8" y2="294.0" stroke="#b8b5ae"/>
+        <text x="496.8" y="307.0" text-anchor="middle">10</text>
+        <line x1="551.3" y1="290.0" x2="551.3" y2="294.0" stroke="#b8b5ae"/>
+        <text x="551.3" y="307.0" text-anchor="middle">12,5</text>
+        <text x="306.0" y="326.0" text-anchor="middle">Abstand vom unterdrückten Träger in kHz</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Die übrigen Zweiton-Spektren: unkalibriert und Hybrid.</figcaption>
+</figure>
+
+Ohne Kalibrierung der Endstufe liegen die Intermodulationslinien zwischen
+−28 und −47 dBc und fallen nach außen kaum ab. Der kalibrierte Hybrid hat viel
+kleinere Linien, dafür mehr davon: das Spiegelbild der Töne links vom Träger
+bei etwa −56 dBc und Mischprodukte, die der Begrenzer aus Spiegel, Trägerrest
+und Tönen macht.
+Beim Weg über den Si5351 gibt es beides nicht.
+
+#### Hüllkurve und Phase müssen gleichzeitig ankommen
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 318" role="img"
+         aria-label="Liniendiagramm: Intermodulation über dem Zeitversatz zwischen Hüllkurve und Phase von 1 bis 100 Mikrosekunden, logarithmisch. Die simulierten Punkte liegen genau auf der Geraden der Formel: minus 101 dBc bei 1 µs, −60,9 bei 10 µs, −48,8 bei 20 µs, −21,1 bei 100 µs. Jede Verdopplung kostet 12 dB. IMD5 und IMD9 liegen auf denselben Punkten. Markiert sind das Ziel von minus 60 dBc und die 11 Mikrosekunden Laufzeit des LC-Filters, die die Firmware ausgleicht.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#333" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="38.0" y="16.0">Formel</text>
+        <line x1="97.4" y1="12.0" x2="119.4" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="125.4" y="16.0">IMD3, simuliert</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">IMD in dBc, tiefer ist besser</text>
+        <line x1="52.0" y1="250.3" x2="560.0" y2="250.3" stroke="#e8e5e0"/>
+        <text x="45.0" y="254.3" text-anchor="end">−100</text>
+        <line x1="52.0" y1="203.7" x2="560.0" y2="203.7" stroke="#e8e5e0"/>
+        <text x="45.0" y="207.7" text-anchor="end">−80</text>
+        <line x1="52.0" y1="157.0" x2="560.0" y2="157.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="161.0" text-anchor="end">−60</text>
+        <line x1="52.0" y1="110.3" x2="560.0" y2="110.3" stroke="#e8e5e0"/>
+        <text x="45.0" y="114.3" text-anchor="end">−40</text>
+        <line x1="52.0" y1="63.7" x2="560.0" y2="63.7" stroke="#e8e5e0"/>
+        <text x="45.0" y="67.7" text-anchor="end">−20</text>
+        <line x1="63.1" y1="52.0" x2="63.1" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="136.4" y1="52.0" x2="136.4" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="233.3" y1="52.0" x2="233.3" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="306.5" y1="52.0" x2="306.5" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="379.8" y1="52.0" x2="379.8" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="476.7" y1="52.0" x2="476.7" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="549.9" y1="52.0" x2="549.9" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="52.0" y1="157.0" x2="560.0" y2="157.0" stroke="#8a8a85" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <text x="549.9" y="171.0" text-anchor="end" font-size="11">Ziel des Projekts: −60 dBc</text>
+        <line x1="316.6" y1="52.0" x2="316.6" y2="262.0" stroke="#8a8a85" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="320.6" y="70.7" text-anchor="start" font-size="11">11 µs: Laufzeit des LC-Filters</text>
+        <path d="M63.1 252.4L106.0 235.9L136.4 224.3L179.3 207.8L233.3 187.1L268.8 173.5L306.5 159.0L349.4 142.6L379.8 130.9L422.7 114.5L476.7 93.8L512.2 80.2L549.9 65.7" fill="none" stroke="#333" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 3"/>
+        <path d="M63.1 252.0L106.0 235.7L136.4 224.1L179.3 207.7L233.3 187.0L268.8 173.4L306.5 159.0L349.4 142.6L379.8 130.9L422.7 114.6L476.7 94.0L512.2 80.5L549.9 66.3" fill="none" stroke="#b3541e" stroke-width="0" stroke-linejoin="round"/>
+        <circle cx="63.1" cy="252.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="106.0" cy="235.7" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="136.4" cy="224.1" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="179.3" cy="207.7" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="233.3" cy="187.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="268.8" cy="173.4" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.5" cy="159.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="349.4" cy="142.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="379.8" cy="130.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="422.7" cy="114.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="476.7" cy="94.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="512.2" cy="80.5" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="549.9" cy="66.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Zeitversatz zwischen Hüllkurve und Phase.</figcaption>
+</figure>
+
+Kommt die Hüllkurve um eine Zeit τ zu spät, passen Amplitude und Phase an
+jeder Nullstelle nicht mehr zusammen. Die Simulation trifft hier genau eine
+Formel: Jede Verdopplung des Versatzes kostet 12 dB, und alle ungeraden
+Ordnungen sind gleich stark, IMD3, IMD5 und IMD9 liegen aufeinander. Das ist
+typisch für Polar, die Verzerrung reicht weit über den Nachbarkanal hinaus.
+Für −60 dBc darf der Versatz höchstens 10 µs betragen. Das LC-Filter der
+Hüllkurve allein verzögert schon um 11 µs, deshalb verzögert die Firmware die
+Phase um genauso viel. Den Rest stellt die Selbstkalibrierung ein.
+
+#### Das Filter der Hüllkurve
+
+Der Abwärtswandler schaltet mit 384 kHz. Das LC-Filter dahinter soll die
+Hüllkurve bis etwa 20 kHz durchlassen und den Schalttakt sperren. Seine
+Grenzfrequenz ist ein Kompromiss:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 340" role="img"
+         aria-label="Liniendiagramm über der Grenzfrequenz des LC-Filters der Hüllkurve von 5 bis 80 Kilohertz, logarithmisch. Die IMD3 fällt mit steigender Grenzfrequenz stetig, beim Filter 4. Ordnung von −44,6 dBc bei 5 kHz auf −80,2 bei 40 kHz. Die stärkste Linie mehr als 20 Kilohertz neben dem Signal hat ein Optimum: beim Filter 2. Ordnung −68,4 dBc bei 15 kHz, darüber steigt sie bis −40,1 dBc bei 80 kHz; beim Filter 4. Ordnung −79,6 dBc bei 40 kHz, der Wert auf der Platine.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#333" stroke-width="2"/>
+        <text x="38.0" y="16.0">IMD3, LC 4. Ordnung</text>
+        <line x1="178.6" y1="12.0" x2="200.6" y2="12.0" stroke="#333" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="206.6" y="16.0">IMD3, LC 2. Ordnung</text>
+        <line x1="10.0" y1="30.0" x2="32.0" y2="30.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="38.0" y="34.0">stärkste Linie mehr als 20 kHz daneben, 4. Ordnung</text>
+        <line x1="372.0" y1="30.0" x2="394.0" y2="30.0" stroke="#b3541e" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="400.0" y="34.0">2. Ordnung</text>
+        <text x="10.0" y="60.0" font-weight="600" fill="#333">Verzerrung in dBc, tiefer ist besser</text>
+        <line x1="52.0" y1="284.0" x2="560.0" y2="284.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="288.0" text-anchor="end">−90</text>
+        <line x1="52.0" y1="245.1" x2="560.0" y2="245.1" stroke="#e8e5e0"/>
+        <text x="45.0" y="249.1" text-anchor="end">−80</text>
+        <line x1="52.0" y1="206.2" x2="560.0" y2="206.2" stroke="#e8e5e0"/>
+        <text x="45.0" y="210.2" text-anchor="end">−70</text>
+        <line x1="52.0" y1="167.3" x2="560.0" y2="167.3" stroke="#e8e5e0"/>
+        <text x="45.0" y="171.3" text-anchor="end">−60</text>
+        <line x1="52.0" y1="128.4" x2="560.0" y2="128.4" stroke="#e8e5e0"/>
+        <text x="45.0" y="132.4" text-anchor="end">−50</text>
+        <line x1="52.0" y1="89.5" x2="560.0" y2="89.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="93.5" text-anchor="end">−40</text>
+        <line x1="66.4" y1="70.0" x2="66.4" y2="284.0" stroke="#e8e5e0"/>
+        <line x1="136.5" y1="70.0" x2="136.5" y2="284.0" stroke="#e8e5e0"/>
+        <line x1="186.2" y1="70.0" x2="186.2" y2="284.0" stroke="#e8e5e0"/>
+        <line x1="256.2" y1="70.0" x2="256.2" y2="284.0" stroke="#e8e5e0"/>
+        <line x1="306.0" y1="70.0" x2="306.0" y2="284.0" stroke="#e8e5e0"/>
+        <line x1="376.0" y1="70.0" x2="376.0" y2="284.0" stroke="#e8e5e0"/>
+        <line x1="425.7" y1="70.0" x2="425.7" y2="284.0" stroke="#e8e5e0"/>
+        <line x1="495.8" y1="70.0" x2="495.8" y2="284.0" stroke="#e8e5e0"/>
+        <line x1="545.5" y1="70.0" x2="545.5" y2="284.0" stroke="#e8e5e0"/>
+        <line x1="425.7" y1="70.0" x2="425.7" y2="284.0" stroke="#8a8a85" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="421.7" y="81.7" text-anchor="end" font-size="11">auf der Platine: 40 kHz</text>
+        <path d="M66.4 124.3L136.5 149.3L186.2 168.0L256.2 194.7L306.0 213.4L376.0 238.2L425.7 253.0L495.8 263.6L545.5 265.2" fill="none" stroke="#333" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <path d="M66.4 107.4L136.5 135.2L186.2 154.7L256.2 182.3L306.0 201.7L376.0 228.3L425.7 246.0L495.8 262.3L545.5 264.8" fill="none" stroke="#333" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="66.4" cy="107.4" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="136.5" cy="135.2" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="186.2" cy="154.7" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="256.2" cy="182.3" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.0" cy="201.7" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="376.0" cy="228.3" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="425.7" cy="246.0" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="495.8" cy="262.3" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="545.5" cy="264.8" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <path d="M66.4 139.7L136.5 161.9L186.2 181.2L256.2 199.9L306.0 182.3L376.0 155.8L425.7 136.5L495.8 109.1L545.5 89.7" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <path d="M66.4 137.2L136.5 155.1L186.2 171.9L256.2 199.3L306.0 210.4L376.0 226.2L425.7 243.5L495.8 232.4L545.5 195.3" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="66.4" cy="137.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="136.5" cy="155.1" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="186.2" cy="171.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="256.2" cy="199.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.0" cy="210.4" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="376.0" cy="226.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="425.7" cy="243.5" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="495.8" cy="232.4" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="545.5" cy="195.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <line x1="52.0" y1="284.0" x2="560.0" y2="284.0" stroke="#b8b5ae"/>
+        <line x1="66.4" y1="284.0" x2="66.4" y2="288.0" stroke="#b8b5ae"/>
+        <text x="66.4" y="301.0" text-anchor="middle">5</text>
+        <line x1="136.5" y1="284.0" x2="136.5" y2="288.0" stroke="#b8b5ae"/>
+        <text x="136.5" y="301.0" text-anchor="middle">7,5</text>
+        <line x1="186.2" y1="284.0" x2="186.2" y2="288.0" stroke="#b8b5ae"/>
+        <text x="186.2" y="301.0" text-anchor="middle">10</text>
+        <line x1="256.2" y1="284.0" x2="256.2" y2="288.0" stroke="#b8b5ae"/>
+        <text x="256.2" y="301.0" text-anchor="middle">15</text>
+        <line x1="306.0" y1="284.0" x2="306.0" y2="288.0" stroke="#b8b5ae"/>
+        <text x="306.0" y="301.0" text-anchor="middle">20</text>
+        <line x1="376.0" y1="284.0" x2="376.0" y2="288.0" stroke="#b8b5ae"/>
+        <text x="376.0" y="301.0" text-anchor="middle">30</text>
+        <line x1="425.7" y1="284.0" x2="425.7" y2="288.0" stroke="#b8b5ae"/>
+        <text x="425.7" y="301.0" text-anchor="middle">40</text>
+        <line x1="495.8" y1="284.0" x2="495.8" y2="288.0" stroke="#b8b5ae"/>
+        <text x="495.8" y="301.0" text-anchor="middle">60</text>
+        <line x1="545.5" y1="284.0" x2="545.5" y2="288.0" stroke="#b8b5ae"/>
+        <text x="545.5" y="301.0" text-anchor="middle">80</text>
+        <text x="306.0" y="320.0" text-anchor="middle">Grenzfrequenz des LC-Filters in kHz, logarithmisch</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Grenzfrequenz des LC-Filters der Hüllkurve.</figcaption>
+</figure>
+
+Die IMD3 wird mit höherer Grenzfrequenz immer besser, weil das Filter die
+Hüllkurve weniger verformt. Die stärkste Linie mehr als 20 kHz neben dem
+Signal hat dagegen ein Optimum: Bei zu niedriger Grenzfrequenz reichen die
+Verzerrungen der verformten Hüllkurve weit hinaus, bei zu hoher kommt der Rest
+der PWM durch. Ein Filter 2. Ordnung schafft im besten Fall −68 dBc, ein Filter
+der 4. Ordnung um 40 kHz −80 dBc. Das sitzt auf der Platine. Zwei Bedingungen
+gehören dazu: Die PWM muss mittenzentriert laufen, also symmetrisch um die
+Mitte jeder Periode, sonst sind es nur −53 dBc. Und eine fehlangepasste
+Antenne, die die Last der Endstufe halbiert oder verdoppelt, kostet höchstens
+9 dB, es bleibt bei −72 dBc oder besser.
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 318" role="img"
+         aria-label="Liniendiagramm: Laufzeit der Hüllkurve durch das LC-Filter über der Frequenz von 0,1 bis 100 Kilohertz, logarithmisch, an der Last der Endstufe von 20 Ohm. Der erste Entwurf, für 24 Ohm gerechnet, beginnt bei 14,0 Mikrosekunden und schwankt bis 20 Kilohertz um 4,4 µs. Die Werte auf der Platine beginnen bei 11,6 µs und schwanken nur um 0,9 µs, nah am idealen Butterworth-Filter mit 10,4 µs. Alle drei haben eine Spitze knapp unter 40 Kilohertz, der Grenzfrequenz, oberhalb des Bereichs der Hüllkurve.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="38.0" y="16.0">erster Entwurf (für 24 Ω)</text>
+        <line x1="216.0" y1="12.0" x2="238.0" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="244.0" y="16.0">Werte der Platine</text>
+        <line x1="372.1" y1="12.0" x2="394.1" y2="12.0" stroke="#333" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="400.1" y="16.0">ideal (Butterworth)</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">Laufzeit in µs</text>
+        <rect x="52.0" y="52.0" width="389.6" height="210.0" fill="#f6e6da"/>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="266.0" text-anchor="end">0</text>
+        <line x1="52.0" y1="214.3" x2="560.0" y2="214.3" stroke="#e8e5e0"/>
+        <text x="45.0" y="218.3" text-anchor="end">5</text>
+        <line x1="52.0" y1="166.5" x2="560.0" y2="166.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="170.5" text-anchor="end">10</text>
+        <line x1="52.0" y1="118.8" x2="560.0" y2="118.8" stroke="#e8e5e0"/>
+        <text x="45.0" y="122.8" text-anchor="end">15</text>
+        <line x1="52.0" y1="71.1" x2="560.0" y2="71.1" stroke="#e8e5e0"/>
+        <text x="45.0" y="75.1" text-anchor="end">20</text>
+        <line x1="52.0" y1="52.0" x2="52.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="103.0" y1="52.0" x2="103.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="170.4" y1="52.0" x2="170.4" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="221.3" y1="52.0" x2="221.3" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="272.3" y1="52.0" x2="272.3" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="339.7" y1="52.0" x2="339.7" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="390.7" y1="52.0" x2="390.7" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="441.6" y1="52.0" x2="441.6" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="509.0" y1="52.0" x2="509.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="560.0" y1="52.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <text x="65.4" y="242.9" text-anchor="start" font-size="11">Hüllkurve: bis 20 kHz</text>
+        <path d="M52.0 162.8L54.3 162.8L56.6 162.8L59.0 162.8L61.3 162.8L63.6 162.8L65.9 162.8L68.2 162.8L70.6 162.8L72.9 162.8L75.2 162.8L77.5 162.8L79.8 162.8L82.2 162.8L84.5 162.8L86.8 162.8L89.1 162.8L91.4 162.8L93.8 162.8L96.1 162.8L98.4 162.8L100.7 162.8L103.0 162.8L105.4 162.8L107.7 162.8L110.0 162.8L112.3 162.8L114.6 162.8L116.9 162.8L119.3 162.8L121.6 162.8L123.9 162.8L126.2 162.8L128.5 162.8L130.9 162.8L133.2 162.8L135.5 162.8L137.8 162.8L140.1 162.8L142.5 162.8L144.8 162.7L147.1 162.7L149.4 162.7L151.7 162.7L154.1 162.7L156.4 162.7L158.7 162.7L161.0 162.7L163.3 162.7L165.7 162.7L168.0 162.7L170.3 162.7L172.6 162.7L174.9 162.7L177.3 162.7L179.6 162.7L181.9 162.7L184.2 162.7L186.5 162.7L188.9 162.7L191.2 162.7L193.5 162.7L195.8 162.7L198.1 162.7L200.5 162.7L202.8 162.7L205.1 162.7L207.4 162.7L209.7 162.7L212.1 162.7L214.4 162.7L216.7 162.7L219.0 162.7L221.3 162.7L223.7 162.7L226.0 162.7L228.3 162.7L230.6 162.7L232.9 162.7L235.3 162.7L237.6 162.7L239.9 162.7L242.2 162.7L244.5 162.7L246.8 162.7L249.2 162.7L251.5 162.7L253.8 162.7L256.1 162.7L258.4 162.7L260.8 162.7L263.1 162.7L265.4 162.7L267.7 162.7L270.0 162.7L272.4 162.6L274.7 162.6L277.0 162.6L279.3 162.6L281.6 162.6L284.0 162.6L286.3 162.6L288.6 162.6L290.9 162.6L293.2 162.6L295.6 162.6L297.9 162.5L300.2 162.5L302.5 162.5L304.8 162.5L307.2 162.5L309.5 162.5L311.8 162.4L314.1 162.4L316.4 162.4L318.8 162.4L321.1 162.4L323.4 162.3L325.7 162.3L328.0 162.3L330.4 162.2L332.7 162.2L335.0 162.2L337.3 162.1L339.6 162.1L342.0 162.1L344.3 162.0L346.6 162.0L348.9 161.9L351.2 161.9L353.6 161.8L355.9 161.7L358.2 161.7L360.5 161.6L362.8 161.5L365.2 161.4L367.5 161.3L369.8 161.2L372.1 161.1L374.4 161.0L376.7 160.9L379.1 160.8L381.4 160.6L383.7 160.5L386.0 160.3L388.3 160.2L390.7 160.0L393.0 159.8L395.3 159.6L397.6 159.4L399.9 159.1L402.3 158.9L404.6 158.6L406.9 158.3L409.2 158.0L411.5 157.6L413.9 157.2L416.2 156.8L418.5 156.3L420.8 155.8L423.1 155.3L425.5 154.7L427.8 154.1L430.1 153.4L432.4 152.6L434.7 151.8L437.1 150.9L439.4 149.9L441.7 148.8L444.0 147.5L446.3 146.2L448.7 144.8L451.0 143.2L453.3 141.4L455.6 139.5L457.9 137.5L460.3 135.3L462.6 132.9L464.9 130.4L467.2 127.8L469.5 125.1L471.9 122.5L474.2 119.9L476.5 117.6L478.8 115.7L481.1 114.3L483.5 113.7L485.8 114.1L488.1 115.5L490.4 118.2L492.7 122.0L495.1 127.0L497.4 133.0L499.7 139.8L502.0 147.0L504.3 154.5L506.6 162.1L509.0 169.4L511.3 176.5L513.6 183.2L515.9 189.4L518.2 195.2L520.6 200.5L522.9 205.3L525.2 209.8L527.5 213.8L529.8 217.5L532.2 220.9L534.5 223.9L536.8 226.7L539.1 229.3L541.4 231.7L543.8 233.8L546.1 235.8L548.4 237.6L550.7 239.3L553.0 240.8L555.4 242.3L557.7 243.6L560.0 244.2" fill="none" stroke="#333" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 3"/>
+        <path d="M52.0 128.8L54.3 128.8L56.6 128.8L59.0 128.8L61.3 128.8L63.6 128.8L65.9 128.8L68.2 128.8L70.6 128.8L72.9 128.8L75.2 128.8L77.5 128.8L79.8 128.8L82.2 128.8L84.5 128.8L86.8 128.8L89.1 128.8L91.4 128.8L93.8 128.8L96.1 128.8L98.4 128.8L100.7 128.8L103.0 128.8L105.4 128.8L107.7 128.8L110.0 128.8L112.3 128.8L114.6 128.8L116.9 128.8L119.3 128.8L121.6 128.8L123.9 128.8L126.2 128.8L128.5 128.8L130.9 128.8L133.2 128.8L135.5 128.8L137.8 128.8L140.1 128.8L142.5 128.8L144.8 128.8L147.1 128.8L149.4 128.8L151.7 128.8L154.1 128.8L156.4 128.8L158.7 128.8L161.0 128.9L163.3 128.9L165.7 128.9L168.0 128.9L170.3 128.9L172.6 128.9L174.9 128.9L177.3 128.9L179.6 128.9L181.9 128.9L184.2 128.9L186.5 128.9L188.9 128.9L191.2 129.0L193.5 129.0L195.8 129.0L198.1 129.0L200.5 129.0L202.8 129.0L205.1 129.0L207.4 129.1L209.7 129.1L212.1 129.1L214.4 129.1L216.7 129.1L219.0 129.2L221.3 129.2L223.7 129.2L226.0 129.3L228.3 129.3L230.6 129.3L232.9 129.4L235.3 129.4L237.6 129.4L239.9 129.5L242.2 129.5L244.5 129.6L246.8 129.6L249.2 129.7L251.5 129.7L253.8 129.8L256.1 129.9L258.4 129.9L260.8 130.0L263.1 130.1L265.4 130.2L267.7 130.2L270.0 130.3L272.4 130.4L274.7 130.5L277.0 130.7L279.3 130.8L281.6 130.9L284.0 131.0L286.3 131.2L288.6 131.3L290.9 131.5L293.2 131.7L295.6 131.9L297.9 132.1L300.2 132.3L302.5 132.5L304.8 132.7L307.2 132.9L309.5 133.2L311.8 133.5L314.1 133.8L316.4 134.1L318.8 134.4L321.1 134.7L323.4 135.1L325.7 135.5L328.0 135.9L330.4 136.3L332.7 136.7L335.0 137.2L337.3 137.7L339.6 138.2L342.0 138.7L344.3 139.3L346.6 139.9L348.9 140.5L351.2 141.1L353.6 141.8L355.9 142.5L358.2 143.2L360.5 144.0L362.8 144.8L365.2 145.6L367.5 146.5L369.8 147.3L372.1 148.2L374.4 149.2L376.7 150.1L379.1 151.1L381.4 152.1L383.7 153.1L386.0 154.2L388.3 155.2L390.7 156.3L393.0 157.3L395.3 158.4L397.6 159.5L399.9 160.6L402.3 161.6L404.6 162.7L406.9 163.7L409.2 164.7L411.5 165.7L413.9 166.6L416.2 167.4L418.5 168.2L420.8 168.9L423.1 169.5L425.5 170.1L427.8 170.4L430.1 170.7L432.4 170.8L434.7 170.7L437.1 170.4L439.4 169.9L441.7 169.2L444.0 168.1L446.3 166.6L448.7 164.8L451.0 162.5L453.3 159.6L455.6 156.2L457.9 152.1L460.3 147.1L462.6 141.3L464.9 134.5L467.2 126.7L469.5 117.9L471.9 108.2L474.2 97.9L476.5 87.6L478.8 78.3L481.1 71.2L483.5 67.6L485.8 68.5L488.1 74.3L490.4 84.7L492.7 98.3L495.1 113.8L497.4 129.6L499.7 144.6L502.0 158.4L504.3 170.5L506.6 180.9L509.0 189.9L511.3 197.4L513.6 203.8L515.9 209.2L518.2 213.7L520.6 217.6L522.9 220.8L525.2 223.6L527.5 225.9L529.8 228.0L532.2 229.7L534.5 231.1L536.8 232.4L539.1 233.4L541.4 234.3L543.8 235.0L546.1 235.7L548.4 236.2L550.7 236.6L553.0 236.9L555.4 237.2L557.7 237.4L560.0 237.5" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round"/>
+        <path d="M52.0 151.7L54.3 151.7L56.6 151.7L59.0 151.7L61.3 151.7L63.6 151.7L65.9 151.7L68.2 151.7L70.6 151.7L72.9 151.7L75.2 151.7L77.5 151.7L79.8 151.7L82.2 151.7L84.5 151.7L86.8 151.7L89.1 151.7L91.4 151.7L93.8 151.7L96.1 151.7L98.4 151.7L100.7 151.7L103.0 151.7L105.4 151.7L107.7 151.7L110.0 151.7L112.3 151.7L114.6 151.7L116.9 151.7L119.3 151.7L121.6 151.7L123.9 151.7L126.2 151.7L128.5 151.7L130.9 151.7L133.2 151.7L135.5 151.7L137.8 151.7L140.1 151.7L142.5 151.7L144.8 151.7L147.1 151.7L149.4 151.7L151.7 151.7L154.1 151.7L156.4 151.7L158.7 151.7L161.0 151.7L163.3 151.7L165.7 151.7L168.0 151.8L170.3 151.8L172.6 151.8L174.9 151.8L177.3 151.8L179.6 151.8L181.9 151.8L184.2 151.8L186.5 151.8L188.9 151.8L191.2 151.8L193.5 151.8L195.8 151.8L198.1 151.8L200.5 151.8L202.8 151.8L205.1 151.8L207.4 151.8L209.7 151.8L212.1 151.8L214.4 151.8L216.7 151.8L219.0 151.8L221.3 151.8L223.7 151.8L226.0 151.8L228.3 151.9L230.6 151.9L232.9 151.9L235.3 151.9L237.6 151.9L239.9 151.9L242.2 151.9L244.5 151.9L246.8 151.9L249.2 152.0L251.5 152.0L253.8 152.0L256.1 152.0L258.4 152.0L260.8 152.0L263.1 152.1L265.4 152.1L267.7 152.1L270.0 152.1L272.4 152.1L274.7 152.2L277.0 152.2L279.3 152.2L281.6 152.3L284.0 152.3L286.3 152.3L288.6 152.4L290.9 152.4L293.2 152.5L295.6 152.5L297.9 152.6L300.2 152.6L302.5 152.7L304.8 152.7L307.2 152.8L309.5 152.9L311.8 152.9L314.1 153.0L316.4 153.1L318.8 153.2L321.1 153.2L323.4 153.3L325.7 153.4L328.0 153.5L330.4 153.6L332.7 153.8L335.0 153.9L337.3 154.0L339.6 154.1L342.0 154.3L344.3 154.4L346.6 154.6L348.9 154.8L351.2 154.9L353.6 155.1L355.9 155.3L358.2 155.5L360.5 155.7L362.8 155.9L365.2 156.1L367.5 156.3L369.8 156.6L372.1 156.8L374.4 157.1L376.7 157.3L379.1 157.6L381.4 157.8L383.7 158.1L386.0 158.4L388.3 158.6L390.7 158.9L393.0 159.1L395.3 159.4L397.6 159.6L399.9 159.9L402.3 160.1L404.6 160.3L406.9 160.4L409.2 160.6L411.5 160.7L413.9 160.7L416.2 160.7L418.5 160.6L420.8 160.5L423.1 160.2L425.5 159.9L427.8 159.4L430.1 158.8L432.4 158.1L434.7 157.2L437.1 156.1L439.4 154.7L441.7 153.1L444.0 151.2L446.3 149.0L448.7 146.4L451.0 143.3L453.3 139.9L455.6 135.9L457.9 131.4L460.3 126.4L462.6 121.0L464.9 115.0L467.2 108.8L469.5 102.5L471.9 96.5L474.2 91.2L476.5 87.2L478.8 85.0L481.1 85.3L483.5 88.2L485.8 93.8L488.1 101.7L490.4 111.5L492.7 122.5L495.1 133.8L497.4 145.0L499.7 155.7L502.0 165.5L504.3 174.3L506.6 182.2L509.0 189.1L511.3 195.2L513.6 200.5L515.9 205.1L518.2 209.0L520.6 212.5L522.9 215.5L525.2 218.0L527.5 220.3L529.8 222.2L532.2 223.9L534.5 225.4L536.8 226.7L539.1 227.8L541.4 228.7L543.8 229.5L546.1 230.2L548.4 230.8L550.7 231.4L553.0 231.8L555.4 232.3L557.7 232.7L560.0 232.9" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#b8b5ae"/>
+        <line x1="52.0" y1="262.0" x2="52.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="52.0" y="279.0" text-anchor="middle">0,1</text>
+        <line x1="103.0" y1="262.0" x2="103.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="103.0" y="279.0" text-anchor="middle">0,2</text>
+        <line x1="170.4" y1="262.0" x2="170.4" y2="266.0" stroke="#b8b5ae"/>
+        <text x="170.4" y="279.0" text-anchor="middle">0,5</text>
+        <line x1="221.3" y1="262.0" x2="221.3" y2="266.0" stroke="#b8b5ae"/>
+        <text x="221.3" y="279.0" text-anchor="middle">1</text>
+        <line x1="272.3" y1="262.0" x2="272.3" y2="266.0" stroke="#b8b5ae"/>
+        <text x="272.3" y="279.0" text-anchor="middle">2</text>
+        <line x1="339.7" y1="262.0" x2="339.7" y2="266.0" stroke="#b8b5ae"/>
+        <text x="339.7" y="279.0" text-anchor="middle">5</text>
+        <line x1="390.7" y1="262.0" x2="390.7" y2="266.0" stroke="#b8b5ae"/>
+        <text x="390.7" y="279.0" text-anchor="middle">10</text>
+        <line x1="441.6" y1="262.0" x2="441.6" y2="266.0" stroke="#b8b5ae"/>
+        <text x="441.6" y="279.0" text-anchor="middle">20</text>
+        <line x1="509.0" y1="262.0" x2="509.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="509.0" y="279.0" text-anchor="middle">50</text>
+        <line x1="560.0" y1="262.0" x2="560.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="560.0" y="279.0" text-anchor="middle">100</text>
+        <text x="306.0" y="298.0" text-anchor="middle">Frequenz der Hüllkurve in kHz, logarithmisch</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Laufzeit der Hüllkurve durch das LC-Filter.</figcaption>
+</figure>
+
+Im Bereich der Hüllkurve, hinterlegt, braucht sie mit den Werten der Platine
+11,6 µs, fast unabhängig von der Frequenz: Die Laufzeit schwankt nur um
+0,9 µs. Das ist wichtig, weil die Firmware die Phase nur um eine feste Zeit
+verzögern kann. Mein erster Entwurf war für 24 Ω gerechnet. An den rund 20 Ω,
+die die Endstufe tatsächlich darstellt, schwankte seine Laufzeit um 4,4 µs.
+Die Spitze knapp unter 40 kHz kommt von der Grenzfrequenz und liegt außerhalb
+der Hüllkurve.
+
+#### Der Si5351: Zeitfehler und PLL
+
+Die Firmware rechnet damit, dass jedes Update zu einem festen Zeitpunkt wirkt.
+Kommt es etwas früher oder später, läuft die Phase falsch weiter, und die
+Fehler summieren sich:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 300" role="img"
+         aria-label="Liniendiagramm: Leistung im Nachbarkanal mit dem sprachähnlichen Signal über dem Zeitfehler der I²C-Updates von 0 bis 3 Mikrosekunden. Für OpenShortWave mit 16 000 Updates pro Sekunde, nullsynchron: −47,3 dB ohne Zeitfehler, −47,1 bei 0,3 µs, −45,5 bei 1 µs, −39,8 bei 3 µs. Mit 12 000 Updates im Standardverfahren liegt die Kurve höher, bei −39,5 bis −37,8 dB, dort überwiegt der Fehler zwischen den Updates. Der Bereich bis 0,3 µs ist als unkritisch markiert.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="38.0" y="16.0">OpenShortWave: 16 kS/s, nullsynchron</text>
+        <line x1="284.6" y1="12.0" x2="306.6" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="312.6" y="16.0">12 kS/s, Standard</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">Nachbarkanal in dB, tiefer ist besser</text>
+        <rect x="52.0" y="52.0" width="50.8" height="192.0" fill="#f6e6da"/>
+        <line x1="52.0" y1="244.0" x2="560.0" y2="244.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="248.0" text-anchor="end">−50</text>
+        <line x1="52.0" y1="180.0" x2="560.0" y2="180.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="184.0" text-anchor="end">−45</text>
+        <line x1="52.0" y1="116.0" x2="560.0" y2="116.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="120.0" text-anchor="end">−40</text>
+        <line x1="52.0" y1="52.0" x2="560.0" y2="52.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="56.0" text-anchor="end">−35</text>
+        <line x1="52.0" y1="52.0" x2="52.0" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="136.7" y1="52.0" x2="136.7" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="221.3" y1="52.0" x2="221.3" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="306.0" y1="52.0" x2="306.0" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="390.7" y1="52.0" x2="390.7" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="475.3" y1="52.0" x2="475.3" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="560.0" y1="52.0" x2="560.0" y2="244.0" stroke="#e8e5e0"/>
+        <text x="60.5" y="231.2" text-anchor="start" font-size="11">unkritisch</text>
+        <path d="M52.0 209.1L68.9 208.9L85.9 208.1L102.8 206.8L136.7 202.7L221.3 186.5L390.7 147.2L560.0 113.2" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="209.1" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="68.9" cy="208.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="85.9" cy="208.1" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="102.8" cy="206.8" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="136.7" cy="202.7" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="221.3" cy="186.5" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="390.7" cy="147.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="113.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <path d="M52.0 109.7L68.9 109.6L85.9 109.4L102.8 109.2L136.7 108.6L221.3 106.4L390.7 99.1L560.0 87.2" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="109.7" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="68.9" cy="109.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="85.9" cy="109.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="102.8" cy="109.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="136.7" cy="108.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="221.3" cy="106.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="390.7" cy="99.1" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="87.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <line x1="52.0" y1="244.0" x2="560.0" y2="244.0" stroke="#b8b5ae"/>
+        <line x1="52.0" y1="244.0" x2="52.0" y2="248.0" stroke="#b8b5ae"/>
+        <text x="52.0" y="261.0" text-anchor="middle">0</text>
+        <line x1="136.7" y1="244.0" x2="136.7" y2="248.0" stroke="#b8b5ae"/>
+        <text x="136.7" y="261.0" text-anchor="middle">0,5</text>
+        <line x1="221.3" y1="244.0" x2="221.3" y2="248.0" stroke="#b8b5ae"/>
+        <text x="221.3" y="261.0" text-anchor="middle">1</text>
+        <line x1="306.0" y1="244.0" x2="306.0" y2="248.0" stroke="#b8b5ae"/>
+        <text x="306.0" y="261.0" text-anchor="middle">1,5</text>
+        <line x1="390.7" y1="244.0" x2="390.7" y2="248.0" stroke="#b8b5ae"/>
+        <text x="390.7" y="261.0" text-anchor="middle">2</text>
+        <line x1="475.3" y1="244.0" x2="475.3" y2="248.0" stroke="#b8b5ae"/>
+        <text x="475.3" y="261.0" text-anchor="middle">2,5</text>
+        <line x1="560.0" y1="244.0" x2="560.0" y2="248.0" stroke="#b8b5ae"/>
+        <text x="560.0" y="261.0" text-anchor="middle">3</text>
+        <text x="306.0" y="280.0" text-anchor="middle">Zeitfehler der Updates (Effektivwert) in µs</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Zeitfehler der I²C-Updates, sprachähnliches Signal.</figcaption>
+</figure>
+
+Bis 0,3 µs Streuung ändert sich kaum etwas, bei 1 µs verliert der Sender knapp
+2 dB, bei 3 µs 7,5 dB. Ein Interrupt in Software kann sich leicht um eine
+Mikrosekunde verspäten, etwa wenn gerade ein anderer läuft. Deshalb schickt die
+PIO des RP2350 die I²C-Daten, eine kleine Zustandsmaschine mit festem Takt;
+dort sind etwa 20 ns realistisch.
+
+Ändert die Firmware die Frequenz, folgt der Ausgang des Si5351 nicht sofort,
+sondern mit der Bandbreite seiner PLL, der internen Regelschleife:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 300" role="img"
+         aria-label="Liniendiagramm: IMD3 über der Regelbandbreite der PLL im Si5351 von 20 Kilohertz bis 2 Megahertz, logarithmisch. OpenShortWave mit 16 000 Updates pro Sekunde: −45,0 dBc bei 20 kHz, am besten −55,5 bei 30 kHz, ab 200 kHz gleichbleibend −50,2. Mit 12 000 Updates im Standardverfahren fast unabhängig von der Bandbreite um −35,9 dBc.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="38.0" y="16.0">OpenShortWave: 16 kS/s, nullsynchron</text>
+        <line x1="284.6" y1="12.0" x2="306.6" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="312.6" y="16.0">12 kS/s, Standard</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">IMD3 in dBc, tiefer ist besser</text>
+        <line x1="52.0" y1="244.0" x2="560.0" y2="244.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="248.0" text-anchor="end">−60</text>
+        <line x1="52.0" y1="212.0" x2="560.0" y2="212.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="216.0" text-anchor="end">−55</text>
+        <line x1="52.0" y1="180.0" x2="560.0" y2="180.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="184.0" text-anchor="end">−50</text>
+        <line x1="52.0" y1="148.0" x2="560.0" y2="148.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="152.0" text-anchor="end">−45</text>
+        <line x1="52.0" y1="116.0" x2="560.0" y2="116.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="120.0" text-anchor="end">−40</text>
+        <line x1="52.0" y1="84.0" x2="560.0" y2="84.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="88.0" text-anchor="end">−35</text>
+        <line x1="52.0" y1="52.0" x2="560.0" y2="52.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="56.0" text-anchor="end">−30</text>
+        <line x1="63.1" y1="52.0" x2="63.1" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="106.0" y1="52.0" x2="106.0" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="160.0" y1="52.0" x2="160.0" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="233.3" y1="52.0" x2="233.3" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="306.5" y1="52.0" x2="306.5" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="403.4" y1="52.0" x2="403.4" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="476.7" y1="52.0" x2="476.7" y2="244.0" stroke="#e8e5e0"/>
+        <line x1="549.9" y1="52.0" x2="549.9" y2="244.0" stroke="#e8e5e0"/>
+        <path d="M63.1 148.0L106.0 215.2L160.0 201.5L233.3 185.5L306.5 181.6L403.4 180.5L476.7 180.3L549.9 180.3" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="63.1" cy="148.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="106.0" cy="215.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="160.0" cy="201.5" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="233.3" cy="185.5" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.5" cy="181.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="403.4" cy="180.5" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="476.7" cy="180.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="549.9" cy="180.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <path d="M63.1 98.1L106.0 98.4L160.0 93.3L233.3 90.7L306.5 90.1L403.4 89.9L476.7 89.9L549.9 89.9" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="63.1" cy="98.1" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="106.0" cy="98.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="160.0" cy="93.3" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="233.3" cy="90.7" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.5" cy="90.1" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="403.4" cy="89.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="476.7" cy="89.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="549.9" cy="89.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <line x1="52.0" y1="244.0" x2="560.0" y2="244.0" stroke="#b8b5ae"/>
+        <line x1="63.1" y1="244.0" x2="63.1" y2="248.0" stroke="#b8b5ae"/>
+        <text x="63.1" y="261.0" text-anchor="middle">20</text>
+        <line x1="106.0" y1="244.0" x2="106.0" y2="248.0" stroke="#b8b5ae"/>
+        <text x="106.0" y="261.0" text-anchor="middle">30</text>
+        <line x1="160.0" y1="244.0" x2="160.0" y2="248.0" stroke="#b8b5ae"/>
+        <text x="160.0" y="261.0" text-anchor="middle">50</text>
+        <line x1="233.3" y1="244.0" x2="233.3" y2="248.0" stroke="#b8b5ae"/>
+        <text x="233.3" y="261.0" text-anchor="middle">100</text>
+        <line x1="306.5" y1="244.0" x2="306.5" y2="248.0" stroke="#b8b5ae"/>
+        <text x="306.5" y="261.0" text-anchor="middle">200</text>
+        <line x1="403.4" y1="244.0" x2="403.4" y2="248.0" stroke="#b8b5ae"/>
+        <text x="403.4" y="261.0" text-anchor="middle">500</text>
+        <line x1="476.7" y1="244.0" x2="476.7" y2="248.0" stroke="#b8b5ae"/>
+        <text x="476.7" y="261.0" text-anchor="middle">1000</text>
+        <line x1="549.9" y1="244.0" x2="549.9" y2="248.0" stroke="#b8b5ae"/>
+        <text x="549.9" y="261.0" text-anchor="middle">2000</text>
+        <text x="306.0" y="280.0" text-anchor="middle">Bandbreite der PLL im Si5351 in kHz, logarithmisch</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Bandbreite der PLL im Si5351.</figcaption>
+</figure>
+
+Ab etwa 30 kHz ist sie unkritisch. Zwischen 30 und 50 kHz glättet die PLL die
+Ecken im Verlauf der Phase sogar und verbessert das Ergebnis um 3 bis 5 dB, bei
+20 kHz kostet sie schon 5 dB. Ab 200 kHz spielt sie keine Rolle mehr. Den
+echten Wert kenne ich nicht, er liegt vermutlich deutlich höher. Der
+Schnelltest misst ihn.
+
+#### Der Durchgriff der Endstufe
+
+Auch bei 0 V Versorgung kommt etwas vom Ansteuertakt am Ausgang an, über die
+Kapazität zwischen Gate und Drain. Bei großer Hüllkurve fällt das nicht auf,
+bei kleiner schon:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 318" role="img"
+         aria-label="Liniendiagramm: IMD3 über dem Durchgriff der Endstufe bei 0 Volt Versorgung, von minus 60 bis minus 25 dB unter PEP. Ohne Korrektur steigt die IMD3 gleichmäßig von −65,8 auf −32,4 dBc, bei minus 40 dB sind es −47,3. Vorverzerrt liegt sie 10 bis 18 dB tiefer, bei minus 40 dB −64,5 dBc. Am unteren Rand markiert: der simulierte Durchgriff der Endstufe auf 80 Meter −51,6, 40 Meter −49,0, 20 Meter −44,7 und 10 Meter −42,1 dB.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#333" stroke-width="2"/>
+        <text x="38.0" y="16.0">ohne Korrektur</text>
+        <line x1="147.4" y1="12.0" x2="169.4" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="175.4" y="16.0">vorverzerrt, Modellfehler 10 %</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">IMD3 in dBc, tiefer ist besser</text>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="266.0" text-anchor="end">−80</text>
+        <line x1="52.0" y1="220.0" x2="560.0" y2="220.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="224.0" text-anchor="end">−70</text>
+        <line x1="52.0" y1="178.0" x2="560.0" y2="178.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="182.0" text-anchor="end">−60</text>
+        <line x1="52.0" y1="136.0" x2="560.0" y2="136.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="140.0" text-anchor="end">−50</text>
+        <line x1="52.0" y1="94.0" x2="560.0" y2="94.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="98.0" text-anchor="end">−40</text>
+        <line x1="52.0" y1="52.0" x2="560.0" y2="52.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="56.0" text-anchor="end">−30</text>
+        <line x1="65.7" y1="52.0" x2="65.7" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="134.4" y1="52.0" x2="134.4" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="203.0" y1="52.0" x2="203.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="271.7" y1="52.0" x2="271.7" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="340.3" y1="52.0" x2="340.3" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="409.0" y1="52.0" x2="409.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="477.6" y1="52.0" x2="477.6" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="546.3" y1="52.0" x2="546.3" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="181.1" y1="262.0" x2="181.1" y2="252.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="181.1" y="248.0" text-anchor="middle" font-size="11">80 m</text>
+        <line x1="216.8" y1="262.0" x2="216.8" y2="252.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="216.8" y="248.0" text-anchor="middle" font-size="11">40 m</text>
+        <line x1="275.8" y1="262.0" x2="275.8" y2="252.0" stroke="#333" stroke-width="2"/>
+        <text x="275.8" y="248.0" text-anchor="middle" font-size="11">20 m</text>
+        <line x1="311.5" y1="262.0" x2="311.5" y2="252.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="311.5" y="248.0" text-anchor="middle" font-size="11">10 m</text>
+        <path d="M65.7 202.3L134.4 184.3L203.0 165.0L271.7 145.0L340.3 124.5L409.0 103.8L477.6 83.0L546.3 62.2" fill="none" stroke="#333" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="65.7" cy="202.3" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="134.4" cy="184.3" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="203.0" cy="165.0" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="271.7" cy="145.0" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="340.3" cy="124.5" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="409.0" cy="103.8" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="477.6" cy="83.0" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="546.3" cy="62.2" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <path d="M65.7 244.4L134.4 237.9L203.0 231.1L271.7 216.9L340.3 197.1L409.0 175.0L477.6 156.8L546.3 137.9" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="65.7" cy="244.4" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="134.4" cy="237.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="203.0" cy="231.1" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="271.7" cy="216.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="340.3" cy="197.1" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="409.0" cy="175.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="477.6" cy="156.8" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="546.3" cy="137.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#b8b5ae"/>
+        <line x1="65.7" y1="262.0" x2="65.7" y2="266.0" stroke="#b8b5ae"/>
+        <text x="65.7" y="279.0" text-anchor="middle">−60</text>
+        <line x1="134.4" y1="262.0" x2="134.4" y2="266.0" stroke="#b8b5ae"/>
+        <text x="134.4" y="279.0" text-anchor="middle">−55</text>
+        <line x1="203.0" y1="262.0" x2="203.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="203.0" y="279.0" text-anchor="middle">−50</text>
+        <line x1="271.7" y1="262.0" x2="271.7" y2="266.0" stroke="#b8b5ae"/>
+        <text x="271.7" y="279.0" text-anchor="middle">−45</text>
+        <line x1="340.3" y1="262.0" x2="340.3" y2="266.0" stroke="#b8b5ae"/>
+        <text x="340.3" y="279.0" text-anchor="middle">−40</text>
+        <line x1="409.0" y1="262.0" x2="409.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="409.0" y="279.0" text-anchor="middle">−35</text>
+        <line x1="477.6" y1="262.0" x2="477.6" y2="266.0" stroke="#b8b5ae"/>
+        <text x="477.6" y="279.0" text-anchor="middle">−30</text>
+        <line x1="546.3" y1="262.0" x2="546.3" y2="266.0" stroke="#b8b5ae"/>
+        <text x="546.3" y="279.0" text-anchor="middle">−25</text>
+        <text x="306.0" y="298.0" text-anchor="middle">Durchgriff bei 0 V Versorgung in dB unter PEP</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Durchgriff der Endstufe; unten der simulierte Wert je Band.</figcaption>
+</figure>
+
+Ohne Korrektur kosten 5 dB mehr Durchgriff knapp 5 dB IMD3, die Vorverzerrung
+holt 10 bis 18 dB zurück. Die Schaltungssimulation der Endstufe ergibt −52 dB
+auf 80 m und −42 dB auf 10 m, unten markiert. Für den Zweiton reicht das. Bei
+echter Sprache, die so oft leise ist, wird der Durchgriff zum größten Fehler.
+
+#### Spektren mit Sprache
+
+Statt einzelner Linien zeigen diese Spektren die Leistung in Schritten von
+100 Hz über der Frequenz. Hinterlegt ist der eigene Kanal, alles links und
+rechts davon stört andere.
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 344" role="img"
+         aria-label="Spektren mit dem sprachähnlichen Signal von minus 15 bis plus 18 kHz um den unterdrückten Träger, für vier Varianten. Im eigenen Kanal von 0 bis 3 kHz liegen alle bei 0 dB. Daneben fallen die drei Si5351-Varianten nur langsam ab: 12 000 Updates ohne Kalibrierung und die QMX-Klasse liegen 10 kHz neben dem Träger bei etwa −45 dB, OSW polar bei −51 dB. Der Hybrid fällt am schnellsten, auf −72 dB bei 10 kHz und etwa minus 80 dB am Rand. Dafür zeigt nur er links vom Träger ein Gegenseitenband bei etwa minus 55 dB.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="38.0" y="16.0">S1: 12 kS/s, unkalibriert</text>
+        <line x1="216.0" y1="12.0" x2="238.0" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="244.0" y="16.0">S2: QMX-Klasse</text>
+        <line x1="10.0" y1="30.0" x2="32.0" y2="30.0" stroke="#333" stroke-width="2"/>
+        <text x="38.0" y="34.0">S3: OSW polar, 16 kS/s</text>
+        <line x1="197.3" y1="30.0" x2="219.3" y2="30.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="225.3" y="34.0">S4: OSW hybrid</text>
+        <text x="10.0" y="60.0" font-weight="600" fill="#333">Leistung je 100 Hz in dB, bezogen auf den eigenen Kanal</text>
+        <rect x="282.9" y="70.0" width="46.2" height="218.0" fill="#f6e6da"/>
+        <line x1="52.0" y1="288.0" x2="560.0" y2="288.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="292.0" text-anchor="end">−100</text>
+        <line x1="52.0" y1="246.5" x2="560.0" y2="246.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="250.5" text-anchor="end">−80</text>
+        <line x1="52.0" y1="205.0" x2="560.0" y2="205.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="209.0" text-anchor="end">−60</text>
+        <line x1="52.0" y1="163.4" x2="560.0" y2="163.4" stroke="#e8e5e0"/>
+        <text x="45.0" y="167.4" text-anchor="end">−40</text>
+        <line x1="52.0" y1="121.9" x2="560.0" y2="121.9" stroke="#e8e5e0"/>
+        <text x="45.0" y="125.9" text-anchor="end">−20</text>
+        <line x1="52.0" y1="80.4" x2="560.0" y2="80.4" stroke="#e8e5e0"/>
+        <text x="45.0" y="84.4" text-anchor="end">0</text>
+        <line x1="52.0" y1="70.0" x2="52.0" y2="288.0" stroke="#e8e5e0"/>
+        <line x1="129.0" y1="70.0" x2="129.0" y2="288.0" stroke="#e8e5e0"/>
+        <line x1="205.9" y1="70.0" x2="205.9" y2="288.0" stroke="#e8e5e0"/>
+        <line x1="282.9" y1="70.0" x2="282.9" y2="288.0" stroke="#e8e5e0"/>
+        <line x1="359.9" y1="70.0" x2="359.9" y2="288.0" stroke="#e8e5e0"/>
+        <line x1="436.8" y1="70.0" x2="436.8" y2="288.0" stroke="#e8e5e0"/>
+        <line x1="513.8" y1="70.0" x2="513.8" y2="288.0" stroke="#e8e5e0"/>
+        <text x="306.0" y="279.7" text-anchor="middle" font-size="11">eigener Kanal</text>
+        <path d="M52.8 187.8L54.3 187.6L55.8 186.7L57.4 186.6L58.9 187.2L60.5 187.7L62.0 187.1L63.5 183.8L65.1 187.6L66.6 185.2L68.2 184.8L69.7 187.1L71.2 184.7L72.8 183.6L74.3 181.2L75.9 185.9L77.4 183.7L78.9 185.4L80.5 189.4L82.0 185.7L83.6 182.2L85.1 184.9L86.6 184.1L88.2 181.3L89.7 182.1L91.3 181.8L92.8 181.3L94.3 180.8L95.9 182.9L97.4 180.8L99.0 180.6L100.5 180.2L102.0 180.8L103.6 180.2L105.1 177.0L106.6 178.7L108.2 182.6L109.7 175.9L111.3 177.2L112.8 178.2L114.3 176.8L115.9 177.6L117.4 175.0L119.0 172.5L120.5 175.1L122.0 175.3L123.6 172.8L125.1 172.3L126.7 170.5L128.2 172.8L129.7 169.9L131.3 172.1L132.8 170.8L134.4 173.9L135.9 172.2L137.4 168.2L139.0 168.2L140.5 174.6L142.1 176.6L143.6 175.4L145.1 176.1L146.7 172.1L148.2 174.0L149.8 170.6L151.3 173.1L152.8 169.5L154.4 170.0L155.9 168.0L157.4 172.6L159.0 168.3L160.5 170.1L162.1 172.6L163.6 169.2L165.1 170.3L166.7 171.7L168.2 171.8L169.8 170.5L171.3 167.9L172.8 169.2L174.4 169.0L175.9 168.4L177.5 170.4L179.0 167.4L180.5 166.3L182.1 168.7L183.6 169.0L185.2 169.6L186.7 169.8L188.2 170.3L189.8 168.2L191.3 168.5L192.9 169.0L194.4 167.3L195.9 168.8L197.5 168.1L199.0 166.9L200.6 165.0L202.1 167.9L203.6 167.4L205.2 164.2L206.7 167.0L208.2 167.1L209.8 168.3L211.3 165.1L212.9 169.0L214.4 169.3L215.9 164.4L217.5 168.5L219.0 166.1L220.6 167.5L222.1 167.1L223.6 166.4L225.2 163.0L226.7 163.5L228.3 164.9L229.8 165.1L231.3 163.3L232.9 165.7L234.4 165.1L236.0 163.0L237.5 168.4L239.0 165.8L240.6 164.0L242.1 164.5L243.7 166.1L245.2 163.7L246.7 158.4L248.3 163.5L249.8 162.3L251.4 159.4L252.9 162.7L254.4 160.8L256.0 162.5L257.5 161.3L259.0 160.0L260.6 160.4L262.1 156.4L263.7 158.8L265.2 156.3L266.7 152.0L268.3 151.1L269.8 151.9L271.4 151.9L272.9 149.7L274.4 150.3L276.0 148.5L277.5 148.1L279.1 147.8L280.6 144.5L282.1 141.5L283.7 141.5L285.2 145.9L286.8 140.5L288.3 81.9L289.8 79.5L291.4 80.8L292.9 80.9L294.5 76.8L296.0 84.3L297.5 81.6L299.1 77.4L300.6 82.1L302.2 81.2L303.7 78.5L305.2 81.1L306.8 81.4L308.3 81.9L309.8 81.8L311.4 82.0L312.9 78.8L314.5 79.8L316.0 81.9L317.5 82.9L319.1 80.0L320.6 82.5L322.2 78.6L323.7 76.7L325.2 113.7L326.8 136.7L328.3 142.7L329.9 140.5L331.4 137.5L332.9 138.7L334.5 140.3L336.0 142.1L337.6 139.6L339.1 144.1L340.6 140.9L342.2 146.5L343.7 144.1L345.3 145.0L346.8 148.2L348.3 149.1L349.9 149.0L351.4 151.7L353.0 154.0L354.5 153.3L356.0 153.5L357.6 152.7L359.1 153.5L360.6 154.7L362.2 158.2L363.7 153.8L365.3 155.6L366.8 158.1L368.3 157.9L369.9 159.2L371.4 161.6L373.0 157.9L374.5 158.7L376.0 162.0L377.6 161.6L379.1 160.5L380.7 161.3L382.2 159.7L383.7 165.5L385.3 164.2L386.8 163.4L388.4 165.8L389.9 166.1L391.4 165.2L393.0 165.6L394.5 165.9L396.1 168.1L397.6 167.4L399.1 164.4L400.7 162.9L402.2 166.8L403.8 165.9L405.3 166.4L406.8 169.5L408.4 168.3L409.9 166.5L411.4 167.4L413.0 165.8L414.5 169.4L416.1 169.5L417.6 172.1L419.1 170.1L420.7 168.6L422.2 172.2L423.8 169.8L425.3 168.6L426.8 167.7L428.4 169.8L429.9 172.4L431.5 167.6L433.0 174.2L434.5 172.3L436.1 170.6L437.6 173.6L439.2 171.3L440.7 174.2L442.2 171.6L443.8 172.8L445.3 172.2L446.9 172.4L448.4 174.2L449.9 172.6L451.5 170.8L453.0 172.6L454.6 171.7L456.1 173.0L457.6 175.0L459.2 170.4L460.7 173.6L462.2 172.4L463.8 173.9L465.3 178.6L466.9 172.5L468.4 176.6L469.9 176.6L471.5 174.2L473.0 173.6L474.6 176.5L476.1 175.6L477.6 171.1L479.2 178.1L480.7 174.7L482.3 173.8L483.8 172.0L485.3 176.3L486.9 174.8L488.4 173.7L490.0 174.6L491.5 181.4L493.0 179.1L494.6 180.1L496.1 177.8L497.7 181.7L499.2 179.4L500.7 183.6L502.3 179.9L503.8 181.7L505.4 184.1L506.9 180.1L508.4 177.3L510.0 189.8L511.5 190.0L513.0 192.1L514.6 194.3L516.1 190.1L517.7 189.9L519.2 193.5L520.7 192.3L522.3 194.1L523.8 194.5L525.4 191.0L526.9 193.4L528.4 191.9L530.0 193.7L531.5 192.9L533.1 195.4L534.6 192.8L536.1 193.6L537.7 195.0L539.2 193.2L540.8 194.2L542.3 194.9L543.8 195.1L545.4 199.4L546.9 199.1L548.5 198.0L550.0 197.0L551.5 198.4L553.1 196.9L554.6 196.1L556.2 195.8L557.7 194.6L559.2 197.8" fill="none" stroke="#8a8a85" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <path d="M52.8 187.9L54.3 187.7L55.8 185.2L57.4 187.1L58.9 187.6L60.5 184.9L62.0 189.0L63.5 184.7L65.1 186.5L66.6 184.0L68.2 186.1L69.7 187.7L71.2 183.2L72.8 182.6L74.3 184.2L75.9 184.4L77.4 183.8L78.9 183.8L80.5 186.7L82.0 185.6L83.6 183.6L85.1 181.3L86.6 184.0L88.2 182.7L89.7 182.9L91.3 181.4L92.8 181.1L94.3 183.3L95.9 179.7L97.4 182.0L99.0 181.3L100.5 180.5L102.0 179.0L103.6 181.5L105.1 177.0L106.6 179.4L108.2 181.8L109.7 177.0L111.3 176.3L112.8 176.7L114.3 176.9L115.9 177.3L117.4 173.3L119.0 173.7L120.5 174.5L122.0 173.8L123.6 175.7L125.1 173.1L126.7 169.2L128.2 171.8L129.7 171.3L131.3 171.8L132.8 169.5L134.4 172.0L135.9 171.8L137.4 167.1L139.0 167.3L140.5 175.5L142.1 176.9L143.6 174.7L145.1 174.0L146.7 172.0L148.2 170.4L149.8 170.4L151.3 173.2L152.8 169.1L154.4 168.0L155.9 168.1L157.4 172.9L159.0 168.8L160.5 172.5L162.1 170.1L163.6 167.2L165.1 169.6L166.7 171.8L168.2 170.8L169.8 168.8L171.3 166.0L172.8 168.1L174.4 168.0L175.9 171.7L177.5 167.7L179.0 167.8L180.5 166.6L182.1 169.0L183.6 167.5L185.2 168.7L186.7 170.8L188.2 167.2L189.8 168.0L191.3 167.2L192.9 168.5L194.4 167.1L195.9 168.8L197.5 169.0L199.0 166.2L200.6 165.3L202.1 168.2L203.6 167.3L205.2 165.3L206.7 168.2L208.2 166.1L209.8 168.1L211.3 165.5L212.9 166.4L214.4 170.1L215.9 164.6L217.5 166.1L219.0 167.7L220.6 168.2L222.1 167.5L223.6 166.6L225.2 162.3L226.7 166.7L228.3 165.2L229.8 165.4L231.3 166.8L232.9 169.0L234.4 164.7L236.0 164.5L237.5 168.1L239.0 164.3L240.6 164.8L242.1 163.2L243.7 167.6L245.2 166.6L246.7 163.0L248.3 164.9L249.8 165.0L251.4 164.8L252.9 165.1L254.4 165.4L256.0 168.6L257.5 163.0L259.0 167.0L260.6 163.6L262.1 164.5L263.7 164.1L265.2 162.6L266.7 162.3L268.3 161.3L269.8 162.2L271.4 161.2L272.9 163.3L274.4 159.0L276.0 163.4L277.5 159.8L279.1 160.9L280.6 161.8L282.1 160.7L283.7 161.4L285.2 160.7L286.8 159.9L288.3 81.8L289.8 79.7L291.4 80.9L292.9 80.9L294.5 76.8L296.0 84.3L297.5 81.6L299.1 77.4L300.6 82.3L302.2 81.2L303.7 78.4L305.2 81.1L306.8 81.3L308.3 82.1L309.8 81.8L311.4 81.9L312.9 78.7L314.5 79.7L316.0 81.9L317.5 82.7L319.1 79.9L320.6 82.7L322.2 78.5L323.7 76.7L325.2 114.3L326.8 163.2L328.3 164.7L329.9 162.7L331.4 157.6L332.9 160.6L334.5 160.3L336.0 157.2L337.6 158.2L339.1 158.7L340.6 158.6L342.2 161.9L343.7 159.4L345.3 161.6L346.8 162.2L348.3 160.0L349.9 160.6L351.4 161.7L353.0 164.4L354.5 160.0L356.0 162.5L357.6 161.8L359.1 163.1L360.6 165.4L362.2 163.0L363.7 164.6L365.3 162.3L366.8 162.9L368.3 164.8L369.9 164.7L371.4 167.9L373.0 163.6L374.5 164.3L376.0 166.9L377.6 165.3L379.1 164.7L380.7 166.3L382.2 165.4L383.7 167.8L385.3 166.6L386.8 167.3L388.4 168.1L389.9 167.2L391.4 167.1L393.0 167.2L394.5 169.6L396.1 168.4L397.6 166.0L399.1 169.6L400.7 165.9L402.2 168.5L403.8 169.3L405.3 169.0L406.8 171.5L408.4 170.0L409.9 167.6L411.4 169.0L413.0 168.2L414.5 169.5L416.1 171.3L417.6 173.6L419.1 170.8L420.7 170.2L422.2 172.8L423.8 169.9L425.3 171.2L426.8 168.5L428.4 170.1L429.9 173.7L431.5 168.8L433.0 172.5L434.5 174.3L436.1 173.7L437.6 172.5L439.2 172.1L440.7 177.2L442.2 171.1L443.8 174.5L445.3 172.3L446.9 173.9L448.4 174.7L449.9 173.6L451.5 173.3L453.0 173.6L454.6 174.0L456.1 174.1L457.6 175.0L459.2 170.4L460.7 174.8L462.2 173.3L463.8 173.9L465.3 177.9L466.9 175.7L468.4 175.7L469.9 176.3L471.5 176.2L473.0 174.3L474.6 174.9L476.1 176.3L477.6 172.6L479.2 179.2L480.7 174.8L482.3 175.6L483.8 172.4L485.3 176.4L486.9 175.6L488.4 175.2L490.0 175.6L491.5 182.4L493.0 180.5L494.6 179.7L496.1 178.4L497.7 181.8L499.2 180.1L500.7 182.9L502.3 180.0L503.8 182.8L505.4 181.9L506.9 180.4L508.4 177.8L510.0 192.8L511.5 191.7L513.0 192.9L514.6 193.3L516.1 189.1L517.7 192.1L519.2 191.5L520.7 191.6L522.3 194.0L523.8 194.8L525.4 193.9L526.9 195.0L528.4 193.0L530.0 194.3L531.5 194.7L533.1 195.0L534.6 191.5L536.1 193.4L537.7 195.2L539.2 195.1L540.8 194.6L542.3 194.2L543.8 195.7L545.4 198.3L546.9 198.7L548.5 198.7L550.0 198.0L551.5 196.8L553.1 197.5L554.6 194.9L556.2 196.8L557.7 194.9L559.2 198.9" fill="none" stroke="#8a8a85" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M52.8 198.4L54.3 190.3L55.8 196.1L57.4 195.4L58.9 189.8L60.5 189.8L62.0 190.4L63.5 190.3L65.1 192.4L66.6 187.1L68.2 188.9L69.7 189.5L71.2 191.5L72.8 187.1L74.3 186.1L75.9 187.0L77.4 185.5L78.9 188.4L80.5 190.6L82.0 186.4L83.6 191.3L85.1 187.0L86.6 193.0L88.2 187.7L89.7 187.2L91.3 187.8L92.8 188.6L94.3 188.3L95.9 186.1L97.4 187.9L99.0 195.6L100.5 189.9L102.0 188.7L103.6 190.5L105.1 191.3L106.6 189.7L108.2 190.5L109.7 187.7L111.3 188.8L112.8 193.6L114.3 188.7L115.9 192.2L117.4 193.5L119.0 193.2L120.5 191.7L122.0 192.2L123.6 194.1L125.1 193.0L126.7 189.4L128.2 190.5L129.7 189.6L131.3 189.7L132.8 192.2L134.4 192.0L135.9 192.5L137.4 189.8L139.0 194.2L140.5 191.6L142.1 191.5L143.6 188.4L145.1 193.6L146.7 188.5L148.2 191.6L149.8 193.2L151.3 193.2L152.8 189.6L154.4 187.8L155.9 189.9L157.4 189.0L159.0 188.6L160.5 190.0L162.1 188.9L163.6 191.9L165.1 191.1L166.7 192.4L168.2 190.3L169.8 191.9L171.3 187.3L172.8 192.8L174.4 188.6L175.9 190.8L177.5 188.2L179.0 186.9L180.5 187.5L182.1 184.8L183.6 187.5L185.2 186.5L186.7 187.6L188.2 189.6L189.8 189.4L191.3 186.2L192.9 190.1L194.4 189.8L195.9 189.9L197.5 187.1L199.0 188.5L200.6 186.4L202.1 184.7L203.6 187.0L205.2 184.8L206.7 184.9L208.2 184.3L209.8 182.2L211.3 185.9L212.9 187.0L214.4 187.9L215.9 186.8L217.5 182.2L219.0 184.0L220.6 184.2L222.1 182.6L223.6 185.0L225.2 182.6L226.7 184.5L228.3 182.4L229.8 188.9L231.3 185.8L232.9 186.7L234.4 184.1L236.0 181.8L237.5 184.0L239.0 180.1L240.6 183.3L242.1 181.7L243.7 181.7L245.2 181.5L246.7 179.4L248.3 182.7L249.8 180.4L251.4 184.0L252.9 180.9L254.4 180.7L256.0 183.1L257.5 181.1L259.0 180.1L260.6 181.5L262.1 177.4L263.7 177.3L265.2 175.8L266.7 176.0L268.3 174.3L269.8 178.2L271.4 173.1L272.9 174.6L274.4 172.6L276.0 176.1L277.5 175.8L279.1 174.3L280.6 173.2L282.1 173.2L283.7 174.4L285.2 174.1L286.8 172.9L288.3 81.8L289.8 79.7L291.4 80.9L292.9 80.9L294.5 76.8L296.0 84.3L297.5 81.6L299.1 77.5L300.6 82.3L302.2 81.2L303.7 78.5L305.2 81.2L306.8 81.3L308.3 82.0L309.8 81.8L311.4 81.9L312.9 78.7L314.5 79.8L316.0 81.9L317.5 82.7L319.1 79.9L320.6 82.6L322.2 78.4L323.7 76.6L325.2 114.3L326.8 168.1L328.3 172.3L329.9 173.4L331.4 166.0L332.9 168.0L334.5 170.1L336.0 168.1L337.6 169.3L339.1 171.1L340.6 168.7L342.2 173.6L343.7 168.8L345.3 171.9L346.8 173.9L348.3 172.4L349.9 171.9L351.4 172.9L353.0 173.6L354.5 172.6L356.0 174.8L357.6 173.8L359.1 175.6L360.6 175.7L362.2 178.0L363.7 177.1L365.3 175.6L366.8 177.1L368.3 177.5L369.9 177.2L371.4 181.5L373.0 176.2L374.5 175.6L376.0 179.2L377.6 179.0L379.1 177.8L380.7 179.1L382.2 178.8L383.7 181.4L385.3 183.7L386.8 181.3L388.4 182.7L389.9 182.1L391.4 180.3L393.0 178.1L394.5 180.6L396.1 181.6L397.6 180.4L399.1 179.7L400.7 178.8L402.2 181.3L403.8 182.0L405.3 180.7L406.8 184.7L408.4 185.5L409.9 181.5L411.4 184.2L413.0 184.0L414.5 185.3L416.1 185.4L417.6 186.2L419.1 185.9L420.7 186.5L422.2 185.6L423.8 186.8L425.3 185.2L426.8 185.6L428.4 184.8L429.9 185.2L431.5 183.0L433.0 186.8L434.5 186.9L436.1 185.9L437.6 187.1L439.2 189.3L440.7 186.6L442.2 190.8L443.8 187.9L445.3 191.5L446.9 188.7L448.4 188.6L449.9 192.2L451.5 187.7L453.0 189.0L454.6 190.4L456.1 193.8L457.6 190.3L459.2 188.9L460.7 190.9L462.2 187.4L463.8 190.9L465.3 192.2L466.9 190.1L468.4 189.0L469.9 193.4L471.5 191.8L473.0 193.2L474.6 191.7L476.1 194.9L477.6 191.6L479.2 193.5L480.7 196.5L482.3 189.6L483.8 191.2L485.3 193.5L486.9 192.9L488.4 191.8L490.0 194.7L491.5 194.2L493.0 191.6L494.6 191.6L496.1 197.0L497.7 191.5L499.2 192.3L500.7 193.3L502.3 194.2L503.8 190.9L505.4 192.2L506.9 192.2L508.4 189.5L510.0 191.4L511.5 192.6L513.0 191.9L514.6 193.4L516.1 194.1L517.7 190.9L519.2 193.9L520.7 189.7L522.3 188.6L523.8 189.4L525.4 189.4L526.9 188.2L528.4 189.4L530.0 189.5L531.5 190.2L533.1 189.9L534.6 188.5L536.1 188.6L537.7 190.7L539.2 189.6L540.8 188.9L542.3 189.3L543.8 188.5L545.4 191.9L546.9 192.5L548.5 191.5L550.0 192.7L551.5 195.2L553.1 196.2L554.6 195.0L556.2 193.5L557.7 192.7L559.2 196.8" fill="none" stroke="#333" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M52.8 248.2L54.3 245.8L55.8 246.6L57.4 247.7L58.9 247.4L60.5 250.2L62.0 248.4L63.5 244.6L65.1 245.1L66.6 247.1L68.2 247.2L69.7 243.5L71.2 246.0L72.8 246.8L74.3 245.2L75.9 249.1L77.4 249.7L78.9 247.8L80.5 244.0L82.0 249.3L83.6 248.3L85.1 243.4L86.6 247.5L88.2 247.7L89.7 247.0L91.3 245.3L92.8 246.8L94.3 244.7L95.9 246.5L97.4 248.2L99.0 247.7L100.5 247.8L102.0 249.4L103.6 250.3L105.1 246.8L106.6 245.9L108.2 245.2L109.7 243.9L111.3 249.8L112.8 249.2L114.3 246.5L115.9 247.4L117.4 247.2L119.0 246.5L120.5 246.2L122.0 246.6L123.6 248.5L125.1 250.0L126.7 249.2L128.2 244.3L129.7 246.5L131.3 246.7L132.8 245.6L134.4 246.6L135.9 246.6L137.4 244.8L139.0 249.6L140.5 248.1L142.1 244.4L143.6 245.4L145.1 248.5L146.7 245.1L148.2 246.8L149.8 245.5L151.3 246.2L152.8 246.3L154.4 245.6L155.9 245.5L157.4 243.5L159.0 244.8L160.5 246.2L162.1 245.1L163.6 247.7L165.1 245.8L166.7 246.3L168.2 243.7L169.8 246.1L171.3 243.1L172.8 243.5L174.4 245.1L175.9 244.3L177.5 244.9L179.0 242.3L180.5 244.9L182.1 242.2L183.6 239.0L185.2 240.5L186.7 245.4L188.2 238.6L189.8 242.2L191.3 240.5L192.9 241.3L194.4 241.2L195.9 239.3L197.5 236.4L199.0 236.7L200.6 238.4L202.1 237.1L203.6 235.9L205.2 234.3L206.7 236.0L208.2 231.6L209.8 234.0L211.3 230.7L212.9 231.3L214.4 234.8L215.9 230.0L217.5 227.5L219.0 227.3L220.6 229.9L222.1 228.1L223.6 225.2L225.2 225.5L226.7 226.4L228.3 223.2L229.8 225.2L231.3 221.0L232.9 217.5L234.4 218.0L236.0 219.1L237.5 218.1L239.0 216.9L240.6 215.3L242.1 193.0L243.7 193.7L245.2 195.5L246.7 194.6L248.3 197.2L249.8 196.0L251.4 192.2L252.9 193.6L254.4 199.4L256.0 196.1L257.5 195.3L259.0 193.6L260.6 191.7L262.1 187.7L263.7 192.6L265.2 191.9L266.7 185.0L268.3 187.6L269.8 190.0L271.4 185.7L272.9 183.6L274.4 187.1L276.0 183.7L277.5 185.0L279.1 188.9L280.6 185.7L282.1 181.2L283.7 166.9L285.2 183.8L286.8 181.5L288.3 81.7L289.8 79.6L291.4 80.8L292.9 80.8L294.5 76.8L296.0 84.3L297.5 81.7L299.1 77.5L300.6 82.3L302.2 81.2L303.7 78.5L305.2 81.2L306.8 81.4L308.3 82.1L309.8 81.8L311.4 82.0L312.9 78.7L314.5 79.8L316.0 81.9L317.5 82.8L319.1 79.9L320.6 82.5L322.2 78.4L323.7 76.5L325.2 114.1L326.8 177.9L328.3 183.5L329.9 181.4L331.4 177.3L332.9 180.7L334.5 181.1L336.0 179.3L337.6 179.1L339.1 182.6L340.6 181.9L342.2 187.2L343.7 184.3L345.3 184.5L346.8 186.1L348.3 190.5L349.9 186.4L351.4 187.7L353.0 192.3L354.5 189.0L356.0 190.2L357.6 194.1L359.1 190.0L360.6 193.2L362.2 194.7L363.7 194.7L365.3 193.1L366.8 198.4L368.3 195.5L369.9 199.4L371.4 201.4L373.0 199.2L374.5 200.4L376.0 201.3L377.6 202.0L379.1 203.2L380.7 205.8L382.2 204.2L383.7 209.6L385.3 208.1L386.8 206.1L388.4 205.5L389.9 206.6L391.4 207.7L393.0 209.6L394.5 210.6L396.1 212.9L397.6 211.8L399.1 213.6L400.7 216.8L402.2 216.6L403.8 218.4L405.3 217.4L406.8 218.3L408.4 222.1L409.9 219.1L411.4 220.4L413.0 217.9L414.5 223.9L416.1 223.1L417.6 224.3L419.1 222.8L420.7 226.5L422.2 229.9L423.8 227.9L425.3 226.1L426.8 229.3L428.4 228.0L429.9 227.9L431.5 227.7L433.0 229.2L434.5 230.1L436.1 229.4L437.6 229.4L439.2 230.5L440.7 233.8L442.2 228.4L443.8 233.1L445.3 236.7L446.9 233.2L448.4 233.2L449.9 236.9L451.5 232.1L453.0 235.1L454.6 233.4L456.1 237.2L457.6 232.5L459.2 233.2L460.7 236.6L462.2 236.4L463.8 238.2L465.3 234.8L466.9 237.1L468.4 235.7L469.9 239.4L471.5 238.2L473.0 240.3L474.6 240.1L476.1 239.8L477.6 239.4L479.2 237.2L480.7 238.0L482.3 236.5L483.8 238.6L485.3 240.0L486.9 240.2L488.4 239.8L490.0 242.9L491.5 242.2L493.0 239.6L494.6 239.4L496.1 243.1L497.7 240.3L499.2 240.5L500.7 239.8L502.3 243.2L503.8 239.1L505.4 241.0L506.9 241.0L508.4 240.8L510.0 241.2L511.5 243.4L513.0 241.8L514.6 238.9L516.1 242.4L517.7 243.6L519.2 239.2L520.7 244.9L522.3 243.4L523.8 242.1L525.4 242.6L526.9 243.0L528.4 241.8L530.0 240.8L531.5 241.8L533.1 241.3L534.6 242.4L536.1 245.3L537.7 243.5L539.2 244.2L540.8 244.2L542.3 243.9L543.8 242.8L545.4 241.5L546.9 242.0L548.5 243.9L550.0 244.2L551.5 243.5L553.1 243.1L554.6 243.6L556.2 246.3L557.7 243.8L559.2 243.4" fill="none" stroke="#b3541e" stroke-width="1.4" stroke-linejoin="round"/>
+        <line x1="52.0" y1="288.0" x2="560.0" y2="288.0" stroke="#b8b5ae"/>
+        <line x1="52.0" y1="288.0" x2="52.0" y2="292.0" stroke="#b8b5ae"/>
+        <text x="52.0" y="305.0" text-anchor="middle">−15</text>
+        <line x1="129.0" y1="288.0" x2="129.0" y2="292.0" stroke="#b8b5ae"/>
+        <text x="129.0" y="305.0" text-anchor="middle">−10</text>
+        <line x1="205.9" y1="288.0" x2="205.9" y2="292.0" stroke="#b8b5ae"/>
+        <text x="205.9" y="305.0" text-anchor="middle">−5</text>
+        <line x1="282.9" y1="288.0" x2="282.9" y2="292.0" stroke="#b8b5ae"/>
+        <text x="282.9" y="305.0" text-anchor="middle">0</text>
+        <line x1="359.9" y1="288.0" x2="359.9" y2="292.0" stroke="#b8b5ae"/>
+        <text x="359.9" y="305.0" text-anchor="middle">5</text>
+        <line x1="436.8" y1="288.0" x2="436.8" y2="292.0" stroke="#b8b5ae"/>
+        <text x="436.8" y="305.0" text-anchor="middle">10</text>
+        <line x1="513.8" y1="288.0" x2="513.8" y2="292.0" stroke="#b8b5ae"/>
+        <text x="513.8" y="305.0" text-anchor="middle">15</text>
+        <text x="306.0" y="324.0" text-anchor="middle">Abstand vom unterdrückten Träger in kHz</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Spektren mit dem sprachähnlichen Signal.</figcaption>
+</figure>
+
+Die drei Varianten mit dem Si5351 verteilen ihre Fehler breit: 10 kHz neben
+dem Signal liegen sie noch bei −43 bis −51 dB, S3 am tiefsten. Der Hybrid S4
+fällt außerhalb des Kanals am schnellsten ab, bis auf −80 dB. Dafür hat nur er
+links vom Träger ein Gegenseitenband bei etwa −55 dB, das Spiegelbild aus dem
+I/Q-Mischer. Die Varianten mit dem Si5351 erzeugen die Phase direkt und haben
+keines.
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 344" role="img"
+         aria-label="Spektren mit einer echten, unbearbeiteten Sprachaufnahme, von minus 15 bis plus 18 kHz um den unterdrückten Träger, für vier Varianten. Im eigenen Kanal ein unruhiges Sprachspektrum. Daneben liegen alle vier Varianten dicht beieinander und fallen von etwa minus 40 dB direkt am Kanal auf minus 63 bis minus 71 dB am Rand; nur die Variante ohne Kalibrierung liegt direkt links vom Kanal höher. Die beiden Varianten mit 12 000 Updates zeigen zwei einzelne Spitzen bei minus 9,5 und plus 14,5 kHz.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="38.0" y="16.0">S1: 12 kS/s, unkalibriert</text>
+        <line x1="216.0" y1="12.0" x2="238.0" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="244.0" y="16.0">S2: QMX-Klasse</text>
+        <line x1="10.0" y1="30.0" x2="32.0" y2="30.0" stroke="#333" stroke-width="2"/>
+        <text x="38.0" y="34.0">S3: OSW polar, 16 kS/s</text>
+        <line x1="197.3" y1="30.0" x2="219.3" y2="30.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="225.3" y="34.0">S4: OSW hybrid</text>
+        <text x="10.0" y="60.0" font-weight="600" fill="#333">Leistung je 100 Hz in dB, bezogen auf den eigenen Kanal</text>
+        <rect x="282.9" y="70.0" width="46.2" height="218.0" fill="#f6e6da"/>
+        <line x1="52.0" y1="288.0" x2="560.0" y2="288.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="292.0" text-anchor="end">−100</text>
+        <line x1="52.0" y1="248.4" x2="560.0" y2="248.4" stroke="#e8e5e0"/>
+        <text x="45.0" y="252.4" text-anchor="end">−80</text>
+        <line x1="52.0" y1="208.7" x2="560.0" y2="208.7" stroke="#e8e5e0"/>
+        <text x="45.0" y="212.7" text-anchor="end">−60</text>
+        <line x1="52.0" y1="169.1" x2="560.0" y2="169.1" stroke="#e8e5e0"/>
+        <text x="45.0" y="173.1" text-anchor="end">−40</text>
+        <line x1="52.0" y1="129.5" x2="560.0" y2="129.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="133.5" text-anchor="end">−20</text>
+        <line x1="52.0" y1="89.8" x2="560.0" y2="89.8" stroke="#e8e5e0"/>
+        <text x="45.0" y="93.8" text-anchor="end">0</text>
+        <line x1="52.0" y1="70.0" x2="52.0" y2="288.0" stroke="#e8e5e0"/>
+        <line x1="129.0" y1="70.0" x2="129.0" y2="288.0" stroke="#e8e5e0"/>
+        <line x1="205.9" y1="70.0" x2="205.9" y2="288.0" stroke="#e8e5e0"/>
+        <line x1="282.9" y1="70.0" x2="282.9" y2="288.0" stroke="#e8e5e0"/>
+        <line x1="359.9" y1="70.0" x2="359.9" y2="288.0" stroke="#e8e5e0"/>
+        <line x1="436.8" y1="70.0" x2="436.8" y2="288.0" stroke="#e8e5e0"/>
+        <line x1="513.8" y1="70.0" x2="513.8" y2="288.0" stroke="#e8e5e0"/>
+        <text x="306.0" y="280.1" text-anchor="middle" font-size="11">eigener Kanal</text>
+        <path d="M52.8 217.7L54.3 218.3L55.8 216.6L57.4 212.6L58.9 213.3L60.5 214.7L62.0 216.8L63.5 216.6L65.1 216.2L66.6 214.3L68.2 209.8L69.7 209.6L71.2 204.2L72.8 202.3L74.3 201.2L75.9 204.6L77.4 207.1L78.9 208.0L80.5 208.9L82.0 210.6L83.6 212.2L85.1 212.8L86.6 210.7L88.2 209.7L89.7 209.1L91.3 209.4L92.8 210.5L94.3 209.8L95.9 209.8L97.4 208.9L99.0 207.5L100.5 208.9L102.0 208.0L103.6 208.0L105.1 208.7L106.6 206.5L108.2 205.5L109.7 205.0L111.3 205.3L112.8 204.1L114.3 204.5L115.9 201.0L117.4 200.9L119.0 200.4L120.5 199.2L122.0 199.8L123.6 200.5L125.1 200.4L126.7 200.8L128.2 200.9L129.7 202.2L131.3 200.7L132.8 199.0L134.4 192.4L135.9 186.1L137.4 181.1L139.0 186.9L140.5 197.3L142.1 200.6L143.6 201.8L145.1 203.3L146.7 201.3L148.2 201.2L149.8 200.1L151.3 198.9L152.8 196.7L154.4 196.3L155.9 196.4L157.4 196.1L159.0 196.2L160.5 199.2L162.1 200.6L163.6 199.0L165.1 197.4L166.7 195.8L168.2 194.8L169.8 195.8L171.3 196.3L172.8 195.8L174.4 194.3L175.9 193.2L177.5 195.9L179.0 197.1L180.5 198.6L182.1 197.4L183.6 194.0L185.2 192.7L186.7 193.5L188.2 194.7L189.8 194.8L191.3 194.5L192.9 194.2L194.4 195.2L195.9 195.1L197.5 194.5L199.0 195.2L200.6 195.8L202.1 193.8L203.6 191.9L205.2 190.0L206.7 190.8L208.2 191.7L209.8 191.9L211.3 190.7L212.9 190.4L214.4 189.9L215.9 190.5L217.5 191.8L219.0 190.2L220.6 190.4L222.1 188.8L223.6 189.0L225.2 186.9L226.7 186.7L228.3 187.1L229.8 185.9L231.3 186.3L232.9 186.9L234.4 186.1L236.0 185.5L237.5 186.4L239.0 185.6L240.6 183.8L242.1 182.5L243.7 180.7L245.2 182.0L246.7 180.3L248.3 178.6L249.8 176.6L251.4 173.1L252.9 173.7L254.4 172.8L256.0 172.4L257.5 172.1L259.0 171.5L260.6 172.4L262.1 171.4L263.7 170.7L265.2 170.7L266.7 167.7L268.3 166.5L269.8 164.7L271.4 162.0L272.9 160.0L274.4 159.1L276.0 159.3L277.5 157.4L279.1 155.2L280.6 153.0L282.1 148.0L283.7 142.8L285.2 136.9L286.8 123.0L288.3 72.6L289.8 74.5L291.4 75.1L292.9 82.1L294.5 92.3L296.0 99.5L297.5 105.0L299.1 106.9L300.6 102.5L302.2 102.4L303.7 109.4L305.2 107.0L306.8 105.4L308.3 108.2L309.8 109.3L311.4 118.5L312.9 129.1L314.5 133.8L316.0 133.1L317.5 130.8L319.1 123.9L320.6 118.3L322.2 113.2L323.7 119.6L325.2 147.6L326.8 162.0L328.3 166.5L329.9 167.9L331.4 170.9L332.9 171.5L334.5 173.2L336.0 174.3L337.6 172.9L339.1 173.2L340.6 173.5L342.2 174.7L343.7 178.4L345.3 179.2L346.8 179.7L348.3 181.5L349.9 181.0L351.4 182.1L353.0 181.6L354.5 182.2L356.0 182.8L357.6 183.5L359.1 182.4L360.6 183.9L362.2 185.7L363.7 188.6L365.3 190.3L366.8 189.9L368.3 189.0L369.9 188.5L371.4 190.8L373.0 191.6L374.5 193.6L376.0 193.2L377.6 193.2L379.1 194.2L380.7 194.2L382.2 195.3L383.7 196.1L385.3 196.4L386.8 196.8L388.4 194.3L389.9 193.6L391.4 194.7L393.0 196.1L394.5 199.4L396.1 197.6L397.6 197.6L399.1 197.7L400.7 198.6L402.2 200.3L403.8 199.5L405.3 200.8L406.8 198.7L408.4 197.6L409.9 196.0L411.4 198.3L413.0 198.8L414.5 201.7L416.1 200.9L417.6 199.3L419.1 197.5L420.7 199.7L422.2 202.2L423.8 203.7L425.3 202.5L426.8 198.5L428.4 197.9L429.9 199.4L431.5 201.0L433.0 202.2L434.5 201.4L436.1 199.5L437.6 196.2L439.2 195.7L440.7 192.1L442.2 193.3L443.8 192.1L445.3 195.9L446.9 198.1L448.4 199.0L449.9 200.5L451.5 203.8L453.0 204.9L454.6 203.9L456.1 201.7L457.6 201.4L459.2 200.1L460.7 200.7L462.2 202.3L463.8 203.8L465.3 203.1L466.9 205.4L468.4 205.5L469.9 205.3L471.5 205.2L473.0 204.3L474.6 205.3L476.1 202.9L477.6 202.7L479.2 203.2L480.7 206.3L482.3 205.7L483.8 206.3L485.3 204.7L486.9 204.4L488.4 204.9L490.0 203.5L491.5 204.7L493.0 206.7L494.6 208.4L496.1 210.1L497.7 212.0L499.2 213.6L500.7 213.2L502.3 211.9L503.8 205.9L505.4 198.6L506.9 193.5L508.4 199.8L510.0 214.6L511.5 218.5L513.0 222.3L514.6 223.8L516.1 224.7L517.7 223.7L519.2 222.2L520.7 222.4L522.3 222.4L523.8 221.9L525.4 223.2L526.9 223.2L528.4 224.6L530.0 224.8L531.5 226.6L533.1 228.1L534.6 227.6L536.1 228.0L537.7 226.3L539.2 226.5L540.8 227.8L542.3 227.8L543.8 227.7L545.4 228.7L546.9 230.1L548.5 229.3L550.0 230.2L551.5 229.9L553.1 231.1L554.6 232.3L556.2 231.2L557.7 228.9L559.2 229.5" fill="none" stroke="#8a8a85" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <path d="M52.8 218.4L54.3 218.3L55.8 217.6L57.4 214.0L58.9 213.9L60.5 215.6L62.0 216.3L63.5 215.3L65.1 213.8L66.6 214.2L68.2 210.9L69.7 208.8L71.2 204.3L72.8 202.9L74.3 202.4L75.9 204.5L77.4 207.2L78.9 209.7L80.5 210.6L82.0 210.7L83.6 211.1L85.1 211.1L86.6 209.1L88.2 209.5L89.7 208.5L91.3 208.6L92.8 209.4L94.3 209.7L95.9 209.5L97.4 209.5L99.0 209.6L100.5 209.7L102.0 208.2L103.6 206.8L105.1 207.6L106.6 207.1L108.2 206.6L109.7 204.3L111.3 204.4L112.8 205.0L114.3 202.7L115.9 201.5L117.4 201.0L119.0 201.8L120.5 197.9L122.0 196.8L123.6 198.3L125.1 199.0L126.7 200.1L128.2 201.0L129.7 202.4L131.3 201.6L132.8 198.5L134.4 193.1L135.9 186.5L137.4 181.2L139.0 187.4L140.5 198.1L142.1 197.5L143.6 197.2L145.1 197.4L146.7 196.9L148.2 198.8L149.8 198.6L151.3 198.9L152.8 195.7L154.4 197.1L155.9 197.5L157.4 198.5L159.0 197.9L160.5 197.8L162.1 197.5L163.6 195.7L165.1 195.9L166.7 195.3L168.2 192.8L169.8 194.5L171.3 196.0L172.8 195.4L174.4 194.5L175.9 193.2L177.5 195.1L179.0 194.2L180.5 194.6L182.1 195.7L183.6 192.6L185.2 191.7L186.7 193.1L188.2 194.9L189.8 195.4L191.3 193.4L192.9 193.4L194.4 193.4L195.9 192.0L197.5 191.6L199.0 192.4L200.6 192.3L202.1 191.8L203.6 192.2L205.2 191.0L206.7 191.5L208.2 192.3L209.8 191.1L211.3 188.6L212.9 188.2L214.4 188.3L215.9 187.4L217.5 188.1L219.0 186.9L220.6 187.4L222.1 187.2L223.6 188.1L225.2 186.7L226.7 185.8L228.3 186.0L229.8 184.9L231.3 185.3L232.9 185.8L234.4 185.5L236.0 184.3L237.5 184.3L239.0 184.0L240.6 183.2L242.1 181.6L243.7 181.6L245.2 182.6L246.7 181.1L248.3 179.3L249.8 176.4L251.4 172.7L252.9 174.0L254.4 174.4L256.0 172.4L257.5 172.0L259.0 171.4L260.6 173.7L262.1 173.9L263.7 175.1L265.2 175.3L266.7 174.5L268.3 172.9L269.8 172.7L271.4 172.8L272.9 171.6L274.4 172.3L276.0 171.9L277.5 170.4L279.1 171.0L280.6 170.2L282.1 167.7L283.7 166.2L285.2 163.1L286.8 148.5L288.3 72.8L289.8 74.3L291.4 75.0L292.9 82.3L294.5 92.6L296.0 99.7L297.5 105.1L299.1 106.6L300.6 101.9L302.2 102.4L303.7 109.1L305.2 107.0L306.8 105.1L308.3 107.7L309.8 109.2L311.4 118.4L312.9 127.4L314.5 132.8L316.0 133.9L317.5 131.9L319.1 124.8L320.6 118.2L322.2 112.7L323.7 119.6L325.2 150.4L326.8 174.2L328.3 176.9L329.9 177.6L331.4 179.1L332.9 179.3L334.5 180.7L336.0 180.0L337.6 180.0L339.1 180.3L340.6 182.4L342.2 182.6L343.7 184.8L345.3 183.8L346.8 184.2L348.3 185.5L349.9 185.4L351.4 185.8L353.0 184.2L354.5 185.9L356.0 187.0L357.6 187.2L359.1 187.6L360.6 187.8L362.2 189.8L363.7 190.7L365.3 191.7L366.8 191.7L368.3 190.5L369.9 190.4L371.4 192.4L373.0 193.3L374.5 193.7L376.0 193.4L377.6 193.5L379.1 196.3L380.7 194.7L382.2 195.6L383.7 196.2L385.3 194.8L386.8 195.8L388.4 195.9L389.9 196.5L391.4 197.8L393.0 197.9L394.5 197.6L396.1 196.9L397.6 197.6L399.1 198.8L400.7 198.5L402.2 199.0L403.8 197.0L405.3 197.2L406.8 196.2L408.4 198.3L409.9 198.6L411.4 200.0L413.0 199.4L414.5 199.3L416.1 197.8L417.6 198.3L419.1 198.9L420.7 201.3L422.2 201.0L423.8 200.6L425.3 199.3L426.8 196.2L428.4 198.3L429.9 201.2L431.5 203.1L433.0 201.7L434.5 198.1L436.1 197.1L437.6 195.4L439.2 196.5L440.7 192.8L442.2 191.8L443.8 191.2L445.3 194.2L446.9 196.2L448.4 198.7L449.9 202.0L451.5 203.8L453.0 203.0L454.6 201.5L456.1 199.7L457.6 200.8L459.2 200.9L460.7 202.6L462.2 202.1L463.8 201.1L465.3 200.3L466.9 201.8L468.4 204.2L469.9 206.7L471.5 207.8L473.0 205.8L474.6 203.1L476.1 201.0L477.6 202.3L479.2 203.8L480.7 207.3L482.3 205.3L483.8 203.1L485.3 201.6L486.9 202.6L488.4 204.6L490.0 203.9L491.5 204.4L493.0 205.9L494.6 207.6L496.1 209.4L497.7 211.4L499.2 214.5L500.7 214.7L502.3 211.4L503.8 205.9L505.4 198.6L506.9 193.1L508.4 200.6L510.0 216.7L511.5 220.9L513.0 220.9L514.6 219.2L516.1 219.1L517.7 220.8L519.2 223.2L520.7 223.3L522.3 222.0L523.8 220.8L525.4 220.9L526.9 222.1L528.4 224.5L530.0 226.7L531.5 225.6L533.1 223.6L534.6 222.9L536.1 223.9L537.7 224.8L539.2 226.1L540.8 225.4L542.3 224.5L543.8 223.5L545.4 224.0L546.9 226.5L548.5 227.8L550.0 227.7L551.5 226.2L553.1 226.6L554.6 226.9L556.2 228.5L557.7 230.3L559.2 228.9" fill="none" stroke="#8a8a85" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M52.8 215.5L54.3 214.5L55.8 215.4L57.4 214.7L58.9 211.6L60.5 209.2L62.0 210.3L63.5 210.4L65.1 210.2L66.6 209.7L68.2 209.7L69.7 209.8L71.2 209.6L72.8 207.0L74.3 205.0L75.9 201.2L77.4 200.1L78.9 202.9L80.5 204.7L82.0 204.8L83.6 205.2L85.1 204.6L86.6 204.9L88.2 205.6L89.7 206.1L91.3 204.6L92.8 207.5L94.3 206.0L95.9 206.7L97.4 206.4L99.0 207.7L100.5 205.1L102.0 205.6L103.6 206.5L105.1 205.8L106.6 206.4L108.2 207.9L109.7 207.4L111.3 207.2L112.8 206.7L114.3 206.9L115.9 206.2L117.4 207.6L119.0 207.3L120.5 206.8L122.0 207.4L123.6 207.4L125.1 206.7L126.7 205.5L128.2 205.8L129.7 207.3L131.3 205.2L132.8 205.6L134.4 204.4L135.9 203.8L137.4 204.1L139.0 205.9L140.5 204.6L142.1 205.6L143.6 204.6L145.1 204.0L146.7 203.6L148.2 204.1L149.8 203.1L151.3 203.3L152.8 203.5L154.4 203.5L155.9 203.5L157.4 202.6L159.0 201.7L160.5 202.1L162.1 202.0L163.6 201.1L165.1 201.8L166.7 201.6L168.2 202.3L169.8 201.4L171.3 200.0L172.8 201.2L174.4 199.6L175.9 199.5L177.5 199.7L179.0 199.4L180.5 198.5L182.1 200.0L183.6 198.1L185.2 197.4L186.7 196.9L188.2 197.6L189.8 198.1L191.3 196.8L192.9 198.4L194.4 197.4L195.9 196.5L197.5 196.3L199.0 195.6L200.6 196.4L202.1 195.8L203.6 196.2L205.2 195.0L206.7 194.8L208.2 194.9L209.8 193.4L211.3 192.1L212.9 190.8L214.4 190.3L215.9 190.9L217.5 190.7L219.0 190.9L220.6 190.3L222.1 190.5L223.6 190.8L225.2 190.1L226.7 188.7L228.3 188.3L229.8 187.1L231.3 187.5L232.9 187.7L234.4 187.7L236.0 187.6L237.5 187.4L239.0 186.8L240.6 185.6L242.1 186.0L243.7 185.0L245.2 184.4L246.7 182.9L248.3 181.3L249.8 177.8L251.4 173.9L252.9 175.5L254.4 176.7L256.0 176.2L257.5 176.2L259.0 175.8L260.6 177.2L262.1 176.9L263.7 177.8L265.2 177.3L266.7 175.7L268.3 174.2L269.8 174.1L271.4 174.5L272.9 173.0L274.4 173.8L276.0 173.7L277.5 171.7L279.1 172.1L280.6 171.7L282.1 168.4L283.7 166.7L285.2 163.5L286.8 148.7L288.3 72.8L289.8 74.3L291.4 75.0L292.9 82.3L294.5 92.6L296.0 99.7L297.5 105.1L299.1 106.6L300.6 101.9L302.2 102.3L303.7 109.1L305.2 107.0L306.8 105.0L308.3 107.7L309.8 109.2L311.4 118.4L312.9 127.4L314.5 132.9L316.0 133.9L317.5 131.9L319.1 124.6L320.6 118.0L322.2 112.4L323.7 119.4L325.2 150.1L326.8 175.7L328.3 178.7L329.9 179.4L331.4 181.0L332.9 181.1L334.5 182.2L336.0 181.4L337.6 182.2L339.1 182.0L340.6 184.1L342.2 183.7L343.7 185.7L345.3 184.8L346.8 184.9L348.3 187.2L349.9 187.0L351.4 187.9L353.0 187.0L354.5 187.8L356.0 188.4L357.6 187.9L359.1 188.9L360.6 188.4L362.2 191.0L363.7 193.1L365.3 193.7L366.8 194.1L368.3 193.1L369.9 193.0L371.4 195.0L373.0 195.2L374.5 196.8L376.0 194.9L377.6 195.0L379.1 197.5L380.7 197.3L382.2 197.4L383.7 198.1L385.3 198.1L386.8 198.7L388.4 200.0L389.9 199.2L391.4 199.7L393.0 199.8L394.5 200.1L396.1 200.9L397.6 201.9L399.1 202.6L400.7 201.8L402.2 203.7L403.8 203.4L405.3 202.9L406.8 203.4L408.4 203.7L409.9 204.3L411.4 206.6L413.0 206.1L414.5 205.8L416.1 205.7L417.6 205.4L419.1 206.4L420.7 207.4L422.2 207.5L423.8 208.4L425.3 207.7L426.8 206.8L428.4 207.5L429.9 208.2L431.5 209.3L433.0 209.1L434.5 208.0L436.1 208.4L437.6 209.2L439.2 209.6L440.7 210.2L442.2 209.1L443.8 209.4L445.3 210.3L446.9 210.7L448.4 209.9L449.9 209.6L451.5 211.7L453.0 210.7L454.6 210.3L456.1 209.7L457.6 209.9L459.2 211.8L460.7 210.5L462.2 209.9L463.8 209.6L465.3 209.9L466.9 210.6L468.4 209.5L469.9 211.7L471.5 210.1L473.0 210.1L474.6 209.8L476.1 209.2L477.6 209.4L479.2 209.4L480.7 209.8L482.3 210.6L483.8 210.4L485.3 210.2L486.9 209.8L488.4 208.4L490.0 208.0L491.5 209.4L493.0 209.3L494.6 208.5L496.1 208.0L497.7 209.5L499.2 208.3L500.7 206.0L502.3 204.0L503.8 207.1L505.4 208.0L506.9 210.9L508.4 212.0L510.0 212.1L511.5 213.6L513.0 213.4L514.6 213.6L516.1 212.8L517.7 213.7L519.2 214.8L520.7 215.0L522.3 214.6L523.8 215.7L525.4 215.7L526.9 216.3L528.4 215.7L530.0 216.6L531.5 215.8L533.1 215.6L534.6 214.6L536.1 213.6L537.7 215.6L539.2 215.2L540.8 215.1L542.3 215.6L543.8 213.2L545.4 214.1L546.9 214.3L548.5 214.2L550.0 216.6L551.5 214.3L553.1 215.2L554.6 215.3L556.2 214.9L557.7 214.7L559.2 214.3" fill="none" stroke="#333" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M52.8 220.9L54.3 220.6L55.8 222.0L57.4 220.5L58.9 219.8L60.5 219.1L62.0 220.8L63.5 220.0L65.1 220.3L66.6 219.5L68.2 218.7L69.7 219.4L71.2 219.6L72.8 220.0L74.3 219.7L75.9 218.3L77.4 218.0L78.9 219.2L80.5 216.9L82.0 216.9L83.6 218.0L85.1 217.5L86.6 218.4L88.2 219.3L89.7 217.1L91.3 216.5L92.8 217.8L94.3 215.6L95.9 215.9L97.4 216.0L99.0 216.5L100.5 215.0L102.0 214.6L103.6 214.8L105.1 215.5L106.6 214.9L108.2 215.1L109.7 215.2L111.3 214.2L112.8 214.0L114.3 213.3L115.9 213.3L117.4 213.8L119.0 212.4L120.5 213.5L122.0 214.8L123.6 213.9L125.1 212.1L126.7 211.0L128.2 211.6L129.7 213.1L131.3 210.9L132.8 212.1L134.4 210.4L135.9 209.6L137.4 209.8L139.0 211.0L140.5 209.7L142.1 211.3L143.6 210.1L145.1 208.8L146.7 207.6L148.2 209.1L149.8 207.9L151.3 207.9L152.8 208.5L154.4 208.1L155.9 208.4L157.4 207.1L159.0 207.1L160.5 207.1L162.1 205.8L163.6 206.2L165.1 206.2L166.7 205.5L168.2 206.5L169.8 205.7L171.3 203.6L172.8 204.7L174.4 203.2L175.9 202.6L177.5 203.3L179.0 203.7L180.5 202.1L182.1 203.2L183.6 201.3L185.2 201.1L186.7 201.4L188.2 200.7L189.8 201.2L191.3 199.4L192.9 201.7L194.4 200.7L195.9 200.0L197.5 199.5L199.0 198.2L200.6 199.0L202.1 198.0L203.6 198.6L205.2 198.2L206.7 197.5L208.2 197.5L209.8 195.6L211.3 195.2L212.9 192.2L214.4 191.9L215.9 194.1L217.5 192.8L219.0 192.9L220.6 192.2L222.1 193.6L223.6 193.2L225.2 192.3L226.7 191.6L228.3 190.7L229.8 189.2L231.3 189.8L232.9 189.7L234.4 189.8L236.0 188.8L237.5 188.6L239.0 187.9L240.6 187.8L242.1 188.5L243.7 187.2L245.2 186.3L246.7 184.3L248.3 182.6L249.8 178.2L251.4 174.2L252.9 176.5L254.4 178.3L256.0 179.5L257.5 179.8L259.0 179.8L260.6 180.0L262.1 178.6L263.7 178.9L265.2 178.3L266.7 176.5L268.3 174.8L269.8 174.7L271.4 175.2L272.9 173.0L274.4 173.1L276.0 172.4L277.5 170.0L279.1 172.4L280.6 171.5L282.1 167.8L283.7 165.4L285.2 163.6L286.8 148.9L288.3 72.8L289.8 74.3L291.4 75.0L292.9 82.3L294.5 92.6L296.0 99.7L297.5 105.1L299.1 106.6L300.6 101.9L302.2 102.3L303.7 109.0L305.2 106.9L306.8 105.0L308.3 107.6L309.8 109.2L311.4 118.3L312.9 127.4L314.5 133.0L316.0 133.8L317.5 131.7L319.1 124.4L320.6 117.7L322.2 112.1L323.7 119.1L325.2 149.8L326.8 176.6L328.3 179.3L329.9 179.7L331.4 181.3L332.9 181.1L334.5 181.8L336.0 181.6L337.6 182.8L339.1 182.6L340.6 184.7L342.2 183.2L343.7 185.4L345.3 184.1L346.8 184.5L348.3 186.7L349.9 186.7L351.4 186.9L353.0 186.5L354.5 187.0L356.0 188.0L357.6 187.0L359.1 187.4L360.6 186.9L362.2 189.6L363.7 191.6L365.3 192.1L366.8 194.5L368.3 192.3L369.9 192.2L371.4 193.4L373.0 194.4L374.5 195.3L376.0 193.3L377.6 193.2L379.1 195.5L380.7 195.1L382.2 195.6L383.7 195.7L385.3 196.6L386.8 197.1L388.4 198.5L389.9 197.2L391.4 196.7L393.0 197.6L394.5 197.4L396.1 198.5L397.6 198.6L399.1 199.4L400.7 198.7L402.2 202.0L403.8 201.0L405.3 200.9L406.8 201.6L408.4 202.4L409.9 202.2L411.4 203.6L413.0 202.1L414.5 202.6L416.1 204.4L417.6 203.3L419.1 204.0L420.7 204.3L422.2 205.7L423.8 205.3L425.3 204.5L426.8 205.8L428.4 205.9L429.9 205.6L431.5 205.7L433.0 207.1L434.5 205.8L436.1 206.7L437.6 207.9L439.2 208.0L440.7 207.8L442.2 207.7L443.8 208.0L445.3 209.0L446.9 208.8L448.4 210.0L449.9 209.2L451.5 210.8L453.0 210.6L454.6 210.8L456.1 211.6L457.6 212.0L459.2 211.7L460.7 211.5L462.2 210.6L463.8 211.5L465.3 211.7L466.9 212.4L468.4 212.5L469.9 212.8L471.5 212.0L473.0 213.3L474.6 212.7L476.1 212.0L477.6 213.8L479.2 213.9L480.7 215.8L482.3 214.7L483.8 214.3L485.3 214.8L486.9 215.4L488.4 215.8L490.0 216.3L491.5 216.4L493.0 216.4L494.6 215.5L496.1 217.3L497.7 216.4L499.2 216.3L500.7 216.8L502.3 216.6L503.8 215.6L505.4 217.7L506.9 217.4L508.4 218.3L510.0 218.4L511.5 219.3L513.0 217.9L514.6 219.1L516.1 217.0L517.7 219.3L519.2 219.3L520.7 218.5L522.3 219.7L523.8 219.3L525.4 219.5L526.9 220.3L528.4 220.6L530.0 221.3L531.5 219.1L533.1 219.9L534.6 221.2L536.1 221.9L537.7 220.3L539.2 221.3L540.8 221.5L542.3 221.7L543.8 221.7L545.4 222.0L546.9 222.2L548.5 222.0L550.0 221.7L551.5 222.3L553.1 221.6L554.6 224.0L556.2 222.5L557.7 222.9L559.2 223.5" fill="none" stroke="#b3541e" stroke-width="1.4" stroke-linejoin="round"/>
+        <line x1="52.0" y1="288.0" x2="560.0" y2="288.0" stroke="#b8b5ae"/>
+        <line x1="52.0" y1="288.0" x2="52.0" y2="292.0" stroke="#b8b5ae"/>
+        <text x="52.0" y="305.0" text-anchor="middle">−15</text>
+        <line x1="129.0" y1="288.0" x2="129.0" y2="292.0" stroke="#b8b5ae"/>
+        <text x="129.0" y="305.0" text-anchor="middle">−10</text>
+        <line x1="205.9" y1="288.0" x2="205.9" y2="292.0" stroke="#b8b5ae"/>
+        <text x="205.9" y="305.0" text-anchor="middle">−5</text>
+        <line x1="282.9" y1="288.0" x2="282.9" y2="292.0" stroke="#b8b5ae"/>
+        <text x="282.9" y="305.0" text-anchor="middle">0</text>
+        <line x1="359.9" y1="288.0" x2="359.9" y2="292.0" stroke="#b8b5ae"/>
+        <text x="359.9" y="305.0" text-anchor="middle">5</text>
+        <line x1="436.8" y1="288.0" x2="436.8" y2="292.0" stroke="#b8b5ae"/>
+        <text x="436.8" y="305.0" text-anchor="middle">10</text>
+        <line x1="513.8" y1="288.0" x2="513.8" y2="292.0" stroke="#b8b5ae"/>
+        <text x="513.8" y="305.0" text-anchor="middle">15</text>
+        <text x="306.0" y="324.0" text-anchor="middle">Abstand vom unterdrückten Träger in kHz</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Spektren mit echter Sprache.</figcaption>
+</figure>
+
+Mit echter, unbearbeiteter Sprache rücken die Varianten zusammen: direkt am
+Kanal etwa −40 dB, am Rand −63 bis −71 dB. Nur S1 ohne Kalibrierung liegt
+links neben dem Kanal höher. Im unteren Nachbarkanal landen S2, S3 und S4 alle
+bei etwa −42 dB. Der Grund ist die Pegelstatistik in Abb. 8: Echte Sprache ist
+so oft leise, dass der Durchgriff überwiegt, und der ist bei allen Varianten
+gleich. Rechnet man ihn heraus, kehrt die Reihenfolge aus dem Zweiton zurück:
+S2 −45 dB, S3 −50 dB, S4 −54 dB. Der untere Nachbarkanal ist etwa 5 dB
+schlechter als der obere, weil das Spektrum des Durchgriffs dem des
+Phasensignals folgt, und das reicht unter den Träger.
+
+S1 und S2 zeigen außerdem zwei einzelne Spitzen bei −9,5 und +14,5 kHz, genau
+12 kHz unter und über derselben Stelle im Kanal: Abbilder ihrer Update-Rate
+von 12 000 pro Sekunde.
+
+#### Hybrid: I/Q-Abgleich und Rückkopplung
+
+Beim Hybrid erzeugt der I/Q-Mischer die Phase. Sind seine beiden Zweige nicht
+genau gleich stark und nicht genau 90° versetzt, entsteht ein Spiegelbild des
+Signals im anderen Seitenband. Wie tief es liegt, sagt die
+Spiegelunterdrückung. Dazu kommt ein Rest des Trägers:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 318" role="img"
+         aria-label="Liniendiagramm: Leistung im Nachbarkanal des Hybrids mit dem sprachähnlichen Signal über der Spiegelunterdrückung des I/Q-Mischers von 30 bis 60 dB, für einen Trägerrest von minus 40, 50 und 60 dB. Bei 30 dB liegen alle bei −36 dB. Jedes dB besserer Abgleich bringt zunächst ein dB, dann begrenzt der Trägerrest: bei minus 40 dB auf −49,0 dB, bei minus 50 dB auf −58,5 dB, bei minus 60 dB erreicht die Kurve −65,2 dB. Markiert ist das Ziel der Kalibrierung, 50 dB Spiegelunterdrückung.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="38.0" y="16.0">Trägerrest −40 dB</text>
+        <line x1="166.1" y1="12.0" x2="188.1" y2="12.0" stroke="#333" stroke-width="2"/>
+        <text x="194.1" y="16.0">−50 dB</text>
+        <line x1="253.5" y1="12.0" x2="275.5" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="281.5" y="16.0">−60 dB</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">Nachbarkanal in dB, tiefer ist besser</text>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="266.0" text-anchor="end">−70</text>
+        <line x1="52.0" y1="209.5" x2="560.0" y2="209.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="213.5" text-anchor="end">−60</text>
+        <line x1="52.0" y1="157.0" x2="560.0" y2="157.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="161.0" text-anchor="end">−50</text>
+        <line x1="52.0" y1="104.5" x2="560.0" y2="104.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="108.5" text-anchor="end">−40</text>
+        <line x1="52.0" y1="52.0" x2="560.0" y2="52.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="56.0" text-anchor="end">−30</text>
+        <line x1="52.0" y1="52.0" x2="52.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="136.7" y1="52.0" x2="136.7" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="221.3" y1="52.0" x2="221.3" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="306.0" y1="52.0" x2="306.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="390.7" y1="52.0" x2="390.7" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="475.3" y1="52.0" x2="475.3" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="560.0" y1="52.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="390.7" y1="52.0" x2="390.7" y2="262.0" stroke="#8a8a85" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="386.7" y="67.8" text-anchor="end" font-size="11">Ziel der Kalibrierung: 50 dB</text>
+        <path d="M52.0 83.4L136.7 109.2L221.3 131.9L306.0 143.7L390.7 149.2L475.3 151.3L560.0 151.9" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <circle cx="52.0" cy="83.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="136.7" cy="109.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="221.3" cy="131.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.0" cy="143.7" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="390.7" cy="149.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="475.3" cy="151.3" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="151.9" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M52.0 83.6L136.7 109.8L221.3 136.0L306.0 161.7L390.7 184.5L475.3 196.3L560.0 201.7" fill="none" stroke="#333" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="83.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="136.7" cy="109.8" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="221.3" cy="136.0" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.0" cy="161.7" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="390.7" cy="184.5" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="475.3" cy="196.3" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="201.7" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <path d="M52.0 83.6L136.7 109.9L221.3 136.1L306.0 162.3L390.7 188.5L475.3 214.2L560.0 237.0" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="83.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="136.7" cy="109.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="221.3" cy="136.1" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="306.0" cy="162.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="390.7" cy="188.5" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="475.3" cy="214.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="237.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#b8b5ae"/>
+        <line x1="52.0" y1="262.0" x2="52.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="52.0" y="279.0" text-anchor="middle">30</text>
+        <line x1="136.7" y1="262.0" x2="136.7" y2="266.0" stroke="#b8b5ae"/>
+        <text x="136.7" y="279.0" text-anchor="middle">35</text>
+        <line x1="221.3" y1="262.0" x2="221.3" y2="266.0" stroke="#b8b5ae"/>
+        <text x="221.3" y="279.0" text-anchor="middle">40</text>
+        <line x1="306.0" y1="262.0" x2="306.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="306.0" y="279.0" text-anchor="middle">45</text>
+        <line x1="390.7" y1="262.0" x2="390.7" y2="266.0" stroke="#b8b5ae"/>
+        <text x="390.7" y="279.0" text-anchor="middle">50</text>
+        <line x1="475.3" y1="262.0" x2="475.3" y2="266.0" stroke="#b8b5ae"/>
+        <text x="475.3" y="279.0" text-anchor="middle">55</text>
+        <line x1="560.0" y1="262.0" x2="560.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="560.0" y="279.0" text-anchor="middle">60</text>
+        <text x="306.0" y="298.0" text-anchor="middle">Spiegelunterdrückung des I/Q-Mischers in dB</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Hybrid: I/Q-Abgleich und Trägerrest, sprachähnliches Signal.</figcaption>
+</figure>
+
+Jedes dB besserer Abgleich bringt zunächst ein dB, bis der Trägerrest
+begrenzt: bei −49 dB für einen Trägerrest von −40 dB, bei −58,5 dB für
+−50 dB. Der Hybrid braucht also mindestens 50 dB Spiegelunterdrückung und
+höchstens −50 dB Trägerrest. Das soll eine automatische I/Q-Kalibrierung
+leisten, wie sie für den linearen Sender ohnehin geplant war: Das Gerät misst
+seinen Mischer über den eigenen Empfänger ein. Bei nur 40 dB bleibt der
+Nachbarkanal bei −46 dB.
+
+Selbst bei perfektem Abgleich bleibt eine Linie bei ±45 kHz mit −60 dBc. Sie
+liegt im Übergangsbereich des Filters, das im DAC die 96 000 Werte pro Sekunde
+glättet. Mit 192 000 Werten pro Sekunde fiele sie auf −77 dBc. Der Codec kann
+das, braucht dafür aber eigene Takte für den DAC, zwei Leitungen mehr am Pico.
+Das kommt erst mit der nächsten Platine.
+
+Bleibt die Rückkopplung. Koppelt ein Teil des Ausgangs zurück an den
+Begrenzereingang, addiert er sich zur Ansteuerung:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 318" role="img"
+         aria-label="Liniendiagramm: IMD3 über der Rückkopplung vom Ausgang in den Begrenzereingang, von minus 50 bis minus 6 dB bezogen auf dessen Ansteuerung, in der ungünstigsten Phase. Ohne Korrektur steigt die IMD3 von −64,1 auf −20,7 dBc, um 10 dB je 10 dB Rückkopplung. Kalibriert liegt sie 12 bis 20 dB tiefer, −75,8 bis −40,6 dBc. Der ganze Hybrid bleibt bis minus 30 dB nah an seinen −51,3 dBc (−50,2 bei minus 30 dB) und erreicht −42,3 dBc bei minus 10 dB. Gleichphasige Rückkopplung ändert nichts, die Linie bei minus 78 dBc. Markiert ist die Vorgabe fürs Layout bei minus 30 dB.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#333" stroke-width="2"/>
+        <text x="38.0" y="16.0">ohne Korrektur</text>
+        <line x1="147.4" y1="12.0" x2="169.4" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <text x="175.4" y="16.0">kalibriert, Modellfehler 10 %</text>
+        <line x1="378.3" y1="12.0" x2="400.3" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <text x="406.3" y="16.0">ganzer Hybrid</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">IMD3 in dBc, ungünstigste Phase, tiefer ist besser</text>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="266.0" text-anchor="end">−80</text>
+        <line x1="52.0" y1="229.7" x2="560.0" y2="229.7" stroke="#e8e5e0"/>
+        <text x="45.0" y="233.7" text-anchor="end">−70</text>
+        <line x1="52.0" y1="197.4" x2="560.0" y2="197.4" stroke="#e8e5e0"/>
+        <text x="45.0" y="201.4" text-anchor="end">−60</text>
+        <line x1="52.0" y1="165.1" x2="560.0" y2="165.1" stroke="#e8e5e0"/>
+        <text x="45.0" y="169.1" text-anchor="end">−50</text>
+        <line x1="52.0" y1="132.8" x2="560.0" y2="132.8" stroke="#e8e5e0"/>
+        <text x="45.0" y="136.8" text-anchor="end">−40</text>
+        <line x1="52.0" y1="100.5" x2="560.0" y2="100.5" stroke="#e8e5e0"/>
+        <text x="45.0" y="104.5" text-anchor="end">−30</text>
+        <line x1="52.0" y1="68.2" x2="560.0" y2="68.2" stroke="#e8e5e0"/>
+        <text x="45.0" y="72.2" text-anchor="end">−20</text>
+        <line x1="63.0" y1="52.0" x2="63.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="118.3" y1="52.0" x2="118.3" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="173.5" y1="52.0" x2="173.5" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="228.7" y1="52.0" x2="228.7" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="283.9" y1="52.0" x2="283.9" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="339.1" y1="52.0" x2="339.1" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="394.3" y1="52.0" x2="394.3" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="449.6" y1="52.0" x2="449.6" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="504.8" y1="52.0" x2="504.8" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="560.0" y1="52.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="283.9" y1="52.0" x2="283.9" y2="262.0" stroke="#8a8a85" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="287.9" y="61.7" text-anchor="start" font-size="11">Vorgabe fürs Layout: −30 dB</text>
+        <line x1="52.0" y1="256.5" x2="560.0" y2="256.5" stroke="#8a8a85" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <text x="556.0" y="251.5" text-anchor="end" font-size="11">gleichphasig: kein Einfluss</text>
+        <path d="M63.0 210.6L173.5 181.2L283.9 149.8L339.1 133.8L394.3 117.7L449.6 101.4L504.8 84.7L549.0 70.4" fill="none" stroke="#333" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="63.0" cy="210.6" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.5" cy="181.2" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="283.9" cy="149.8" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="339.1" cy="133.8" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="394.3" cy="117.7" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="449.6" cy="101.4" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="504.8" cy="84.7" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="549.0" cy="70.4" r="4.2" fill="#333" stroke="#fff" stroke-width="1.5"/>
+        <path d="M63.0 248.4L173.5 234.4L283.9 210.6L339.1 196.2L394.3 181.1L449.6 165.4L504.8 149.0L549.0 134.8" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="63.0" cy="248.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.5" cy="234.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="283.9" cy="210.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="339.1" cy="196.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="394.3" cy="181.1" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="449.6" cy="165.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="504.8" cy="149.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="549.0" cy="134.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M63.0 169.3L173.5 168.5L283.9 165.9L339.1 163.0L394.3 158.2L449.6 150.7L504.8 140.3" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="63.0" cy="169.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="173.5" cy="168.5" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="283.9" cy="165.9" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="339.1" cy="163.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="394.3" cy="158.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="449.6" cy="150.7" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="504.8" cy="140.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#b8b5ae"/>
+        <line x1="63.0" y1="262.0" x2="63.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="63.0" y="279.0" text-anchor="middle">−50</text>
+        <line x1="118.3" y1="262.0" x2="118.3" y2="266.0" stroke="#b8b5ae"/>
+        <text x="118.3" y="279.0" text-anchor="middle">−45</text>
+        <line x1="173.5" y1="262.0" x2="173.5" y2="266.0" stroke="#b8b5ae"/>
+        <text x="173.5" y="279.0" text-anchor="middle">−40</text>
+        <line x1="228.7" y1="262.0" x2="228.7" y2="266.0" stroke="#b8b5ae"/>
+        <text x="228.7" y="279.0" text-anchor="middle">−35</text>
+        <line x1="283.9" y1="262.0" x2="283.9" y2="266.0" stroke="#b8b5ae"/>
+        <text x="283.9" y="279.0" text-anchor="middle">−30</text>
+        <line x1="339.1" y1="262.0" x2="339.1" y2="266.0" stroke="#b8b5ae"/>
+        <text x="339.1" y="279.0" text-anchor="middle">−25</text>
+        <line x1="394.3" y1="262.0" x2="394.3" y2="266.0" stroke="#b8b5ae"/>
+        <text x="394.3" y="279.0" text-anchor="middle">−20</text>
+        <line x1="449.6" y1="262.0" x2="449.6" y2="266.0" stroke="#b8b5ae"/>
+        <text x="449.6" y="279.0" text-anchor="middle">−15</text>
+        <line x1="504.8" y1="262.0" x2="504.8" y2="266.0" stroke="#b8b5ae"/>
+        <text x="504.8" y="279.0" text-anchor="middle">−10</text>
+        <line x1="560.0" y1="262.0" x2="560.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="560.0" y="279.0" text-anchor="middle">−5</text>
+        <text x="306.0" y="298.0" text-anchor="middle">Rückkopplung bei PEP, bezogen auf die Ansteuerung des Begrenzers, in dB</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Hybrid: Rückkopplung vom Ausgang in den Begrenzer.</figcaption>
+</figure>
+
+Kommt sie in Phase mit der Ansteuerung zurück, schadet sie nicht, denn die
+Amplitude nimmt der Begrenzer ohnehin heraus. Um 90° versetzt verbiegt sie die
+Phase, und zwar umso mehr, je größer die Hüllkurve, wie eine AM-PM. Ohne
+Korrektur kosten 10 dB mehr Rückkopplung 10 dB IMD3, die Kalibrierung holt 12
+bis 20 dB zurück. Der ganze Hybrid verliert bis −30 dB weniger als 1,5 dB. Bei
+5 W hat der Ausgang 22 V Spitze, am Begrenzer liegt ein halbes Volt: −30 dB
+verlangen also mindestens 63 dB Entkopplung zwischen Ausgang und
+Begrenzereingang. Daher die 142 mm Abstand im Grundriss und der Platz für ein
+Abschirmblech. Mit dem Si5351 als Taktquelle ist das kein Thema, sein Takt ist
+rund 35 dB unempfindlicher.
+
 - [Simulation der Endstufe mit den Grenzen der Firmware](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/pa#heat-and-the-firmware-limits) (englisch)
 - [Simulation der Bandfilter und der Kopplung](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/filters) (englisch)
+- [Forschungsbericht zur Polar-Simulation](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/02-polar-simulation.md) (englisch)
+- [Architektur mit allen Baugruppen](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/01-architecture.md) (englisch)
 - [Layout-Leitfaden](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/LAYOUT.md) (englisch)
 
-Als Nächstes route ich die Platine.
+Als Nächstes route ich die Platine. Gemessene Kurven gibt es, sobald die
+Hardware da ist.
