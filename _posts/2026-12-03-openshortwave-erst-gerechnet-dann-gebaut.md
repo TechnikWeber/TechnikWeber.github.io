@@ -15,7 +15,7 @@ Simulation des Senders und die Firmware für einen ersten Test auf dem
 Steckbrett. Hier steht, was dabei herausgekommen ist. Neue Ergebnisse kommen
 als Update.
 
-*Update 05.12.2026: Display mit Touch-Option, Lautsprecher, eine Buchse für externe Endstufen und die Kandidaten für den TCXO – [zum Update](#update-2026-12-05).*
+*Update 05.12.2026: Display mit Touch-Option, Lautsprecher, eine Buchse für externe Endstufen und der TCXO – [zum Update](#update-2026-12-05).*
 
 ## Das Konzept
 
@@ -4968,27 +4968,29 @@ bei JLCPCB, oder ich nehme für die erste Platine, was ich im Sortiment habe.
 
 Der Si5351 leitet seine Frequenzen von einem 25-MHz-Referenzoszillator ab.
 Ein TCXO gleicht den Temperaturgang seines Quarzes aus und bleibt auf
-±0,5 ppm genau, auf 14 MHz also auf 7 Hz. Gesucht ist einer mit
-Clipped-Sine-Ausgang, einem begrenzten Sinus mit wenig Oberwellen, im Gehäuse
-3,2 × 2,5 mm.
+±0,5 ppm genau, auf 14 MHz also auf 7 Hz. Gesucht war einer mit
+Clipped-Sine-Ausgang, einem begrenzten Sinus mit wenig Oberwellen.
 
-- **Würth:** IQD gehört zur Würth-Gruppe, und die neuen TCXOs von IQD gibt es
-  mit Würth-Nummer. Für 25 MHz habe ich den IQXT-602 gefunden (830410004801),
-  aber nur 2,0 × 1,6 mm groß. Er bräuchte einen neuen Footprint und ist von
-  Hand schwer zu löten.
-- **IQD:** Der IQXT-220 hat die passende Größe, eine 25-MHz-Variante habe ich
-  im Handel aber nicht gefunden.
-- **Andere:** Der TAITIEN TXEAADSANF-25.000000 passt auf den Footprint, hat
-  ±0,5 ppm und Clipped Sine. Er ist aber spannungsgesteuert: Pin 1 braucht
-  eine feste Spannung um 1,5 V, sonst wandert die Frequenz. Dafür käme ein
-  zweiter Widerstand an Pin 1 dazu.
+Die Wahl fiel auf den IQXT-602 von IQD, den Würth unter der Nummer
+830410004801 führt; IQD gehört zur Würth-Gruppe. Er ist nur 2,0 × 1,6 mm
+groß, denn den IQXT-604 in 3,2 × 2,5 mm gibt es noch nicht zu kaufen. Als
+zweite Quelle steht der Epson TG2016SMN in der Stückliste. Er hat dieselbe
+Pinbelegung, und seine Anschlüsse liegen genauso weit auseinander, so passt
+jeder der beiden auf die Lötflächen des anderen. Für den Epson nennt das
+Datenblatt typisch −142 dBc/Hz Phasenrauschen bei 1 kHz Abstand. Für den IQD
+gibt es noch keine Werte, danach frage ich bei Würth.
 
-Die Wahl treffe ich vor dem Routing, weil sie den Footprint festlegt.
+Den bisherigen Footprint mit 3,2 × 2,5 mm behalte ich als X302 direkt
+darunter, unbestückt. Dort passen der TAITIEN TXEAADSANF-25.000000 und der
+CTS 525. Der TAITIEN ist spannungsgesteuert: Zwei Widerstände, ebenfalls
+unbestückt, halten seinen Pin 1 auf 1,5 V. Bestückt wird immer nur einer der
+beiden TCXOs. Die paar Millimeter Leiterbahn zum leeren Footprint stören bei
+25 MHz nicht.
 
 ### Die Platine mit Display und Zubehör
 {: #platine-mit-display}
 
-Jetzt sind es 383 Bauteile, alle platziert. Die Prüfung der elektrischen
+Jetzt sind es 385 Bauteile, alle platziert. Die Prüfung der elektrischen
 Regeln (ERC) ist sauber, die der Layoutregeln (DRC) ohne Fehler. Geroutet ist
 die Platine noch nicht.
 
@@ -5478,7 +5480,7 @@ dieselben geblieben.
 ### Wie es weitergeht
 {: #wie-es-weitergeht-0512}
 
-Als Nächstes wähle ich den TCXO und route die Platine. Ein Experte schaut
+Als Nächstes route ich die Platine. Ein Experte schaut
 über den Schaltplan, vor dem Routing oder wenn es steht. Offen ist noch die
 Achsverlängerung für den Drehgeber.
 
