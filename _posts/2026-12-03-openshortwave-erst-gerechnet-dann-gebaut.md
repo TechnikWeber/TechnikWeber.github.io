@@ -1200,8 +1200,8 @@ Versorgung steuern.
 Die AM-PM, oben als größter Fehler der Endstufe beschrieben, bleibt im Rahmen
 der Annahme. Unter 1 V überwiegt der Durchgriff des Ansteuertakts. Er liegt
 bei −45 dB, angenommen waren −40 dB. Mit den simulierten Kurven kommt die
-Polar-Simulation im Zweiton auf −32,8 dBc IMD3 ohne und −52,8 dBc mit
-Vorverzerrung; angenommen waren −32,7 und −51,9 dBc, jeweils mit idealem
+Polar-Simulation im Zweiton auf −32,4 dBc IMD3 ohne und −52,2 dBc mit
+Vorverzerrung; angenommen waren −32,7 und −52,0 dBc, jeweils mit idealem
 Phasenpfad. Die Ergebnisse oben gelten also weiter.
 
 <figure class="abb">
