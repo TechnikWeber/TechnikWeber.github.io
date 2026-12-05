@@ -15,7 +15,7 @@ Simulation des Senders und die Firmware für einen ersten Test auf dem
 Steckbrett. Hier steht, was dabei herausgekommen ist. Neue Ergebnisse kommen
 als Update.
 
-*Update 05.12.2026: Display, Lautsprecher und eine Buchse für externe Endstufen, jedes Bauteil mit Teilenummer – [zum Update](#update-2026-12-05).*
+*Update 05.12.2026: Display mit Touch-Option, Lautsprecher, eine Buchse für externe Endstufen und die Kandidaten für den TCXO – [zum Update](#update-2026-12-05).*
 
 ## Das Konzept
 
@@ -4852,7 +4852,8 @@ Hardware möglichst nichts mehr ändern. Gebaut und gemessen ist weiter nichts.
 [Display und Bedienung](#display-und-bedienung) ·
 [Lautsprecher](#lautsprecher) · [Zubehörbuchse](#zubehoerbuchse) ·
 [Andere Endstufen](#andere-endstufen) · [Teilenummern](#teilenummern) ·
-[Platine](#platine-mit-display) · [Wie es weitergeht](#wie-es-weitergeht-0512)
+[TCXO](#tcxo) · [Platine](#platine-mit-display) ·
+[Wie es weitergeht](#wie-es-weitergeht-0512)
 
 ### Display und Bedienung
 {: #display-und-bedienung}
@@ -4874,8 +4875,17 @@ Hardware möglichst nichts mehr ändern. Gebaut und gemessen ist weiter nichts.
   10-kΩ-Widerstand hält die beiden Umschalter beim Einschalten auf low, bis
   die Firmware läuft. Sonst gingen beim Einschalten das Relais und eine
   externe Endstufe kurz auf Senden.
-- **Kein Touch, vorerst:** Jetzt ist jeder Pin des Pico belegt. Touch bräuchte
-  zwei bis drei weitere.
+- **Touch, vorbereitet:** Jetzt ist jeder Pin des Pico belegt. Die Module mit
+  kapazitivem Touch brauchen trotzdem keinen: Ihr Touch-Controller (FT6336)
+  spricht I²C, und dieser Bus endet ohnehin gleich daneben am OLED-Anschluss.
+  Zwei Widerstände verbinden ihn mit der Stiftleiste; bestückt werden sie nur,
+  wenn so ein Modul dran ist. Die Firmware fragt den Controller ab, wie schon
+  die Taster. Ein 2,8-Zoll-Modul dieser Art habe ich schon gefunden.
+- **Welche Module passen:** jedes ohne Touch, in jeder Größe, und auch die mit
+  resistivem Touch, nur bleibt der Touch dort aus. Resistiver Touch (XPT2046)
+  hängt am SPI-Bus und hätte drei bis vier weitere Pins gebraucht. Vor dem
+  Kauf prüfe ich die Pins 10 bis 14 und ob das Modul an 3,3 V läuft; manche
+  Module mit kapazitivem Touch wollen 5 V.
 
 ### Lautsprecher
 {: #lautsprecher}
@@ -4900,6 +4910,14 @@ Hardware möglichst nichts mehr ändern. Gebaut und gemessen ist weiter nichts.
   oder eine Lötbrücke speist sie aus den vorhandenen 5 V. Auf der ersten
   Platine bleiben die Regler unbestückt und Display und Lautsprecher zunächst
   ohne Strom: erst das Funkgerät, dann die Bedienung.
+- **Mit der Lötbrücke:** Der 5-V-Regler setzt schon ohne Front 1,3 W um. Mit
+  ihr sind es bei gedimmtem Display und Zimmerlautstärke etwa 2 W, mit hellem
+  Display und lauter Sprache 2,8 W. Mehr verträgt er auf seiner Kupferfläche
+  nicht. Ein Dauerton bei voller Lautstärke brächte 4,6 W: Dann schaltet sein
+  Überhitzungsschutz ab, die 5 V brechen ein, und das ganze Gerät startet neu.
+  Für die ersten Tests reicht die Brücke, auf Dauer bekommt die Front ihren
+  eigenen Regler. Der wird genauso warm, aber in einem eigenen Gehäuse, und
+  wird er zu heiß, gehen nur Display und Lautsprecher aus.
 
 ### Zubehörbuchse
 {: #zubehoerbuchse}
@@ -4937,16 +4955,40 @@ An der Rückkante sitzen jetzt zwei Anschlüsse für eine externe Endstufe.
 ### Teilenummern
 {: #teilenummern}
 
-Jedes Bauteil hat jetzt eine Herstellernummer, damit sich die Stückliste
-direkt bestellen lässt. Wo Würth Elektronik das Teil herstellt, steht Würth
-vorne und das Standardteil daneben, sonst das Standardteil. Offen ist nur der
-TCXO, denn sein Ausgang legt zwei Widerstände fest. Ein paar
-Kondensatornummern prüfe ich vor der Bestellung noch einzeln.
+Wo Würth Elektronik das Teil herstellt, steht Würth in der Stückliste vorne
+und das Standardteil daneben. ICs, Transistoren, Dioden, Relais und Buchsen
+tragen die Nummer ihres Herstellers. Widerstände und Kondensatoren ohne
+Würth-Teil bleiben generisch, 62 Stück, die meisten davon C0G-Kondensatoren
+der Filter und der Endstufe: Wert, Bauform und Spannung stehen im Schaltplan.
+Das konkrete Teil wähle ich beim Bestellen, etwa bei LCSC für eine Bestückung
+bei JLCPCB, oder ich nehme für die erste Platine, was ich im Sortiment habe.
+
+### Der TCXO
+{: #tcxo}
+
+Der Si5351 leitet seine Frequenzen von einem 25-MHz-Referenzoszillator ab.
+Ein TCXO gleicht den Temperaturgang seines Quarzes aus und bleibt auf
+±0,5 ppm genau, auf 14 MHz also auf 7 Hz. Gesucht ist einer mit
+Clipped-Sine-Ausgang, einem begrenzten Sinus mit wenig Oberwellen, im Gehäuse
+3,2 × 2,5 mm.
+
+- **Würth:** IQD gehört zur Würth-Gruppe, und die neuen TCXOs von IQD gibt es
+  mit Würth-Nummer. Für 25 MHz habe ich den IQXT-602 gefunden (830410004801),
+  aber nur 2,0 × 1,6 mm groß. Er bräuchte einen neuen Footprint und ist von
+  Hand schwer zu löten.
+- **IQD:** Der IQXT-220 hat die passende Größe, eine 25-MHz-Variante habe ich
+  im Handel aber nicht gefunden.
+- **Andere:** Der TAITIEN TXEAADSANF-25.000000 passt auf den Footprint, hat
+  ±0,5 ppm und Clipped Sine. Er ist aber spannungsgesteuert: Pin 1 braucht
+  eine feste Spannung um 1,5 V, sonst wandert die Frequenz. Dafür käme ein
+  zweiter Widerstand an Pin 1 dazu.
+
+Die Wahl treffe ich vor dem Routing, weil sie den Footprint festlegt.
 
 ### Die Platine mit Display und Zubehör
 {: #platine-mit-display}
 
-Jetzt sind es 380 Bauteile, alle platziert. Die Prüfung der elektrischen
+Jetzt sind es 383 Bauteile, alle platziert. Die Prüfung der elektrischen
 Regeln (ERC) ist sauber, die der Layoutregeln (DRC) ohne Fehler. Geroutet ist
 die Platine noch nicht.
 
@@ -5436,10 +5478,10 @@ dieselben geblieben.
 ### Wie es weitergeht
 {: #wie-es-weitergeht-0512}
 
-Als Nächstes route ich die Platine. Ein Experte schaut über den Schaltplan,
-vor dem Routing oder wenn es steht. Offen sind noch der TCXO und die
-Achsverlängerung für den Drehgeber; Touch lasse ich vorerst weg.
+Als Nächstes wähle ich den TCXO und route die Platine. Ein Experte schaut
+über den Schaltplan, vor dem Routing oder wenn es steht. Offen ist noch die
+Achsverlängerung für den Drehgeber.
 
 - [Display, Lautsprecher und Zubehörbuchse im Detail](https://github.com/TechnikWeber/OpenShortWave/tree/main/hardware#front-and-accessory-port) (englisch)
-- [Stückliste mit allen Teilenummern](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard-bom.csv)
+- [Stückliste](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard-bom.csv)
 - [Schaltplan als PDF](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard.pdf)
