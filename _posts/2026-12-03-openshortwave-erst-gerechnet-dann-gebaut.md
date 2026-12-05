@@ -15,7 +15,7 @@ Simulation des Senders und die Firmware für einen ersten Test auf dem
 Steckbrett. Hier steht, was dabei herausgekommen ist. Neue Ergebnisse kommen
 als Update.
 
-*Update 05.12.2026: Display mit Touch, kapazitiv oder resistiv, Lautsprecher, eine Buchse für externe Endstufen, der TCXO, eine Tabelle, was wann bestückt wird, und ein Review vor dem Routing – [zum Update](#update-2026-12-05).*
+*Update 05.12.2026: Display mit Touch, kapazitiv oder resistiv, Lautsprecher, eine Buchse für externe Endstufen, der TCXO, eine Tabelle, was wann bestückt wird, ein Review vor dem Routing und der Fernbetrieb über USB – [zum Update](#update-2026-12-05).*
 
 ## Das Konzept
 
@@ -4853,7 +4853,8 @@ Hardware möglichst nichts mehr ändern. Gebaut und gemessen ist weiter nichts.
 [Lautsprecher](#lautsprecher) · [Zubehörbuchse](#zubehoerbuchse) ·
 [Andere Endstufen](#andere-endstufen) · [Teilenummern](#teilenummern) ·
 [TCXO](#tcxo) · [Was bestücke ich wann?](#bestueckung) ·
-[Review vor dem Routing](#review-vor-dem-routing) · [Platine](#platine-mit-display) ·
+[Review vor dem Routing](#review-vor-dem-routing) · [Fernbetrieb](#fernbetrieb) ·
+[Platine](#platine-mit-display) ·
 [Wie es weitergeht](#wie-es-weitergeht-0512)
 
 ### Display und Bedienung
@@ -5057,6 +5058,24 @@ Für die Firmware heißt das: beim Senden erst die Relais, 5 ms warten, dann die
 Endstufe freigeben und zuletzt die Hüllkurve hochfahren, beim Abschalten
 umgekehrt. Alles andere passte: Pinbelegungen, Relais, Taktphasen,
 I²C-Adressen und die Pegel zwischen den Versorgungen.
+
+### Fernbetrieb und Pico 2 W
+{: #fernbetrieb}
+
+Fernbetrieb läuft über USB: Das Gerät meldet sich am Rechner als Soundkarte
+und als serielle Schnittstelle für CAT, und ein kleiner Rechner daneben, etwa
+ein Raspberry Pi, bringt beides ins Netz. Ein Pico 2 W brächte WLAN gleich mit,
+aber dann säße ein 2,4-GHz-Sender mitten im Empfänger, der mit Mikrovolt
+arbeitet. Der Funkchip sendet stoßweise, und seine Stromstöße laufen über
+Versorgung und Masse. Seine Antenne will an den Rand der Platine, mit nichts in
+der Nähe. Bei mir sitzt der USB-Anschluss des Pico am linken Rand, die Antenne
+liegt also 50 mm weiter innen.
+
+Der W bleibt deshalb ein Experiment, aber die Tür bleibt offen: Hinter dem Ende
+des Pico bleibt eine Fläche frei, ohne Kupfer und ohne Bauteile. Unter der
+Antenne selbst hält schon der Footprint das Kupfer fern. Ob WLAN den Empfang
+stört, höre ich, wenn ich einen W einstecke und auf allen Bändern WLAN ein- und
+ausschalte.
 
 ### Die Platine mit Display und Zubehör
 {: #platine-mit-display}
