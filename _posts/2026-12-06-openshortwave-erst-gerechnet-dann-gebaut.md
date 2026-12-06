@@ -294,7 +294,7 @@ JLC-Preisen bei 10 bis 50 Stück, ±30 %; polar mit den Teilen für den Hybrid
         <path d="M260.0 255.0L65.0 255.0L65.0 218.0" fill="none" stroke="#b3541e" stroke-width="1.6"/>
         <path d="M65.0 218.0L61.0 226.0L69.0 226.0Z" fill="#b3541e"/>
         <text x="162.0" y="249.0" text-anchor="middle" font-size="11" fill="#b3541e">misst den eigenen Sender</text>
-        <text x="553.0" y="200.0" text-anchor="end" font-size="11" fill="#b3541e">Koppler</text>
+        <text x="543.0" y="200.0" text-anchor="end" font-size="11" fill="#b3541e">Koppler</text>
       </g>
     </svg>
   </div>
@@ -1767,9 +1767,6 @@ Am Abend des 2. Dezember stand fest:
 3. **Der Hybrid als Rückfallebene:** Seine Teile kommen als Bestückungsoption
    auf dieselbe Platine. Macht der Si5351 die schnellen Updates nicht mit,
    schaltet die Firmware um, ohne neue Platine.
-4. **Gleich eine Entwicklungsplatine** statt Steckbrett und Testplatinen:
-   Empfänger, Sender und Hybrid-Option mit Trennstellen und Messpunkten. Eine
-   zweite Runde ist eingeplant.
 
 Der Preis: Polar hat mehr Fehlerquellen als linear, die Endstufe muss für jedes
 Band abgestimmt werden, und ohne Selbstkalibrierung über den Empfänger wird das
@@ -2075,11 +2072,14 @@ Thema, sein Takt ist rund 35 dB unempfindlicher.
 ### Der Schaltplan
 {: #schaltplan-v01}
 
-Die Entwicklungsplatine v0.1 ist in KiCad gezeichnet, damals auf zehn Blättern
-von der Stromversorgung über Empfänger, Codec und Hüllkurvenmodulator bis zur
-Endstufe. Die elektrische Regelprüfung läuft ohne Fehler durch. Die Werte waren
-erste Ansätze; nachgerechnet habe ich sie in den Tagen danach. Recherche und
-Architektur gibt es seitdem auch auf Englisch im Repository.
+Am Morgen fiel die nächste Entscheidung: gleich eine Entwicklungsplatine statt
+Steckbrett und Testplatinen, mit Empfänger, Sender und Hybrid-Option,
+Trennstellen und Messpunkten. Eine zweite Runde ist eingeplant. Gezeichnet ist
+sie in KiCad, damals auf zehn Blättern von der Stromversorgung über Empfänger,
+Codec und Hüllkurvenmodulator bis zur Endstufe. Die elektrische Regelprüfung
+läuft ohne Fehler durch. Die Werte waren erste Ansätze; nachgerechnet habe ich
+sie in den Tagen danach. Recherche und Architektur gibt es seitdem auch auf
+Englisch im Repository.
 
 ### Der Empfänger
 {: #empfaenger}
