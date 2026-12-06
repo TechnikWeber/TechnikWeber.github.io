@@ -20,7 +20,7 @@ die Updates der letzten Tage zusammen.
     <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg"
          alt="3D-Ansicht der Entwicklungsplatine von oben, bestückt für 20 und 10 m: links unten der Pico 2, an der Rückkante Stromklemme, Zubehörbuchse und BNC-Buchse, rechts die stehenden Ringkerne der Tiefpässe und Endstufen-Netzwerke mit den weißen Relais, in den Reihen von 80 und 40 m nur leere Pads, rechts unten die Stiftleiste für das Display und der Lautsprecherverstärker">
   </a>
-  <figcaption>Stand am 6. Dezember: 393 Bauteile platziert, bestückt für 20 und 10 m, noch ohne Leiterbahnen.</figcaption>
+  <figcaption>Stand am 6. Dezember: 394 Bauteile platziert, bestückt für 20 und 10 m, noch ohne Leiterbahnen.</figcaption>
 </figure>
 
 [2. Dezember: polar statt linear](#polar) ·
@@ -3886,7 +3886,8 @@ mehr ändern.
 An der Rückkante sitzen zwei Anschlüsse für eine externe Endstufe:
 
 - **Cinch-Buchse zum Tasten:** Beim Senden zieht ein MOSFET sie nach Masse, bis
-  50 V und 0,2 A. Die Firmware schaltet zuerst die Endstufe auf Senden und gibt
+  50 V und 0,2 A (seit dem 6. Dezember mit einer Schutzdiode an der Buchse bis
+  24 V). Die Firmware schaltet zuerst die Endstufe auf Senden und gibt
   erst danach HF, am Ende umgekehrt. So schaltet kein Relais unter Leistung.
 - **Vierpolige Klemme:** Masse, SDA, SCL und +5 V. Darüber erfährt die Endstufe
   das Band und meldet Leistung und Temperatur zurück.
@@ -4004,7 +4005,7 @@ ausschalte.
 ### Die Platine heute
 {: #platine-heute}
 
-Jetzt sind es 393 Bauteile auf 225 × 120 mm, alle platziert. Die Prüfung der
+Jetzt sind es 394 Bauteile auf 225 × 120 mm, alle platziert. Die Prüfung der
 elektrischen Regeln (ERC) ist sauber, die der Layoutregeln (DRC) ohne Fehler.
 Geroutet ist die Platine noch nicht.
 
@@ -4519,9 +4520,10 @@ entscheidet, ob die Schaltung so arbeitet wie gerechnet:
    Filters höchstens etwa 1 pF an ihm vorbei zum Ausgang koppelt (Abb. 37).
    Die beiden Seiten jedes Relais bleiben deshalb auseinander.
 8. **Stromversorgung:** Der 5-V-Regler setzt beim Empfang 1,3 W und beim
-   Senden bis 2,3 W in Wärme um und kühlt über mindestens 4 cm² Kupfer.
+   Senden bis 2,3 W in Wärme um und kühlt über mindestens 6 cm² Kupfer, zum
+   Teil auf der Unterseite (seit dem 6. Dezember, vorher 4 cm²).
 9. **Sende-Empfangs-Relais:** Beim Senden hört der Empfänger über den Abgriff
-   79 dB unter der Antennenleitung mit (seit dem 6. Dezember, vorher 65 dB).
+   85 dB unter der Antennenleitung mit (seit dem 6. Dezember, vorher 65 dB).
    Das Kupfer darf keinen weiteren Weg dazubauen.
 
 Wie das Layout an den einzelnen Stellen aussehen muss, steht im
@@ -4544,19 +4546,19 @@ auf 10 m mit dem Übersprechen des Relais bis −24 dBm. Voll ausgesteuert ist
 der Codec aber schon bei etwa −38 dBm (ADC 1,5 V Spitze, Detektor 3,6-fach,
 Verstärker 100-fach). Die Kalibrierung hätte um 9 bis 13 dB übersteuert.
 
-Die Abhilfe ist ein anderer Widerstandswert: R911 hat jetzt 5,6 statt 51 Ω,
-der Abgriff liegt 79 dB unter der Antennenleitung. R911 bestimmt auch die
+Die Abhilfe ist ein anderer Widerstandswert: R911 hat jetzt 2,7 statt 51 Ω,
+der Abgriff liegt 85 dB unter der Antennenleitung. R911 bestimmt auch die
 Impedanz dort, wo das Relais einkoppelt, also sinkt dessen Übersprechen um
-dieselben 14 dB.
+dieselben knapp 20 dB.
 
 | Bei 5 W | 80 m | 40 m | 20 m | 10 m |
 |---|---|---|---|---|
-| Pegel am Detektor | −43 dBm | −42,5 dBm | −41 dBm | −38,4 dBm |
-| Abstand zur Vollaussteuerung | 5,4 dB | 4,9 dB | 3,4 dB | 0,8 dB |
+| Pegel am Detektor | −48,8 dBm | −48,4 dBm | −46,9 dBm | −44,3 dBm |
+| Abstand zur Vollaussteuerung | 11,2 dB | 10,8 dB | 9,3 dB | 6,7 dB |
 
-Auf 10 m ist das knapp. Mit 2,7 Ω blieben überall mindestens 6,7 dB, und das
-Rauschen des Empfängers liegt in 2,4 kHz bei etwa −120 dBm, weit darunter. Das
-entscheide ich vor der Bestellung.
+Mein erster Gedanke waren 5,6 Ω, doch damit blieben auf 10 m nur 0,8 dB bis zur
+Vollaussteuerung. Das Rauschen des Empfängers liegt in 2,4 kHz bei etwa
+−120 dBm, auch mit 2,7 Ω weit darunter.
 
 ### Was sonst noch auffiel
 {: #review-rest}
@@ -4567,11 +4569,14 @@ entscheide ich vor der Bestellung.
   entscheiden: Instrumentenverstärker oder Vorverstärker für 10 m.
 - **5-V-Regler:** beim Empfang 1,3 W, beim Senden mit zwei Relais mehr und dem
   Endstufentreiber bis 2,3 W (10 m). Mit der Front an der Lötbrücke und hellem
-  Display erreicht er die Grenze seiner Kupferfläche.
+  Display erreicht er die Grenze seiner Kupferfläche. Er bekommt deshalb
+  mindestens 6 cm² Kupfer; oben ist neben ihm nur Platz für gut 1 cm², der Rest
+  kommt als Massefläche auf die Unterseite.
 - **Akku:** Der Empfänger zieht etwa 0,2 A, bei 12 V also 2,4 W statt der
   angenommenen 1 bis 1,5 W. 50 Wh reichen für etwa 21 Stunden Empfang, 19 SSB
   oder 8 bis 9 FT8. Ein 3S-Akku gibt bei Nennspannung nur 3,7 bis 3,9 W, die
-  vollen 5 W brauchen etwa 12,5 V.
+  vollen 5 W brauchen etwa 12,5 V. Empfohlen ist deshalb ein 4S-LiFePO4-Akku:
+  Er hält über den größten Teil seiner Ladung etwa 13 V.
 - **Nur USB gesteckt:** Die Pull-ups am Bus des Si5351 hingen an den 3,3 V des
   Pico und hätten den unversorgten Si5351 über seine Schutzdioden gespeist.
   Sie hängen jetzt an seiner eigenen Versorgung.
@@ -4579,13 +4584,21 @@ entscheide ich vor der Bestellung.
   Empfangs-LO (112,5 bis 118,8 MHz) teilt deshalb durch 6, abgestimmt wird
   über die PLL; Empfänger und Sender bekommen getrennte PLLs. Reine Firmware.
 - **Takt des Codecs:** 24,576 MHz gehen aus 150 MHz nicht glatt auf, und ein
-  gebrochener Teiler bringt Jitter. Mit 144 MHz Systemtakt ergibt ÷ 6 genau
-  24 MHz für 93,75 kS/s, die Hüllkurven-PWM hat dann 188 statt 195 Stufen.
-  Noch offen.
-- **Kleinkram:** den 330-nF-C0G-Kondensator im Hüllkurvenfilter als lieferbares
-  Teil finden, BS170 von onsemi kaufen (andere geben 350 statt 830 mW an), die
-  Schutzdiode am Eingang gegen die 22 V des TC4428 und eine Klemmung am
-  Tastausgang prüfen.
+  gebrochener Teiler bringt Jitter. Die 24 MHz für 93,75 kS/s kommen jetzt aus
+  der USB-PLL des Pico, die ohnehin mit 48 MHz läuft. Der Systemtakt bleibt bei
+  150 MHz, die Hüllkurven-PWM bei 195 Stufen, und am Hybrid ändern die
+  93,75 statt 96 kS/s praktisch nichts, das habe ich nachgerechnet. Der Preis: Codec und
+  PWM laufen aus zwei PLLs, gleich schnell, aber mit einer Phase, die nach
+  jedem Start neu ist. Die Firmware misst sie einmal.
+- **Kleinkram:** Den 330-nF-C0G-Kondensator im Hüllkurvenfilter gibt es nur im
+  Gehäuse 2220, nicht in 1812; er bekommt den größeren Footprint. Den BS170
+  kaufe ich von onsemi, andere geben 350 statt 830 mW an. Die Schutzdiode am
+  Eingang leitet jetzt schon ab etwa 18 V (SMBJ16A) und schützt so den TC4428,
+  der nur 22 V verträgt.
+- **Tastausgang:** Hat das Relais einer externen Endstufe keine Freilaufdiode,
+  springt beim Abschalten die Spannung über die 50 V des MOSFETs. Eine
+  Schutzdiode (SMAJ24A) direkt an der Cinch-Buchse fängt das ab, auch ESD vom
+  Kabel. Tasten geht damit bis 24 V.
 
 Schaltplan, Simulation und Doku auf GitHub sind nachgezogen.
 
@@ -4599,14 +4612,13 @@ gemessen ist noch nichts. Als Nächstes:
 1. **Der Si5351-Schnelltest auf dem Steckbrett.** Er braucht keine Platine und
    kann höchstens die Pull-ups am Bus oder die Gewichtung von Polar gegen
    Hybrid ändern, kaum das Layout.
-2. **Die offenen Punkte aus dem Review entscheiden:** R911, den Takt des
-   Codecs, das Kupfer für den 5-V-Regler und die Schutzdioden.
-3. **Feinplatzierung und Routing** in KiCad, nach dem Layout-Leitfaden.
-4. **Ein Experte schaut über den Schaltplan,** vor oder nach dem Routing.
-5. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
+2. **Feinplatzierung und Routing** in KiCad, nach dem Layout-Leitfaden. Die
+   Punkte aus dem Review sind entschieden und im Schaltplan.
+3. **Ein Experte schaut über den Schaltplan,** vor oder nach dem Routing.
+4. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
    22 Ω (Sprungantwort, Restwelligkeit, Laufzeit, Wirkungsgrad), dann den
    Zweiton mit der Endstufe.
-6. **Kleinkram vor der Bestellung:** das Phasenrauschen des TCXO bei Würth
+5. **Kleinkram vor der Bestellung:** das Phasenrauschen des TCXO bei Würth
    erfragen, die selbst gezeichneten Footprints im Maßstab 1:1 prüfen und eine
    Wickelanleitung für alle Ringkerne schreiben.
 
