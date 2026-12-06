@@ -27,6 +27,7 @@ die Updates der letzten Tage zusammen.
 [3. Dezember: Schaltplan und Endstufe](#schaltplan) ·
 [4. Dezember: vier Bänder](#vier-baender) ·
 [5. Dezember: Bedienung, Zubehör, Review](#bedienung) ·
+[6. Dezember: Review](#review) ·
 [Stand und nächste Schritte](#stand)
 
 Wer mit dBc, IMD3 oder SWR wenig anfangen kann, liest zuerst die
@@ -4517,15 +4518,76 @@ entscheidet, ob die Schaltung so arbeitet wie gerechnet:
 7. **Tiefpässe:** Sie dämpfen die Oberwellen nur, wenn vom Eingang eines
    Filters höchstens etwa 1 pF an ihm vorbei zum Ausgang koppelt (Abb. 37).
    Die beiden Seiten jedes Relais bleiben deshalb auseinander.
-8. **Stromversorgung:** Der 5-V-Regler setzt beim Empfang bis 1,3 W in Wärme um
-   und kühlt über mindestens 4 cm² Kupfer.
+8. **Stromversorgung:** Der 5-V-Regler setzt beim Empfang 1,3 W und beim
+   Senden bis 2,3 W in Wärme um und kühlt über mindestens 4 cm² Kupfer.
 9. **Sende-Empfangs-Relais:** Beim Senden hört der Empfänger über den Abgriff
-   65 dB unter der Antennenleitung mit. Das Kupfer darf keinen weiteren Weg
-   dazubauen.
+   79 dB unter der Antennenleitung mit (seit dem 6. Dezember, vorher 65 dB).
+   Das Kupfer darf keinen weiteren Weg dazubauen.
 
 Wie das Layout an den einzelnen Stellen aussehen muss, steht im
 [Layout-Leitfaden](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/LAYOUT.md)
 (englisch).
+
+## 6. Dezember: Review
+{: #review}
+
+Vor dem Routing habe ich das ganze Projekt noch einmal durchgerechnet: jede
+Zahl, das Konzept als Ganzes und was fehlt. Das meiste hielt, ein Fehler hätte
+die Selbstkalibrierung lahmgelegt.
+
+### Zu viel Pegel am Empfänger
+{: #pegel}
+
+Beim Senden misst der Empfänger den eigenen Sender über den Abgriff. Der lag
+65 dB unter der Antennenleitung: Bei 5 W kamen etwa −30 dBm am Detektor an,
+auf 10 m mit dem Übersprechen des Relais bis −24 dBm. Voll ausgesteuert ist
+der Codec aber schon bei etwa −38 dBm (ADC 1,5 V Spitze, Detektor 3,6-fach,
+Verstärker 100-fach). Die Kalibrierung hätte um 9 bis 13 dB übersteuert.
+
+Die Abhilfe ist ein anderer Widerstandswert: R911 hat jetzt 5,6 statt 51 Ω,
+der Abgriff liegt 79 dB unter der Antennenleitung. R911 bestimmt auch die
+Impedanz dort, wo das Relais einkoppelt, also sinkt dessen Übersprechen um
+dieselben 14 dB.
+
+| Bei 5 W | 80 m | 40 m | 20 m | 10 m |
+|---|---|---|---|---|
+| Pegel am Detektor | −43 dBm | −42,5 dBm | −41 dBm | −38,4 dBm |
+| Abstand zur Vollaussteuerung | 5,4 dB | 4,9 dB | 3,4 dB | 0,8 dB |
+
+Auf 10 m ist das knapp. Mit 2,7 Ω blieben überall mindestens 6,7 dB, und das
+Rauschen des Empfängers liegt in 2,4 kHz bei etwa −120 dBm, weit darunter. Das
+entscheide ich vor der Bestellung.
+
+### Was sonst noch auffiel
+{: #review-rest}
+
+- **Rauschzahl:** etwa 20 dB, bestimmt von den 4,7-kΩ-Eingängen der
+  Differenzverstärker. Auf 80 bis 20 m liegt das Bandrauschen darüber, auf
+  10 m kostet es an einem ruhigen Standort Empfindlichkeit. Erst messen, dann
+  entscheiden: Instrumentenverstärker oder Vorverstärker für 10 m.
+- **5-V-Regler:** beim Empfang 1,3 W, beim Senden mit zwei Relais mehr und dem
+  Endstufentreiber bis 2,3 W (10 m). Mit der Front an der Lötbrücke und hellem
+  Display erreicht er die Grenze seiner Kupferfläche.
+- **Akku:** Der Empfänger zieht etwa 0,2 A, bei 12 V also 2,4 W statt der
+  angenommenen 1 bis 1,5 W. 50 Wh reichen für etwa 21 Stunden Empfang, 19 SSB
+  oder 8 bis 9 FT8. Ein 3S-Akku gibt bei Nennspannung nur 3,7 bis 3,9 W, die
+  vollen 5 W brauchen etwa 12,5 V.
+- **Nur USB gesteckt:** Die Pull-ups am Bus des Si5351 hingen an den 3,3 V des
+  Pico und hätten den unversorgten Si5351 über seine Schutzdioden gespeist.
+  Sie hängen jetzt an seiner eigenen Versorgung.
+- **Si5351 auf 10 m:** Über 112,5 MHz teilt er nur ganzzahlig. Der
+  Empfangs-LO (112,5 bis 118,8 MHz) teilt deshalb durch 6, abgestimmt wird
+  über die PLL; Empfänger und Sender bekommen getrennte PLLs. Reine Firmware.
+- **Takt des Codecs:** 24,576 MHz gehen aus 150 MHz nicht glatt auf, und ein
+  gebrochener Teiler bringt Jitter. Mit 144 MHz Systemtakt ergibt ÷ 6 genau
+  24 MHz für 93,75 kS/s, die Hüllkurven-PWM hat dann 188 statt 195 Stufen.
+  Noch offen.
+- **Kleinkram:** den 330-nF-C0G-Kondensator im Hüllkurvenfilter als lieferbares
+  Teil finden, BS170 von onsemi kaufen (andere geben 350 statt 830 mW an), die
+  Schutzdiode am Eingang gegen die 22 V des TC4428 und eine Klemmung am
+  Tastausgang prüfen.
+
+Schaltplan, Simulation und Doku auf GitHub sind nachgezogen.
 
 ## Stand und nächste Schritte
 {: #stand}
@@ -4537,12 +4599,14 @@ gemessen ist noch nichts. Als Nächstes:
 1. **Der Si5351-Schnelltest auf dem Steckbrett.** Er braucht keine Platine und
    kann höchstens die Pull-ups am Bus oder die Gewichtung von Polar gegen
    Hybrid ändern, kaum das Layout.
-2. **Feinplatzierung und Routing** in KiCad, nach dem Layout-Leitfaden.
-3. **Ein Experte schaut über den Schaltplan,** vor oder nach dem Routing.
-4. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
+2. **Die offenen Punkte aus dem Review entscheiden:** R911, den Takt des
+   Codecs, das Kupfer für den 5-V-Regler und die Schutzdioden.
+3. **Feinplatzierung und Routing** in KiCad, nach dem Layout-Leitfaden.
+4. **Ein Experte schaut über den Schaltplan,** vor oder nach dem Routing.
+5. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
    22 Ω (Sprungantwort, Restwelligkeit, Laufzeit, Wirkungsgrad), dann den
    Zweiton mit der Endstufe.
-5. **Kleinkram vor der Bestellung:** das Phasenrauschen des TCXO bei Würth
+6. **Kleinkram vor der Bestellung:** das Phasenrauschen des TCXO bei Würth
    erfragen, die selbst gezeichneten Footprints im Maßstab 1:1 prüfen und eine
    Wickelanleitung für alle Ringkerne schreiben.
 
