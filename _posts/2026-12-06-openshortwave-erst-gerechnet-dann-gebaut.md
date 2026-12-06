@@ -41,7 +41,8 @@ Wer mit dBc, IMD3 oder SWR wenig anfangen kann, liest zuerst die
   Ein fertiger Transceiver-Chip kommt nicht hinein.
 - **Bedienung:** eigenständig mit Display, Drehknopf und Lautsprecher oder am
   Rechner über USB, mit Audio und CAT, also auch für FT8.
-- **Leistung:** 5 W im Gerät; eine 25-W-Endstufe entsteht als eigenes Modul.
+- **Leistung:** 5 W im Gerät; eine 25-W-Endstufe entsteht als eigenes Modul,
+  das man unter das Gerät setzen kann.
 - **Bänder:** zuerst nur 20 m, weitere über steckbare Bandmodule. Seit dem
   4. Dezember sitzen 80, 40, 20 und 10 m auf der Platine.
 - **Kosten:** geplant waren unter 50 € Material für ein Band. Mit vier Bändern
@@ -4601,6 +4602,30 @@ Vollaussteuerung. Das Rauschen des Empfängers liegt in 2,4 kHz bei etwa
   Kabel. Tasten geht damit bis 24 V.
 
 Schaltplan, Simulation und Doku auf GitHub sind nachgezogen.
+
+### Am Abend: eine Endstufe darunter
+{: #endstufe-darunter}
+
+Zum Schluss ein Gedankenspiel: eine Endstufe im selben Format, die einfach
+unter das Funkgerät kommt. Für 25 W passt das, und so lege ich es fest:
+
+- **Gleiches Format:** 225 × 120 mm mit denselben vier Befestigungslöchern,
+  auf Abstandsbolzen unter dem Gerät. Dieselbe Platine passt auch in ein
+  eigenes Gehäuse.
+- **Verbindungen:** Ein kurzes BNC-Kabel an der Rückseite führt vom Gerät zum
+  Eingang der Endstufe, die Antenne kommt an deren Buchse. Getastet und
+  gesteuert wird über die Zubehörbuchse. Am Gerät ändert sich nichts.
+- **Strom und Wärme:** Die Endstufe ist der Stromeingang und versorgt das Gerät
+  mit. Ihr Kühlkörper sitzt hinten, damit die Wärme nicht in die Platine
+  darüber steigt.
+- **Abstand:** Ihr Ausgang liegt unter der rechten hinteren Ecke, wo auch die
+  Tiefpässe des Geräts sitzen, etwa 15 cm vom Begrenzer. Der braucht bei 25 W
+  etwa 70 dB Entkopplung vom Ausgang.
+
+100 W wären schön, aber 15 bis 20 A, ein Lüfter, ein schwieriger
+Ausgangsübertrager für 10 m und etwa der vierfache Preis sind mir zu viel.
+Elecraft hat es beim K2 übrigens genauso gemacht: Dort ersetzte das
+100-W-Modul den Deckel.
 
 ## Stand und nächste Schritte
 {: #stand}
