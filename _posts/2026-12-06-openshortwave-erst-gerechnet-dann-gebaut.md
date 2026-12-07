@@ -15,6 +15,8 @@ Simulation des Senders, ein Schaltplan und eine platzierte Platine für 80, 40,
 sind gerechnet. Der Beitrag erzählt der Reihe nach, wie es dazu kam, und fasst
 die Updates der letzten Tage zusammen.
 
+*Update 07.12.2026: Beim Bestellen waren zwei Bauteile abgekündigt; der neue Relaistreiber gibt den Relais sogar mehr Spannung – [zum Update](#update-2026-12-07).*
+
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg">
     <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg"
@@ -28,7 +30,6 @@ die Updates der letzten Tage zusammen.
 [4. Dezember: vier Bänder](#vier-baender) ·
 [5. Dezember: Bedienung, Zubehör, Review](#bedienung) ·
 [6. Dezember: Review](#review) ·
-[7. Dezember: Bestellen](#bestellen) ·
 [Stand und nächste Schritte](#stand)
 
 Wer mit dBc, IMD3 oder SWR wenig anfangen kann, liest zuerst die
@@ -4628,33 +4629,6 @@ Ausgangsübertrager für 10 m und etwa der vierfache Preis sind mir zu viel.
 Elecraft hat es beim K2 übrigens genauso gemacht: Dort ersetzte das
 100-W-Modul den Deckel.
 
-## 7. Dezember: Bestellen
-{: #bestellen}
-
-Beim Bestellen fielen zwei Bauteile auf, die es nicht mehr gibt:
-
-- **Relaistreiber:** TI hat den ULN2803A im 18-poligen Gehäuse abgekündigt,
-  sein Nachfolger braucht 20 Pins. Der TBD62083A von Toshiba passt dagegen auf
-  denselben Footprint, und der Tausch repariert nebenbei etwas: Der Darlington
-  im ULN2803A verliert 0,8 bis 1 V, an den Relaisspulen blieben typisch 4,2 V,
-  im ungünstigsten Fall 3,8 V. Die Relais brauchen aber 4,0 V, um sicher
-  anzuziehen. Der DMOS-Schalter im TBD62083A verliert nur etwa 0,2 V, die
-  Spulen bekommen 4,6 V oder mehr. Dafür braucht er acht Pull-downs mit
-  10 kΩ, sonst lägen seine Eingänge nach dem Einschalten im undefinierten
-  Bereich.
-- **Analogschalter:** Auch der SN74CBT3253 im Tayloe-Detektor ist
-  abgekündigt. Der SN74CBT3253C ist pingleich, hat aber 4 pF mehr am Eingang.
-  Das kostet auf 10 m am oberen Bandende 0,02 dB, auf den anderen Bändern
-  nichts.
-
-Der Si5351 ist knapp, aber zu haben. Er bleibt genau der Si5351A-B-GTR, ein
-Nachbau wie der MS5351M wäre nur die Notlösung. Beim Rest kommt es auf die
-Endungen der Teilenummern an, und die Relais kommen mit bis zu 32 Wochen
-Lieferzeit zuerst in den Warenkorb. Schaltplan, Platine und Stückliste auf
-GitHub sind angepasst, die Bestellhinweise stehen in der
-[Hardware-Doku](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/README.md#bill-of-materials)
-(englisch).
-
 ## Stand und nächste Schritte
 {: #stand}
 
@@ -4671,9 +4645,9 @@ gemessen ist noch nichts. Als Nächstes:
 4. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
    22 Ω (Sprungantwort, Restwelligkeit, Laufzeit, Wirkungsgrad), dann den
    Zweiton mit der Endstufe.
-5. **Kleinkram vor der Bestellung:** Phasenrauschen und Muster des TCXO bei
-   Würth erfragen, die selbst gezeichneten Footprints im Maßstab 1:1 prüfen
-   und eine Wickelanleitung für alle Ringkerne schreiben.
+5. **Kleinkram vor der Bestellung:** das Phasenrauschen des TCXO bei Würth
+   erfragen, die selbst gezeichneten Footprints im Maßstab 1:1 prüfen und eine
+   Wickelanleitung für alle Ringkerne schreiben.
 
 Gemessene Kurven gibt es, sobald die Hardware da ist.
 
@@ -4755,3 +4729,30 @@ Gemessene Kurven gibt es, sobald die Hardware da ist.
   voller Leistung, solange gesendet wird. Deshalb zählen sie bei Strom und
   Wärme.
 - **OSW:** kurz für OpenShortWave, so steht es in den Diagrammen.
+
+## Update vom 07.12.2026
+{: .update #update-2026-12-07}
+
+Beim Bestellen fielen zwei Bauteile auf, die es nicht mehr gibt:
+
+- **Relaistreiber:** TI hat den ULN2803A im 18-poligen Gehäuse abgekündigt,
+  sein Nachfolger braucht 20 Pins. Der TBD62083A von Toshiba passt dagegen auf
+  denselben Footprint, und der Tausch repariert nebenbei etwas: Der Darlington
+  im ULN2803A verliert 0,8 bis 1 V, an den Relaisspulen blieben typisch 4,2 V,
+  im ungünstigsten Fall 3,8 V. Die Relais brauchen aber 4,0 V, um sicher
+  anzuziehen. Der DMOS-Schalter im TBD62083A verliert nur etwa 0,2 V, die
+  Spulen bekommen 4,6 V oder mehr. Dafür braucht er acht Pull-downs mit
+  10 kΩ, sonst lägen seine Eingänge nach dem Einschalten im undefinierten
+  Bereich.
+- **Analogschalter:** Auch der SN74CBT3253 im Tayloe-Detektor ist
+  abgekündigt. Der SN74CBT3253C ist pingleich, hat aber 4 pF mehr am Eingang.
+  Das kostet auf 10 m am oberen Bandende 0,02 dB, auf den anderen Bändern
+  nichts.
+
+Der Si5351 ist knapp, aber zu haben. Er bleibt genau der Si5351A-B-GTR, ein
+Nachbau wie der MS5351M wäre nur die Notlösung. Beim Rest kommt es auf die
+Endungen der Teilenummern an, und die Relais kommen mit bis zu 32 Wochen
+Lieferzeit zuerst in den Warenkorb. Schaltplan, Platine und Stückliste auf
+GitHub sind angepasst, die Bestellhinweise stehen in der
+[Hardware-Doku](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/README.md#bill-of-materials)
+(englisch).
