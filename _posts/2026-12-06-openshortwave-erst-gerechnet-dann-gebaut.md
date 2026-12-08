@@ -17,7 +17,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave)** – Simulation, Firmware, Hardware und Fahrplan
 
-*Update 08.12.2026: Würth-TCXOs für beide Footprints, der erste Test mit 248 statt 326 Bauteilen und ein Tuner als dritte Etage – [zum Update](#update-2026-12-08).*
+*Update 08.12.2026: Würth-TCXOs für beide Footprints, der erste Test mit 248 statt 326 Bauteilen und ein Tuner als dritte Etage, gleich durchgerechnet – [zum Update](#update-2026-12-08).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg">
@@ -4779,16 +4779,17 @@ Lohnt sich bei 5 W ein automatischer Tuner wie der ATU-100 von N7DDC? Bei
 dieser Endstufe ja. Die Firmware nimmt die Leistung zurück, sobald das SWR
 steigt, damit am Drain höchstens 54 V anliegen: Volle 5 W gibt es nur bis
 SWR 2,0 auf 80 m, 1,8 auf 20 m, 1,4 auf 10 m und 1,3 auf 40 m, über SWR 3 nur
-noch etwa 1 W. Dort holt ein Tuner bis zu 7 dB zurück, so viel, wie die PA25
-dazulegt. Und portabel hängt oft ein Draht dran, der auf keinem Band 50 Ω hat.
+noch etwa 1 W. Dort holt ein Tuner mehr als 6 dB zurück, fast so viel, wie die
+PA25 dazulegt. Und portabel hängt oft ein Draht dran, der auf keinem Band
+50 Ω hat.
 
 Der Tuner wird die dritte Etage: oben das Funkgerät, darunter die PA25, ganz
 unten der Tuner. Jedes Modul geht auch allein unter das Gerät.
 
-- **Schaltung:** ein L-Glied aus sieben Spulen und sieben Kondensatoren in
-  binären Stufen, jede über ein Relais geschaltet, wie beim ATU-100. Ausgelegt
-  für 25 W, damit derselbe Tuner auch unter der PA25 arbeitet. Bistabile Relais
-  wie in seiner QRP-Version ATU-10 halten ihre Stellung ohne Strom.
+- **Schaltung:** ein L-Glied aus Spulen und Kondensatoren in Stufen, jede über
+  ein Relais geschaltet, wie beim ATU-100. Ausgelegt für 25 W, damit derselbe
+  Tuner auch unter der PA25 arbeitet. Bistabile Relais wie in seiner
+  QRP-Version ATU-10 halten ihre Stellung ohne Strom.
 - **Abstimmen:** Einen eigenen Prozessor und eine eigene SWR-Brücke braucht der
   Tuner nicht. Das Funkgerät stimmt mit etwa 1 W ab und misst mit seinem
   Richtkoppler, die PA25 bleibt dabei auf Durchgang. Zwischen zwei Schritten
@@ -4797,13 +4798,258 @@ unten der Tuner. Jedes Modul geht auch allein unter das Gerät.
 - **Anschlüsse:** Beide Module haben den HF-Eingang unter der BNC-Buchse des
   Funkgeräts und den Ausgang gleich daneben. So passt ein kurzes BNC-Kabel für
   jede Verbindung, und die Antenne kommt immer an dieselbe Stelle des untersten
-  Moduls. I²C und 5 V kommen von der Zubehörbuchse, die PA25 reicht sie durch.
+  Moduls. I²C und 5 V kommen von der Zubehörbuchse; unter der PA25 reicht sie
+  I²C durch und liefert die 5 V selbst.
 
 Ein Tuner am Gerät passt die Leitung an, nicht die Antenne: Die Verluste im
-Koax bei hohem SWR bleiben. Für hochohmige Drähte auf 80 m braucht es etwa
-doppelt so viel Induktivität wie beim ATU-100. Die Werte rechne ich durch, wenn
-es so weit ist; an der Platine v0.1 ändert sich nichts. Das Konzept steht in
-der [Architektur](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/01-architektur.md#52-antennentuner).
+Koax bei hohem SWR bleiben. Bei 10 m RG-58 und SWR 10 sind das 1 dB (80 m) bis
+2 dB (10 m) zusätzlich. An der Platine v0.1 ändert sich nichts. Das Konzept
+steht in der [Architektur](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/01-architektur.md#52-antennentuner).
+
+### Nachgerechnet
+{: #tuner-gerechnet}
+
+Reicht die Zubehörbuchse, um den Tuner zu versorgen? Und was bringt er bei 5 W
+wirklich? Beides habe ich gleich durchgerechnet, mit den Grenzen der Endstufe
+aus der Simulation.
+
+**Was er bringt.** Ohne Tuner nimmt die Firmware die Leistung zurück, sobald
+das SWR steigt. Mit Tuner sieht die Endstufe 50 Ω und gibt volle Leistung, der
+Tuner selbst verliert 0,1 bis 0,8 dB:
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 318" role="img"
+         aria-label="Liniendiagramm: Leistung an der Antenne auf 20 Meter über dem SWR von 1 bis 10, logarithmisch. Ohne Tuner fällt sie von 5,17 Watt an 50 Ohm auf 2,81 Watt bei SWR 2 und 1,68 Watt bei SWR 3, darüber setzt die Firmware etwa 1 Watt. Mit Tuner bleiben 5,08 Watt an 50 Ohm, 4,90 Watt bei SWR 3 und 4,44 Watt bei SWR 10.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#8a8a85" stroke-width="2"/>
+        <circle cx="21.0" cy="12.0" r="4.0" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <text x="38.0" y="16.0">ohne Tuner</text>
+        <line x1="122.0" y1="12.0" x2="144.0" y2="12.0" stroke="#8a8a85" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="150.0" y="16.0">ohne Tuner über SWR 3: etwa 1 W</text>
+        <line x1="372.0" y1="12.0" x2="394.0" y2="12.0" stroke="#b3541e" stroke-width="2"/>
+        <circle cx="383.0" cy="12.0" r="4.0" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <text x="400.0" y="16.0">mit Tuner</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">Leistung an der Antenne in W, 20 m</text>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="266.0" text-anchor="end">0</text>
+        <line x1="52.0" y1="227.0" x2="560.0" y2="227.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="231.0" text-anchor="end">1</text>
+        <line x1="52.0" y1="192.0" x2="560.0" y2="192.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="196.0" text-anchor="end">2</text>
+        <line x1="52.0" y1="157.0" x2="560.0" y2="157.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="161.0" text-anchor="end">3</text>
+        <line x1="52.0" y1="122.0" x2="560.0" y2="122.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="126.0" text-anchor="end">4</text>
+        <line x1="52.0" y1="87.0" x2="560.0" y2="87.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="91.0" text-anchor="end">5</text>
+        <line x1="52.0" y1="52.0" x2="560.0" y2="52.0" stroke="#e8e5e0"/>
+        <text x="45.0" y="56.0" text-anchor="end">6</text>
+        <line x1="52.0" y1="52.0" x2="52.0" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="141.5" y1="52.0" x2="141.5" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="204.9" y1="52.0" x2="204.9" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="294.4" y1="52.0" x2="294.4" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="407.1" y1="52.0" x2="407.1" y2="262.0" stroke="#e8e5e0"/>
+        <line x1="560.0" y1="52.0" x2="560.0" y2="262.0" stroke="#e8e5e0"/>
+        <path d="M52.0 81.0L101.2 109.4L141.5 130.8L204.9 163.6L294.4 203.2" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round"/>
+        <path d="M294.4 227.0L560.0 227.0" fill="none" stroke="#8a8a85" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 3"/>
+        <circle cx="52.0" cy="81.0" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="101.2" cy="109.4" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="141.5" cy="130.8" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="204.9" cy="163.6" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="294.4" cy="203.2" r="4.2" fill="#8a8a85" stroke="#fff" stroke-width="1.5"/>
+        <path d="M52.0 84.2L101.2 85.2L141.5 85.6L204.9 87.3L294.4 90.5L357.8 93.3L447.3 100.0L560.0 106.6" fill="none" stroke="#b3541e" stroke-width="2.0" stroke-linejoin="round"/>
+        <circle cx="52.0" cy="84.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="101.2" cy="85.2" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="141.5" cy="85.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="204.9" cy="87.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="294.4" cy="90.5" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="357.8" cy="93.3" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="447.3" cy="100.0" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="560.0" cy="106.6" r="4.2" fill="#b3541e" stroke="#fff" stroke-width="1.5"/>
+        <text x="204.9" y="75.3" text-anchor="middle" font-size="11" fill="#b3541e">+2,5 dB</text>
+        <text x="294.4" y="78.5" text-anchor="middle" font-size="11" fill="#b3541e">+4,6 dB</text>
+        <text x="556.0" y="94.6" text-anchor="end" font-size="11" fill="#b3541e">+6,5 dB</text>
+        <line x1="52.0" y1="262.0" x2="560.0" y2="262.0" stroke="#b8b5ae"/>
+        <line x1="52.0" y1="262.0" x2="52.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="52.0" y="279.0" text-anchor="middle">1</text>
+        <line x1="141.5" y1="262.0" x2="141.5" y2="266.0" stroke="#b8b5ae"/>
+        <text x="141.5" y="279.0" text-anchor="middle">1,5</text>
+        <line x1="204.9" y1="262.0" x2="204.9" y2="266.0" stroke="#b8b5ae"/>
+        <text x="204.9" y="279.0" text-anchor="middle">2</text>
+        <line x1="294.4" y1="262.0" x2="294.4" y2="266.0" stroke="#b8b5ae"/>
+        <text x="294.4" y="279.0" text-anchor="middle">3</text>
+        <line x1="407.1" y1="262.0" x2="407.1" y2="266.0" stroke="#b8b5ae"/>
+        <text x="407.1" y="279.0" text-anchor="middle">5</text>
+        <line x1="560.0" y1="262.0" x2="560.0" y2="266.0" stroke="#b8b5ae"/>
+        <text x="560.0" y="279.0" text-anchor="middle">10</text>
+        <text x="306.0" y="298.0" text-anchor="middle">SWR der Antenne</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Leistung an der Antenne auf 20 m; die anderen Bänder sehen ähnlich aus.</figcaption>
+</figure>
+
+Bei SWR 2 kommen 2 bis 3 dB mehr an der Antenne an, bei SWR 3 4 bis 5 dB,
+darüber mehr als 6 dB. Lange Träger wie FT8 profitieren genauso, dort greift
+ohne Tuner zusätzlich die Wärmegrenze.
+
+**Welche Werte.** Der ATU-100 stuft seine Spulen und Kondensatoren etwa um den
+Faktor 2,2 statt 2. Das lässt Lücken: Die fünf kleinsten Spulen ergeben
+zusammen 1,82 µH, die nächste hat 2,2 µH. Eine Last, die einen Wert
+dazwischen braucht, bekommt er nicht auf SWR 1,3. Und seine 8,5 µH reichen auf
+80 m nur bis etwa 930 Ω, ein endgespeister Draht hat 2 bis 4 kΩ. Binär
+gestufte Werte, jeder doppelt so groß wie der vorige, haben keine Lücken: neun
+Spulen von 0,035 bis 8,96 µH und neun Kondensatoren von 5 bis 1280 pF, mit dem
+Seitenrelais 19 Relais statt 15.
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 296" role="img"
+         aria-label="Balkendiagramm: ohmsche Lasten von 1 Ohm bis 10 Kiloohm, logarithmisch, die der Tuner auf SWR 1,3 bringt, je Band mit den Werten des ATU-100 und mit binären Stufen. 80 Meter ATU-100: 6,3 Ohm bis 933 Ohm; 80 Meter binär: 3,1 Ohm bis 4,9 Kiloohm; 40 Meter ATU-100: 1,8 Ohm bis 912 Ohm, 977 Ohm bis 4,3 Kiloohm; 40 Meter binär: 1 Ohm bis 10 Kiloohm; 20 Meter ATU-100: 1 Ohm bis 2 Ohm, 2,6 Ohm bis 10 Ohm, 11 Ohm bis 720 Ohm, 1,1 Kiloohm bis 3,3 Kiloohm, 5 Kiloohm bis 7,8 Kiloohm; 20 Meter binär: 1 Ohm bis 10 Kiloohm; 10 Meter ATU-100: 1,8 Ohm bis 4 Ohm, 6,1 Ohm bis 9 Ohm, 9,4 Ohm bis 716 Ohm, 1,1 Kiloohm bis 1,9 Kiloohm; 10 Meter binär: 3,4 Ohm bis 4,7 Kiloohm. Der Bereich endgespeister Drähte von 2 bis 4 Kiloohm ist hinterlegt.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <rect x="10.0" y="6.0" width="14" height="11" rx="2" fill="#8a8a85"/>
+        <text x="30.0" y="16.0">Werte des ATU-100</text>
+        <rect x="170.0" y="6.0" width="14" height="11" rx="2" fill="#b3541e"/>
+        <text x="190.0" y="16.0">binäre Stufen</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">Ohmsche Lasten, die der Tuner auf SWR 1,3 bringt</text>
+        <rect x="474.4" y="72.0" width="36.9" height="196.0" fill="#f1ede6"/>
+        <text x="492.8" y="68.0" text-anchor="middle" font-size="11">endgespeist</text>
+        <line x1="70.0" y1="72.0" x2="70.0" y2="268.0" stroke="#e8e5e0"/>
+        <line x1="192.5" y1="72.0" x2="192.5" y2="268.0" stroke="#e8e5e0"/>
+        <line x1="315.0" y1="72.0" x2="315.0" y2="268.0" stroke="#e8e5e0"/>
+        <line x1="437.5" y1="72.0" x2="437.5" y2="268.0" stroke="#e8e5e0"/>
+        <line x1="560.0" y1="72.0" x2="560.0" y2="268.0" stroke="#e8e5e0"/>
+        <line x1="278.1" y1="72.0" x2="278.1" y2="268.0" stroke="#8a8a85" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <text x="278.1" y="68.0" text-anchor="middle" font-size="11">50 Ω</text>
+        <text x="10.0" y="98.0">80 m</text>
+        <rect x="167.9" y="84.0" width="265.9" height="12" rx="2" fill="#8a8a85"/>
+        <rect x="130.2" y="99.0" width="391.8" height="12" rx="2" fill="#b3541e"/>
+        <text x="10.0" y="144.0">40 m</text>
+        <rect x="101.3" y="130.0" width="331.3" height="12" rx="2" fill="#8a8a85"/>
+        <rect x="436.3" y="130.0" width="78.4" height="12" rx="2" fill="#8a8a85"/>
+        <rect x="70.0" y="145.0" width="490.0" height="12" rx="2" fill="#b3541e"/>
+        <text x="10.0" y="190.0">20 m</text>
+        <rect x="70.0" y="176.0" width="36.9" height="12" rx="2" fill="#8a8a85"/>
+        <rect x="120.8" y="176.0" width="71.7" height="12" rx="2" fill="#8a8a85"/>
+        <rect x="197.1" y="176.0" width="222.9" height="12" rx="2" fill="#8a8a85"/>
+        <rect x="442.1" y="176.0" width="58.2" height="12" rx="2" fill="#8a8a85"/>
+        <rect x="522.6" y="176.0" width="24.2" height="12" rx="2" fill="#8a8a85"/>
+        <rect x="70.0" y="191.0" width="490.0" height="12" rx="2" fill="#b3541e"/>
+        <text x="10.0" y="236.0">10 m</text>
+        <rect x="101.3" y="222.0" width="42.5" height="12" rx="2" fill="#8a8a85"/>
+        <rect x="166.2" y="222.0" width="20.7" height="12" rx="2" fill="#8a8a85"/>
+        <rect x="189.2" y="222.0" width="230.5" height="12" rx="2" fill="#8a8a85"/>
+        <rect x="440.3" y="222.0" width="31.2" height="12" rx="2" fill="#8a8a85"/>
+        <rect x="135.1" y="237.0" width="384.8" height="12" rx="2" fill="#b3541e"/>
+        <line x1="70.0" y1="268.0" x2="560.0" y2="268.0" stroke="#b8b5ae"/>
+        <line x1="70.0" y1="268.0" x2="70.0" y2="272.0" stroke="#b8b5ae"/>
+        <text x="70.0" y="285.0" text-anchor="middle">1 Ω</text>
+        <line x1="192.5" y1="268.0" x2="192.5" y2="272.0" stroke="#b8b5ae"/>
+        <text x="192.5" y="285.0" text-anchor="middle">10 Ω</text>
+        <line x1="315.0" y1="268.0" x2="315.0" y2="272.0" stroke="#b8b5ae"/>
+        <text x="315.0" y="285.0" text-anchor="middle">100 Ω</text>
+        <line x1="437.5" y1="268.0" x2="437.5" y2="272.0" stroke="#b8b5ae"/>
+        <text x="437.5" y="285.0" text-anchor="middle">1 kΩ</text>
+        <line x1="560.0" y1="268.0" x2="560.0" y2="272.0" stroke="#b8b5ae"/>
+        <text x="560.0" y="285.0" text-anchor="middle">10 kΩ</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Ohmsche Lasten, die der Tuner auf SWR 1,3 bringt; die Werte des ATU-100 lassen Lücken.</figcaption>
+</figure>
+
+Innerhalb von SWR 10 bringt der Tuner damit auf 80 und 40 m jede Last auf
+SWR 1,3, auf 20 m 99,7 % und auf 10 m 94,5 %; mit den Werten des ATU-100 sind es
+88 bis 98 %. Auf 10 m stören die Relais selbst: Neun geschlossene Kontakte in
+Reihe sind schon fast 0,1 µH.
+
+**Belastung.** Unter der PA25 muss derselbe Tuner 25 W aushalten:
+
+| | 5 W | 25 W |
+|---|---|---|
+| Strom durch ein Relais, bis SWR 10 | 1,1 A | 2,4 A |
+| Spannung über einem offenen Kontakt, bis SWR 10 | 79 V Spitze | 177 V Spitze |
+| dasselbe am endgespeisten Draht mit 2,5 kΩ | 152 V Spitze | 341 V Spitze |
+| Verlust, bis SWR 10 | höchstens 0,8 W | höchstens 4,2 W |
+
+Das schafft ein kleines Signalrelais wie das TE IM42C, wenn beide Kontakte
+parallel liegen: 2 A je Kontakt, 1500 V eff. über offene Kontakte und
+höchstens 1 pF. Unter HF schalten die Relais nie, das Gerät fährt dafür die
+Hüllkurve auf null.
+
+**Reicht die Zubehörbuchse?** Ja. Bistabile Relais ziehen nur Strom, während
+sie umschalten, je 10 ms und eins nach dem anderen. Ein Abstimmen braucht etwa
+190 solcher Pulse und dauert rund 3 s, eine gespeicherte Einstellung steht in
+0,2 s.
+
+<figure class="abb">
+  <div class="rahmen">
+    <svg viewBox="0 0 580 196" role="img"
+         aria-label="Balkendiagramm: Strom aus der Zubehörbuchse, während der Tuner abstimmt. Mit bistabilen Relais TE IM42 24 Milliampere je Puls, mit Panasonic TQ2-L2 40 Milliampere, mit monostabilen Relais 532 Milliampere, solange eine Einstellung steht; dieser Balken ist abgeschnitten. Grenzen: dauerhaft 50 Milliampere wegen des Spannungsreglers, die Polyfuse hält 70 Milliampere bei 50 Grad und 100 Milliampere bei 23 Grad.">
+      <g font-family="system-ui, sans-serif" font-size="12" fill="#555">
+        <line x1="10.0" y1="12.0" x2="32.0" y2="12.0" stroke="#333" stroke-width="1.6"/>
+        <text x="38.0" y="16.0">dauerhaft 50 mA (U101)</text>
+        <line x1="196.0" y1="12.0" x2="218.0" y2="12.0" stroke="#333" stroke-width="1.4" stroke-dasharray="2 3"/>
+        <text x="224.0" y="16.0">F901 hält 70 mA bei 50 °C</text>
+        <line x1="396.0" y1="12.0" x2="418.0" y2="12.0" stroke="#333" stroke-width="1.4" stroke-dasharray="6 3"/>
+        <text x="424.0" y="16.0">100 mA bei 23 °C</text>
+        <text x="10.0" y="42.0" font-weight="600" fill="#333">Strom aus der Zubehörbuchse beim Abstimmen in mA</text>
+        <line x1="190.0" y1="54.0" x2="190.0" y2="168.0" stroke="#e8e5e0"/>
+        <line x1="234.3" y1="54.0" x2="234.3" y2="168.0" stroke="#e8e5e0"/>
+        <line x1="278.6" y1="54.0" x2="278.6" y2="168.0" stroke="#e8e5e0"/>
+        <line x1="322.9" y1="54.0" x2="322.9" y2="168.0" stroke="#e8e5e0"/>
+        <line x1="367.1" y1="54.0" x2="367.1" y2="168.0" stroke="#e8e5e0"/>
+        <line x1="411.4" y1="54.0" x2="411.4" y2="168.0" stroke="#e8e5e0"/>
+        <line x1="455.7" y1="54.0" x2="455.7" y2="168.0" stroke="#e8e5e0"/>
+        <line x1="500.0" y1="54.0" x2="500.0" y2="168.0" stroke="#e8e5e0"/>
+        <line x1="300.7" y1="54.0" x2="300.7" y2="168.0" stroke="#333" stroke-width="1.6"/>
+        <line x1="345.0" y1="54.0" x2="345.0" y2="168.0" stroke="#333" stroke-width="1.4" stroke-dasharray="2 3"/>
+        <line x1="411.4" y1="54.0" x2="411.4" y2="168.0" stroke="#333" stroke-width="1.4" stroke-dasharray="6 3"/>
+        <text x="10.0" y="74.0">bistabil, TE IM42</text>
+        <path d="M190.0 63.0H240.4Q243.4 63.0 243.4 66.0V74.0Q243.4 77.0 240.4 77.0H190.0Z" fill="#b3541e"/>
+        <text x="248.4" y="74.0" font-size="11" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">24 mA</text>
+        <text x="10.0" y="110.0">bistabil, TQ2-L2</text>
+        <path d="M190.0 99.0H275.8Q278.8 99.0 278.8 102.0V110.0Q278.8 113.0 275.8 113.0H190.0Z" fill="#b3541e"/>
+        <text x="283.8" y="110.0" font-size="11" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">40 mA</text>
+        <text x="10.0" y="146.0">monostabil, 19 Relais</text>
+        <path d="M190.0 135.0H519.0Q522.0 135.0 522.0 138.0V146.0Q522.0 149.0 519.0 149.0H190.0Z" fill="#8a8a85"/>
+        <path d="M506.0 151.0L511.0 151.0L517.0 133.0L512.0 133.0Z" fill="#fff"/>
+        <text x="527.0" y="146.0" font-size="11" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">532 mA</text>
+        <line x1="190.0" y1="168.0" x2="500.0" y2="168.0" stroke="#b8b5ae"/>
+        <line x1="190.0" y1="168.0" x2="190.0" y2="172.0" stroke="#b8b5ae"/>
+        <text x="190.0" y="185.0" text-anchor="middle">0</text>
+        <line x1="234.3" y1="168.0" x2="234.3" y2="172.0" stroke="#b8b5ae"/>
+        <text x="234.3" y="185.0" text-anchor="middle">20</text>
+        <line x1="278.6" y1="168.0" x2="278.6" y2="172.0" stroke="#b8b5ae"/>
+        <text x="278.6" y="185.0" text-anchor="middle">40</text>
+        <line x1="322.9" y1="168.0" x2="322.9" y2="172.0" stroke="#b8b5ae"/>
+        <text x="322.9" y="185.0" text-anchor="middle">60</text>
+        <line x1="367.1" y1="168.0" x2="367.1" y2="172.0" stroke="#b8b5ae"/>
+        <text x="367.1" y="185.0" text-anchor="middle">80</text>
+        <line x1="411.4" y1="168.0" x2="411.4" y2="172.0" stroke="#b8b5ae"/>
+        <text x="411.4" y="185.0" text-anchor="middle">100</text>
+        <line x1="455.7" y1="168.0" x2="455.7" y2="172.0" stroke="#b8b5ae"/>
+        <text x="455.7" y="185.0" text-anchor="middle">120</text>
+        <line x1="500.0" y1="168.0" x2="500.0" y2="172.0" stroke="#b8b5ae"/>
+        <text x="500.0" y="185.0" text-anchor="middle">140</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Strom aus der Zubehörbuchse: bistabile Relais je 10 ms, monostabile dauerhaft.</figcaption>
+</figure>
+
+Mit 24 mA je Puls (IM42) oder 40 mA (Panasonic TQ2-L2 mit zwei Spulen) bleibt
+der Tuner unter den 70 mA, die die Polyfuse F901 bei 50 °C hält, und unter den
+50 mA, die U101 dauerhaft abgeben soll. Der 5-V-Regler setzt für die paar
+Sekunden 0,2 bis 0,35 W mehr um, danach zieht der Tuner nichts mehr.
+Monostabile Relais bräuchten bis 0,53 A, solange eine Einstellung steht; das
+ginge nicht. Unter der PA25 versorgt die PA25 den Tuner mit, sie hat ohnehin
+eine eigene Versorgung.
+
+Skript, Smith-Diagramme und alle Tabellen stehen in
+[sim/tuner](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/tuner)
+(englisch).
 
 ## Stand und nächste Schritte
 {: .update #stand}
@@ -4827,15 +5073,16 @@ Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
    1:1 prüfen und eine Wickelanleitung für alle Ringkerne schreiben.
 
 Gemessene Kurven gibt es, sobald die Hardware da ist. Später kommen die PA25
-und ein Tuner als Etagen unter das Gerät.
+und der Tuner als Etagen unter das Gerät; der Tuner ist schon durchgerechnet.
 
 - [OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave) mit
   Simulation, Firmware, Hardware und Fahrplan
 - [Recherche und Konzept](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/00-recherche-und-konzept.md),
   [Architektur](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/01-architektur.md)
   und [Bericht zur Polar-Simulation](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/02-polar-simulation.md)
-- [Simulation der Endstufe mit den Grenzen der Firmware](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/pa#heat-and-the-firmware-limits)
-  und [der Bandfilter](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/filters) (englisch)
+- [Simulation der Endstufe mit den Grenzen der Firmware](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/pa#heat-and-the-firmware-limits),
+  [der Bandfilter](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/filters)
+  und [des Tuners](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/tuner) (englisch)
 - [Schaltplan als PDF](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard.pdf),
   [Stückliste](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard-bom.csv)
   und [KiCad-Projekt](https://github.com/TechnikWeber/OpenShortWave/tree/main/hardware) (englisch)
