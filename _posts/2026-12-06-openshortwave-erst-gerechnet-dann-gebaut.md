@@ -15,6 +15,8 @@ Simulation des Senders, ein Schaltplan und eine platzierte Platine für 80, 40,
 sind gerechnet. Der Beitrag erzählt der Reihe nach, wie es dazu kam, und fasst
 die Updates der letzten Tage zusammen.
 
+**[OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave)** – Simulation, Firmware, Hardware und Fahrplan
+
 *Update 08.12.2026: Würth-TCXOs für beide Footprints, und der erste Test kommt mit 248 statt 326 Bauteilen aus – [zum Update](#update-2026-12-08).*
 
 <figure class="abb klein">
@@ -4629,40 +4631,6 @@ Ausgangsübertrager für 10 m und etwa der vierfache Preis sind mir zu viel.
 Elecraft hat es beim K2 übrigens genauso gemacht: Dort ersetzte das
 100-W-Modul den Deckel.
 
-## Stand und nächste Schritte
-{: #stand}
-
-Recherche, Simulation, Schaltplan und Platzierung sind fertig, die Firmware für
-den Si5351-Schnelltest ist geschrieben und am Rechner getestet. Gebaut und
-gemessen ist noch nichts. Als Nächstes:
-
-1. **Der Si5351-Schnelltest auf dem Steckbrett.** Er braucht keine Platine und
-   kann höchstens die Pull-ups am Bus oder die Gewichtung von Polar gegen
-   Hybrid ändern, kaum das Layout.
-2. **Feinplatzierung und Routing** in KiCad, nach dem Layout-Leitfaden. Die
-   Punkte aus dem Review sind entschieden und im Schaltplan.
-3. **Ein Experte schaut über den Schaltplan,** vor oder nach dem Routing.
-4. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
-   22 Ω (Sprungantwort, Restwelligkeit, Laufzeit, Wirkungsgrad), dann den
-   Zweiton mit der Endstufe.
-5. **Kleinkram vor der Bestellung:** das Phasenrauschen des TCXO bei Würth
-   erfragen, die selbst gezeichneten Footprints im Maßstab 1:1 prüfen und eine
-   Wickelanleitung für alle Ringkerne schreiben.
-
-Gemessene Kurven gibt es, sobald die Hardware da ist.
-
-- [OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave) mit
-  Simulation, Firmware, Hardware und Fahrplan
-- [Recherche und Konzept](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/00-recherche-und-konzept.md),
-  [Architektur](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/01-architektur.md)
-  und [Bericht zur Polar-Simulation](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/02-polar-simulation.md)
-- [Simulation der Endstufe mit den Grenzen der Firmware](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/pa#heat-and-the-firmware-limits)
-  und [der Bandfilter](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/filters) (englisch)
-- [Schaltplan als PDF](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard.pdf),
-  [Stückliste](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard-bom.csv)
-  und [KiCad-Projekt](https://github.com/TechnikWeber/OpenShortWave/tree/main/hardware) (englisch)
-- [Anleitung zum Si5351-Schnelltest](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/si5351-quicktest) (englisch)
-
 ## Die wichtigsten Begriffe
 {: #begriffe}
 
@@ -4803,3 +4771,38 @@ trotzdem gleich alles für die volle Bestückung. Was wann dazukommt, steht in d
   </a>
   <figcaption>Bestückt für den ersten Test: 248 Bauteile.</figcaption>
 </figure>
+
+## Stand und nächste Schritte
+{: .update #stand}
+
+Stand am 8. Dezember: Recherche, Simulation, Schaltplan und Platzierung sind
+fertig, die Firmware für den Si5351-Schnelltest ist geschrieben und am Rechner
+getestet. Die Bauteile bestelle ich gerade, gleich alles für die volle
+Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
+
+1. **Der Si5351-Schnelltest auf dem Steckbrett.** Er braucht keine Platine und
+   zeigt, ob der Si5351 die Phase gut genug liefert; sonst bestücke ich den
+   Hybrid. Ändern kann er höchstens die Pull-ups am Bus, kaum das Layout.
+2. **Feinplatzierung und Routing** in KiCad, nach dem Layout-Leitfaden. Die
+   Punkte aus dem Review sind entschieden und im Schaltplan.
+3. **Ein Experte schaut über den Schaltplan,** vor oder nach dem Routing.
+4. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
+   22 Ω (Sprungantwort, Restwelligkeit, Laufzeit, Wirkungsgrad), dann den
+   Zweiton mit der Endstufe.
+5. **Kleinkram vor der Platinenbestellung:** das Phasenrauschen des TCXO klären
+   (Würth sucht nach Messwerten), die selbst gezeichneten Footprints im Maßstab
+   1:1 prüfen und eine Wickelanleitung für alle Ringkerne schreiben.
+
+Gemessene Kurven gibt es, sobald die Hardware da ist.
+
+- [OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave) mit
+  Simulation, Firmware, Hardware und Fahrplan
+- [Recherche und Konzept](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/00-recherche-und-konzept.md),
+  [Architektur](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/01-architektur.md)
+  und [Bericht zur Polar-Simulation](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/02-polar-simulation.md)
+- [Simulation der Endstufe mit den Grenzen der Firmware](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/pa#heat-and-the-firmware-limits)
+  und [der Bandfilter](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/filters) (englisch)
+- [Schaltplan als PDF](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard.pdf),
+  [Stückliste](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard-bom.csv)
+  und [KiCad-Projekt](https://github.com/TechnikWeber/OpenShortWave/tree/main/hardware) (englisch)
+- [Anleitung zum Si5351-Schnelltest](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/si5351-quicktest) (englisch)
