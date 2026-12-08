@@ -71,6 +71,12 @@ ausgeben, obwohl der Großteil älter ist, und ihn im Feed doppelt melden. Dass
 es Neues gibt, zeigt die Update-Zeile oben. Muster: `2026-11-03-vom-handfunkgeraet-ins-netz.md`.
 Ausdrücklich so gewünscht.
 
+**„Stand und nächste Schritte“ bleibt ganz unten.** Endet ein Beitrag mit
+diesem Abschnitt (OpenShortWave: `{: .update #stand}`, mit der Linkliste),
+kommt ein Update direkt darüber, nicht darunter, und Stand und nächste
+Schritte werden dabei nachgezogen („Stand am 8. Dezember: …“). Ausdrücklich so
+gewünscht.
+
 **Großes Neues → eigener Beitrag statt Update.** Ist die Neuigkeit so groß,
 dass sie oben auf der Startseite stehen soll, kommt ein neuer Beitrag mit
 eigenem Datum, der früh auf den alten verlinkt; der alte bekommt dann ein
@@ -82,7 +88,8 @@ vorziehen. Ausdrücklich so gewünscht.
 Kommt später etwas dazu, bleibt der alte Text stehen (Beispiel und Details:
 `_drafts/ANLEITUNG.md`, Abschnitt „Update zu einem Beitrag“):
 
-1. Am Ende einen Abschnitt anhängen, das neueste Update zuletzt:
+1. Am Ende einen Abschnitt anhängen, das neueste Update zuletzt – endet der
+   Beitrag mit „Stand und nächste Schritte“, direkt darüber (siehe oben):
 
    ```markdown
    ## Update vom TT.MM.JJJJ
