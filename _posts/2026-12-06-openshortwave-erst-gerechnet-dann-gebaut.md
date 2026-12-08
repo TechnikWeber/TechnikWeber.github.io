@@ -15,7 +15,7 @@ Simulation des Senders, ein Schaltplan und eine platzierte Platine für 80, 40,
 sind gerechnet. Der Beitrag erzählt der Reihe nach, wie es dazu kam, und fasst
 die Updates der letzten Tage zusammen.
 
-*Update 07.12.2026: Beim Bestellen waren zwei Bauteile abgekündigt; der neue Relaistreiber gibt den Relais sogar mehr Spannung – [zum Update](#update-2026-12-07).*
+*Update 08.12.2026: Würth hat die Datenblätter seiner TCXOs geschickt; jetzt bekommen beide Footprints ein Würth-Teil – [zum Update](#update-2026-12-08).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg">
@@ -4756,3 +4756,32 @@ Lieferzeit zuerst in den Warenkorb. Schaltplan, Platine und Stückliste auf
 GitHub sind angepasst, die Bestellhinweise stehen in der
 [Hardware-Doku](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/README.md#bill-of-materials)
 (englisch).
+
+## Update vom 08.12.2026
+{: .update #update-2026-12-08}
+
+Würth hat mir die Datenblätter seiner drei TCXOs mit 25 MHz geschickt. Alle
+drei kommen von IQD und haben dieselben Daten, nur die Größe unterscheidet
+sich:
+
+- **2,0 × 1,6 mm** (IQXT-602, Würth 830410004801): bleibt die erste Wahl.
+- **3,2 × 2,5 mm** (IQXT-604, Würth 830410011101): hat jetzt eine Teilenummer
+  und kommt auf den zweiten, unbestückten Footprint. Seine Anschlüsse liegen
+  ganz auf dessen Lötflächen. So tragen beide Footprints ein Würth-Teil, und
+  ich kann die beiden vergleichen.
+- **2,5 × 2,0 mm** (IQXT-601): ab Lager zu haben, aber ohne Footprint auf der
+  Platine.
+
+Muster der beiden ersten sind angefragt, beide warten noch auf Ware. Bis dahin
+passt der Epson.
+
+Beim Phasenrauschen nennen die Datenblätter jetzt Werte, aber als Höchstwerte:
+−135 dBc/Hz bei 1 kHz Abstand. Die −142 dBc/Hz des Epson sind typische Werte,
+direkt vergleichen lässt sich das nicht; Würth schaut nach Messwerten. Selbst
+mit dem Höchstwert bliebe der Beitrag des TCXO auf 10 m bei etwa −134 dBc/Hz.
+
+Dazu eine kleine Änderung: Der TCXO speist den Si5351 jetzt über 100 nF statt
+10 nF, wie in der Beispielschaltung im Datenblatt des Si5351 und wie Würth es
+empfiehlt. Bei 25 MHz wären beide gegangen. Die Datenblätter liegen im
+[Repository](https://github.com/TechnikWeber/OpenShortWave/tree/main/hardware/datasheets),
+Schaltplan und Stückliste sind angepasst.
