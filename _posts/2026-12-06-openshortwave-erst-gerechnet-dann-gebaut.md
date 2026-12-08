@@ -17,7 +17,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave)** – Simulation, Firmware, Hardware und Fahrplan
 
-*Update 08.12.2026: Würth-TCXOs für beide Footprints, und der erste Test kommt mit 248 statt 326 Bauteilen aus – [zum Update](#update-2026-12-08).*
+*Update 08.12.2026: Würth-TCXOs für beide Footprints, der erste Test mit 248 statt 326 Bauteilen und ein Tuner als dritte Etage – [zum Update](#update-2026-12-08).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg">
@@ -4772,6 +4772,39 @@ trotzdem gleich alles für die volle Bestückung. Was wann dazukommt, steht in d
   <figcaption>Bestückt für den ersten Test: 248 Bauteile.</figcaption>
 </figure>
 
+### Ein Tuner darunter
+{: #tuner}
+
+Lohnt sich bei 5 W ein automatischer Tuner wie der ATU-100 von N7DDC? Bei
+dieser Endstufe ja. Die Firmware nimmt die Leistung zurück, sobald das SWR
+steigt, damit am Drain höchstens 54 V anliegen: Volle 5 W gibt es nur bis
+SWR 2,0 auf 80 m, 1,8 auf 20 m, 1,4 auf 10 m und 1,3 auf 40 m, über SWR 3 nur
+noch etwa 1 W. Dort holt ein Tuner bis zu 7 dB zurück, so viel, wie die PA25
+dazulegt. Und portabel hängt oft ein Draht dran, der auf keinem Band 50 Ω hat.
+
+Der Tuner wird die dritte Etage: oben das Funkgerät, darunter die PA25, ganz
+unten der Tuner. Jedes Modul geht auch allein unter das Gerät.
+
+- **Schaltung:** ein L-Glied aus sieben Spulen und sieben Kondensatoren in
+  binären Stufen, jede über ein Relais geschaltet, wie beim ATU-100. Ausgelegt
+  für 25 W, damit derselbe Tuner auch unter der PA25 arbeitet. Bistabile Relais
+  wie in seiner QRP-Version ATU-10 halten ihre Stellung ohne Strom.
+- **Abstimmen:** Einen eigenen Prozessor und eine eigene SWR-Brücke braucht der
+  Tuner nicht. Das Funkgerät stimmt mit etwa 1 W ab und misst mit seinem
+  Richtkoppler, die PA25 bleibt dabei auf Durchgang. Zwischen zwei Schritten
+  fährt die Hüllkurve auf null, damit die Relais nicht unter HF schalten. Die
+  Einstellung merkt sich das Funkgerät je Band.
+- **Anschlüsse:** Beide Module haben den HF-Eingang unter der BNC-Buchse des
+  Funkgeräts und den Ausgang gleich daneben. So passt ein kurzes BNC-Kabel für
+  jede Verbindung, und die Antenne kommt immer an dieselbe Stelle des untersten
+  Moduls. I²C und 5 V kommen von der Zubehörbuchse, die PA25 reicht sie durch.
+
+Ein Tuner am Gerät passt die Leitung an, nicht die Antenne: Die Verluste im
+Koax bei hohem SWR bleiben. Für hochohmige Drähte auf 80 m braucht es etwa
+doppelt so viel Induktivität wie beim ATU-100. Die Werte rechne ich durch, wenn
+es so weit ist; an der Platine v0.1 ändert sich nichts. Das Konzept steht in
+der [Architektur](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/01-architektur.md#52-antennentuner).
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
@@ -4793,7 +4826,8 @@ Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
    (Würth sucht nach Messwerten), die selbst gezeichneten Footprints im Maßstab
    1:1 prüfen und eine Wickelanleitung für alle Ringkerne schreiben.
 
-Gemessene Kurven gibt es, sobald die Hardware da ist.
+Gemessene Kurven gibt es, sobald die Hardware da ist. Später kommen die PA25
+und ein Tuner als Etagen unter das Gerät.
 
 - [OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave) mit
   Simulation, Firmware, Hardware und Fahrplan
