@@ -15,7 +15,7 @@ Simulation des Senders, ein Schaltplan und eine platzierte Platine für 80, 40,
 sind gerechnet. Der Beitrag erzählt der Reihe nach, wie es dazu kam, und fasst
 die Updates der letzten Tage zusammen.
 
-*Update 08.12.2026: Würth hat die Datenblätter seiner TCXOs geschickt; jetzt bekommen beide Footprints ein Würth-Teil – [zum Update](#update-2026-12-08).*
+*Update 08.12.2026: Würth-TCXOs für beide Footprints, und der erste Test kommt mit 248 statt 326 Bauteilen aus – [zum Update](#update-2026-12-08).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg">
@@ -4785,3 +4785,21 @@ Dazu eine kleine Änderung: Der TCXO speist den Si5351 jetzt über 100 nF statt
 empfiehlt. Bei 25 MHz wären beide gegangen. Die Datenblätter liegen im
 [Repository](https://github.com/TechnikWeber/OpenShortWave/tree/main/hardware/datasheets),
 Schaltplan und Stückliste sind angepasst.
+
+Für den ersten Test auf 20 und 10 m lasse ich außerdem alles weg, was er nicht
+braucht: den Anschluss für eine externe Endstufe (Cinch- und Zubehörbuchse),
+Lautsprecherverstärker und Display-Beschaltung samt ihrer Versorgung und den
+Hybrid-Pfad. Gehört wird mit Kopfhörer, angezeigt auf dem OLED. Den Hybrid
+bestücke ich nur, wenn der Si5351 die Phase nicht gut genug liefert; das zeigt
+der Schnelltest. So sind 248 statt 326 Bauteile zu löten. Bestellt wird
+trotzdem gleich alles für die volle Bestückung. Was wann dazukommt, steht in den
+[Bestückungsoptionen](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/BUILD-OPTIONS.md#first-build)
+(englisch).
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/04-platine-3d-erster-test.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/04-platine-3d-erster-test.jpg"
+         alt="3D-Ansicht der Entwicklungsplatine von oben, bestückt für den ersten Test: 20 und 10 m mit Relais und Ringkernen; der Hybrid-Bereich links, die Zubehörbuchse an der Rückkante sowie Display-Anschluss und Lautsprecherverstärker rechts unten nur als leere Pads">
+  </a>
+  <figcaption>Bestückt für den ersten Test: 248 Bauteile.</figcaption>
+</figure>
