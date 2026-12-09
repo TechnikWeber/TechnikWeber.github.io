@@ -17,7 +17,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave)** – Simulation, Firmware, Hardware und Fahrplan
 
-*Update 09.12.2026: zwei Befestigungslöcher mehr, damit die Platine beim Drücken auf den Drehgeber nicht nachgibt – [zum Update](#update-2026-12-09).*
+*Update 09.12.2026: Hackaday berichtet über das Projekt, und zwei Befestigungslöcher mehr, damit die Platine beim Drücken auf den Drehgeber nicht nachgibt – [zum Update](#update-2026-12-09).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg">
@@ -5054,6 +5054,17 @@ Skript, Smith-Diagramme und alle Tabellen stehen in
 ## Update vom 09.12.2026
 {: .update #update-2026-12-09}
 
+**Hackaday hat über OpenShortWave geschrieben:** Jenny List stellt das Projekt
+in [An SSB Transceiver Using Polar Modulation](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/) vor, Fazit: „perhaps one
+to watch“. Darüber freue ich mich sehr, gebaut ist ja noch nichts. Leser haben
+in den Kommentaren auf weitere Vorarbeiten hingewiesen, etwa Karl Meinzers
+HELAPS für den Transponder von AO-7; sie stehen jetzt mit Kahn und Hans
+Summers im README. Wer heute schon ein funktionierendes Polar-Gerät will, ist
+mit dem QMX von QRP Labs gut bedient.
+
+### Sechs Befestigungslöcher
+{: #befestigungsloecher}
+
 Drehgeber und Taster drückt man von oben, durch den Gehäusedeckel. Hält nur
 je ein Abstandsbolzen in den vier Ecken die Platine, gibt sie unter dem
 Drehgeber spürbar nach. Gerechnet habe ich das als Platte aus FR4, 1,6 mm,
@@ -5109,6 +5120,7 @@ und der Tuner als Etagen unter das Gerät; der Tuner ist schon durchgerechnet.
 
 - [OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave) mit
   Simulation, Firmware, Hardware und Fahrplan
+- [Artikel auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/) (englisch)
 - [Recherche und Konzept](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/00-recherche-und-konzept.md),
   [Architektur](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/01-architektur.md)
   und [Bericht zur Polar-Simulation](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/02-polar-simulation.md)
