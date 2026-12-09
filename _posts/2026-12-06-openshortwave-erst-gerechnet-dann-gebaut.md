@@ -17,7 +17,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave)** – Simulation, Firmware, Hardware und Fahrplan
 
-*Update 08.12.2026: Würth-TCXOs für beide Footprints, der erste Test mit 248 statt 326 Bauteilen und ein Tuner als dritte Etage, gleich durchgerechnet – [zum Update](#update-2026-12-08).*
+*Update 09.12.2026: zwei Befestigungslöcher mehr, damit die Platine beim Drücken auf den Drehgeber nicht nachgibt – [zum Update](#update-2026-12-09).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg">
@@ -5051,10 +5051,33 @@ Skript, Smith-Diagramme und alle Tabellen stehen in
 [sim/tuner](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/tuner)
 (englisch).
 
+## Update vom 09.12.2026
+{: .update #update-2026-12-09}
+
+Drehgeber und Taster drückt man von oben, durch den Gehäusedeckel. Hält nur
+je ein Abstandsbolzen in den vier Ecken die Platine, gibt sie unter dem
+Drehgeber spürbar nach. Gerechnet habe ich das als Platte aus FR4, 1,6 mm,
+gehalten an den Löchern, mit 10 N auf dem Drehgeber und 5 N auf einem Taster:
+
+| Durchbiegung am Drehgeber, 10 N | Schrauben fest | Schrauben lose |
+|---|---|---|
+| vier Ecklöcher | 1,2 mm | 3,0 mm |
+| + H5 in der Mitte | 0,52 mm | 1,0 mm |
+| + H6 vor dem Drehgeber | 0,007 mm | 0,04 mm |
+
+Die Platine hat deshalb jetzt sechs Löcher: H5 bei 112,5 / 50 mm auf einer
+freien Fläche zwischen Synthesizer und Relaistreiber, H6 bei 135,5 / 116 mm,
+4 mm vor der Vorderkante wie die Ecklöcher. Kein Bauteil musste dafür weichen.
+Die PA25 und der Tuner bekommen dieselben sechs Löcher an denselben Stellen,
+die Abstandsbolzen gehen als Säulen bis zum Gehäuseboden. Mit H6 bleiben auch
+die Taster unter 0,11 mm. Skript und Abbildungen stehen in
+[sim/mech](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/mech)
+(englisch).
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 8. Dezember: Recherche, Simulation, Schaltplan und Platzierung sind
+Stand am 9. Dezember: Recherche, Simulation, Schaltplan und Platzierung sind
 fertig, die Firmware für den Si5351-Schnelltest ist geschrieben und am Rechner
 getestet. Die Bauteile bestelle ich gerade, gleich alles für die volle
 Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
@@ -5082,7 +5105,8 @@ und der Tuner als Etagen unter das Gerät; der Tuner ist schon durchgerechnet.
   und [Bericht zur Polar-Simulation](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/02-polar-simulation.md)
 - [Simulation der Endstufe mit den Grenzen der Firmware](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/pa#heat-and-the-firmware-limits),
   [der Bandfilter](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/filters)
-  und [des Tuners](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/tuner) (englisch)
+  [des Tuners](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/tuner)
+  und [der Platine unter dem Drehgeber](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/mech) (englisch)
 - [Schaltplan als PDF](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard.pdf),
   [Stückliste](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard-bom.csv)
   und [KiCad-Projekt](https://github.com/TechnikWeber/OpenShortWave/tree/main/hardware) (englisch)
