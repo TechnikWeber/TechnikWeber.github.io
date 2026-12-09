@@ -17,6 +17,8 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave)** – Simulation, Firmware, Hardware und Fahrplan
 
+**[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
+
 *Update 09.12.2026: Hackaday berichtet über das Projekt, und zwei Befestigungslöcher mehr, damit die Platine beim Drücken auf den Drehgeber nicht nachgibt – [zum Update](#update-2026-12-09).*
 
 <figure class="abb klein">
