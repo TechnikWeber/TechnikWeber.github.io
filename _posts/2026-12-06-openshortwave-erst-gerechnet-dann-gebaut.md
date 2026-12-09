@@ -5068,6 +5068,15 @@ gehalten an den Löchern, mit 10 N auf dem Drehgeber und 5 N auf einem Taster:
 Die Platine hat deshalb jetzt sechs Löcher: H5 bei 112,5 / 50 mm auf einer
 freien Fläche zwischen Synthesizer und Relaistreiber, H6 bei 135,5 / 116 mm,
 4 mm vor der Vorderkante wie die Ecklöcher. Kein Bauteil musste dafür weichen.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/05-platine-3d-sechs-loecher.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/05-platine-3d-sechs-loecher.jpg"
+         alt="3D-Ansicht der Entwicklungsplatine von oben mit sechs Befestigungslöchern: vier in den Ecken, H5 in der Mitte zwischen Synthesizer und Relaistreiber, H6 an der Vorderkante direkt vor dem Drehgeber">
+  </a>
+  <figcaption>Sechs Löcher: H5 in der Mitte, H6 vor dem Drehgeber.</figcaption>
+</figure>
+
 Die PA25 und der Tuner bekommen dieselben sechs Löcher an denselben Stellen,
 die Abstandsbolzen gehen als Säulen bis zum Gehäuseboden. Mit H6 bleiben auch
 die Taster unter 0,11 mm. Skript und Abbildungen stehen in
