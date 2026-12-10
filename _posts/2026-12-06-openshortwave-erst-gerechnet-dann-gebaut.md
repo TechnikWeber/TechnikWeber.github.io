@@ -5122,9 +5122,9 @@ Ausprobieren da war, fliegt raus:
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/06-platine-3d-osw-v02.jpg">
     <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/06-platine-3d-osw-v02.jpg"
-         alt="3D-Ansicht von OSW v0.2 von oben, alle Bauteile bestückt: links der Pico 2, darunter das Feld mit flachen Bauteilen, über dem das Display liegt, an der linken Kante seine Buchsenleiste, an der Vorderkante Elektretmikrofon und Klinkenbuchsen; in der Mitte die beiden Spulen der Hüllkurvenstufe, rechts die Relais und die stehenden Ringkerne der Tiefpässe und Endstufen-Netzwerke; acht gelbe Befestigungslöcher">
+         alt="3D-Ansicht von OSW v0.2 schräg von vorn links: vorne links das 4″-Display mit roter Platine auf vier Abstandsbolzen aus Messing, an seiner linken Kante die Stiftleiste, unter ihm Elektretmikrofon und Klinkenbuchsen an der Vorderkante; an der Rückkante Stromanschluss, Zubehörbuchsen und BNC-Buchse, rechts vorne Drehgeber und zwei Taster, dahinter die Relais und die stehenden Ringkerne der Tiefpässe und Endstufen-Netzwerke">
   </a>
-  <figcaption>Stand am 10. Dezember: 328 von 333 Bauteilen bestückt, noch ohne Leiterbahnen.</figcaption>
+  <figcaption>Stand am 10. Dezember: 328 von 333 Bauteilen bestückt, das Display auf seinen Abstandsbolzen, noch ohne Leiterbahnen.</figcaption>
 </figure>
 
 ### Platziert für das Display
