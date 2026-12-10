@@ -19,7 +19,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 09.12.2026: Hackaday berichtet über das Projekt, und zwei Befestigungslöcher mehr, damit die Platine beim Drücken auf den Drehgeber nicht nachgibt – [zum Update](#update-2026-12-09).*
+*Update 10.12.2026: Aus der Entwicklungsplatine wird das Gerät OSW v0.2, platziert für ein 4″-Display mit Touch – [zum Update](#update-2026-12-10).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg">
@@ -5096,26 +5096,94 @@ die Taster unter 0,11 mm. Skript und Abbildungen stehen in
 [sim/mech](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/mech)
 (englisch).
 
+## Update vom 10.12.2026
+{: .update #update-2026-12-10}
+
+Aus der Entwicklungsplatine wird das Gerät: **OSW v0.2**. Statt erst 20 und
+10 m zu bestücken, baue ich gleich alles für die vier Bänder, und was nur zum
+Ausprobieren da war, fliegt raus:
+
+- **Nur noch polar.** Der Hybrid-Pfad ist weg, die Endstufe bekommt die Phase
+  direkt vom Si5351. Ist der Si5351 in echt schlechter als gerechnet, liegt die
+  Entwicklungsplatine mit Hybrid als
+  [devboard-v0.1](https://github.com/TechnikWeber/OpenShortWave/tree/devboard-v0.1) auf GitHub.
+- **Ton aus dem Codec.** Kopfhörer und Lautsprecher hängen am DAC des Codecs
+  statt an einem PWM-Pin des Pico.
+- **Ein Schaltregler, der zwischen die Bänder taktet.** Lautsprecher und
+  Display bekommen ihre 5 V aus einem eigenen Schaltregler. Der Pico taktet
+  ihn mit 150 MHz ÷ 70 = 2,1429 MHz, damit seine Oberwellen zwischen den
+  Bändern liegen. Am knappsten ist es auf 10 m: 143 kHz unter und 300 kHz über
+  dem Band.
+- **Ein 4″-Display mit Touch** (480 × 320, ST7796S) steckt in einer
+  Buchsenleiste und steht auf Abstandsbolzen über der Platine.
+- **Das eingebaute Elektretmikrofon kommt drauf,** weil ich kein Mikrofon mit
+  Klinkenstecker habe. Die Frontplatte bekommt dafür ein Schallloch.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/06-platine-3d-osw-v02.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/06-platine-3d-osw-v02.jpg"
+         alt="3D-Ansicht von OSW v0.2 von oben, alle Bauteile bestückt: links der Pico 2, darunter das Feld mit flachen Bauteilen, über dem das Display liegt, an der linken Kante seine Buchsenleiste, an der Vorderkante Elektretmikrofon und Klinkenbuchsen; in der Mitte die beiden Spulen der Hüllkurvenstufe, rechts die Relais und die stehenden Ringkerne der Tiefpässe und Endstufen-Netzwerke; acht gelbe Befestigungslöcher">
+  </a>
+  <figcaption>Stand am 10. Dezember: 328 von 333 Bauteilen bestückt, noch ohne Leiterbahnen.</figcaption>
+</figure>
+
+### Platziert für das Display
+{: #grundriss}
+
+Das Display liegt vorne links über der Platine, darunter sitzen nur Bauteile
+bis 7 mm Höhe. Der Pico sitzt direkt dahinter, der Empfänger an der
+Rückkante, 95 mm vom Schaltregler entfernt. Mit getauschten Pins am Pico sind
+die Displayleitungen jetzt etwa 33 statt 175 mm lang, der Bus zum Si5351 etwa
+55 statt 100 mm.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/07-grundriss-osw-v02.png">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/07-grundriss-osw-v02.png"
+         alt="Grundriss von OSW v0.2 mit den Baugruppen als Kästen: vorne links der gestrichelte Umriss des 4-Zoll-Displays über Frontregler, Lautsprecher, Hüllkurve, Touch, Mikrofon, Kopfhörer und Taste, dahinter der Pico; an der Rückkante Versorgung, Zubehör, Empfänger, Bandpässe, HF-Ausgang und Tiefpässe; rechts Endstufe und Endstufen-Netzwerke; ein Pfeil zeigt 95 mm vom Frontregler zum Empfänger, neun Ziffern markieren die kritischen Stellen">
+  </a>
+  <figcaption>Grundriss von OSW v0.2, die Ziffern markieren die kritischen Stellen des Layouts.</figcaption>
+</figure>
+
+Ein neues Skript prüft bei jedem Push auf GitHub, was die Regelprüfung von
+KiCad nicht sieht: die Länge der kritischen Leitungen, den Abstand zwischen
+Schaltregler und Empfänger und die Höhe jedes Bauteils unter dem Display. Zu
+lang ist bisher nur der Drain-Knoten der Endstufe, 63 statt 55 mm; bei der
+Feinplatzierung rücken zwei Bauteile näher heran.
+
+### Sieben Befestigungslöcher
+{: #sieben-loecher}
+
+H5 ist unter die hintere rechte Ecke des Displays gewandert, H7 sitzt unter
+der hinteren linken und ist die siebte Säule des Stapels. Drückt man mit 5 N
+auf den Touch über dieser Ecke, gab die Platine dort 0,17 bis 0,37 mm nach,
+jetzt nichts mehr. Am Drehgeber bleibt es bei 0,007 bis 0,04 mm. Ein achtes
+Loch, H8, hält nur das Display. Die PA25 und der Tuner bekommen dieselben
+sieben Löcher.
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 9. Dezember: Recherche, Simulation, Schaltplan und Platzierung sind
-fertig, die Firmware für den Si5351-Schnelltest ist geschrieben und am Rechner
-getestet. Die Bauteile bestelle ich gerade, gleich alles für die volle
-Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
+Stand am 10. Dezember: Recherche, Simulation und Schaltplan sind fertig, die
+Platine OSW v0.2 ist für das Display platziert, die Firmware für den
+Si5351-Schnelltest ist geschrieben und am Rechner getestet. Die Bauteile
+bestelle ich gerade, gleich alles für die volle Bestückung. Gebaut und gemessen
+ist noch nichts. Als Nächstes:
 
 1. **Der Si5351-Schnelltest auf dem Steckbrett.** Er braucht keine Platine und
-   zeigt, ob der Si5351 die Phase gut genug liefert; sonst bestücke ich den
-   Hybrid. Ändern kann er höchstens die Pull-ups am Bus, kaum das Layout.
-2. **Feinplatzierung und Routing** in KiCad, nach dem Layout-Leitfaden. Die
-   Punkte aus dem Review sind entschieden und im Schaltplan.
-3. **Ein Experte schaut über den Schaltplan,** vor oder nach dem Routing.
-4. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
+   zeigt, ob der Si5351 die Phase gut genug liefert. Wenn nicht, käme der
+   Hybrid zurück auf die Platine; deshalb kommt der Test vor dem Routing.
+   Sonst ändert er höchstens die Pull-ups am Bus.
+2. **Footprints und Display prüfen:** die selbst gezeichneten Footprints im
+   Maßstab 1:1 ausdrucken und das erste Displaymodul an seiner Zeichnung
+   nachmessen, vor allem Buchsenleiste und Löcher.
+3. **Feinplatzierung und Routing** in KiCad, nach dem Layout-Leitfaden.
+4. **Ein Experte schaut über den Schaltplan,** vor oder nach dem Routing.
+5. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
    22 Ω (Sprungantwort, Restwelligkeit, Laufzeit, Wirkungsgrad), dann den
    Zweiton mit der Endstufe.
-5. **Kleinkram vor der Platinenbestellung:** das Phasenrauschen des TCXO klären
-   (Würth sucht nach Messwerten), die selbst gezeichneten Footprints im Maßstab
-   1:1 prüfen und eine Wickelanleitung für alle Ringkerne schreiben.
+6. **Kleinkram vor der Platinenbestellung:** das Phasenrauschen des TCXO klären
+   (Würth sucht nach Messwerten) und eine Wickelanleitung für alle Ringkerne
+   schreiben.
 
 Gemessene Kurven gibt es, sobald die Hardware da ist. Später kommen die PA25
 und der Tuner als Etagen unter das Gerät; der Tuner ist schon durchgerechnet.
@@ -5127,10 +5195,11 @@ und der Tuner als Etagen unter das Gerät; der Tuner ist schon durchgerechnet.
   [Architektur](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/01-architektur.md)
   und [Bericht zur Polar-Simulation](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/02-polar-simulation.md)
 - [Simulation der Endstufe mit den Grenzen der Firmware](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/pa#heat-and-the-firmware-limits),
-  [der Bandfilter](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/filters)
+  [der Bandfilter](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/filters),
   [des Tuners](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/tuner)
-  und [der Platine unter dem Drehgeber](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/mech) (englisch)
-- [Schaltplan als PDF](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard.pdf),
-  [Stückliste](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw-devboard/osw-devboard-bom.csv)
-  und [KiCad-Projekt](https://github.com/TechnikWeber/OpenShortWave/tree/main/hardware) (englisch)
+  und [der Platine unter Drehgeber und Touch](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/mech) (englisch)
+- [Schaltplan als PDF](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw/osw.pdf),
+  [Stückliste](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw/osw-bom.csv),
+  [KiCad-Projekt](https://github.com/TechnikWeber/OpenShortWave/tree/main/hardware)
+  und [Layout-Leitfaden](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/LAYOUT.md) (englisch)
 - [Anleitung zum Si5351-Schnelltest](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/si5351-quicktest) (englisch)
