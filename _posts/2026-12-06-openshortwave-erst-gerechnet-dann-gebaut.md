@@ -29,6 +29,8 @@ die Updates der letzten Tage zusammen.
   <figcaption>Stand am 6. Dezember: 394 Bauteile platziert, bestückt für 20 und 10 m, noch ohne Leiterbahnen.</figcaption>
 </figure>
 
+**[→ 3D-Modell im Browser drehen](https://technikweber.github.io/OpenShortWave/3d/)** – die aktuelle Platine OSW v0.2 samt Display, auch am Handy
+
 [2. Dezember: polar statt linear](#polar) ·
 [3. Dezember: Schaltplan und Endstufe](#schaltplan) ·
 [4. Dezember: vier Bänder](#vier-baender) ·
@@ -5229,4 +5231,6 @@ und der Tuner als Etagen unter das Gerät; der Tuner ist schon durchgerechnet.
   [Stückliste](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw/osw-bom.csv),
   [KiCad-Projekt](https://github.com/TechnikWeber/OpenShortWave/tree/main/hardware)
   und [Layout-Leitfaden](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/LAYOUT.md) (englisch)
+- [3D-Modell der Platine](https://technikweber.github.io/OpenShortWave/3d/) zum Drehen im Browser; Platine und Display
+  lassen sich einzeln ausblenden
 - [Anleitung zum Si5351-Schnelltest](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/si5351-quicktest) (englisch)
