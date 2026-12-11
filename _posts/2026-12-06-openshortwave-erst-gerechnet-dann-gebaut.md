@@ -19,7 +19,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 10.12.2026: Aus der Entwicklungsplatine wird das Gerät OSW v0.2, platziert für ein 4″-Display mit Touch – [zum Update](#update-2026-12-10).*
+*Update 11.12.2026: Das Display steht jetzt höher als die Ringkerne, damit die Frontplatte eben bleibt – [zum Update](#update-2026-12-11).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg">
@@ -5160,14 +5160,39 @@ jetzt nichts mehr. Am Drehgeber bleibt es bei 0,007 bis 0,04 mm. Ein achtes
 Loch, H8, hält nur das Display. Die PA25 und der Tuner bekommen dieselben
 sieben Löcher.
 
+## Update vom 11.12.2026
+{: .update #update-2026-12-11}
+
+Die Frontplatte soll eben werden; ein erhöhtes Gehäuse über den Ringkernen
+ist vom Tisch. Also muss das Display höher stehen als alles, was unter der
+Platte bleibt:
+
+- **Eine erhöhte Buchsenleiste und längere Bolzen.** Das Display steckt in
+  einer 13,59 mm hohen Buchsenleiste von Samtec (so hohe hat Würth nicht)
+  und steht auf 17 statt 11 mm langen Abstandsbolzen von Würth. Sein Glas
+  liegt jetzt 3,9 mm über den höchsten Ringkernen. Sitzt das Display bündig
+  in einer 2 mm starken Platte, bleiben zwischen Platte und Ringkernen 1,9 mm.
+- **Niedrige Klemmen.** Die grünen Schraubklemmen für Strom, Zubehör und
+  Lautsprecher waren bis 18 mm hoch; die neuen, wieder von Würth, sind 8,5 mm.
+- **Drehgeber und Taster** ragen durch die Platte: der Drehgeber mit
+  Achsverlängerung und Knopf, jeder Taster mit Stößel und Kappe.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/08-platine-3d-von-vorn.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/08-platine-3d-von-vorn.jpg"
+         alt="3D-Ansicht der rechten Hälfte von OSW v0.2 genau von vorn, ohne Perspektive: links das Ende des Displays auf seinem Abstandsbolzen, daneben die niedrige grüne Lautsprecherklemme, der Drehgeber mit seiner Achse, die beiden Taster und Relais, rechts die gelben T68-Ringkerne der Tiefpässe; zwei gestrichelte Linien markieren die Oberkante des Displayglases bei 22,65 mm und den höchsten Ringkern bei 18,8 mm, dazwischen 3,9 mm">
+  </a>
+  <figcaption>OSW v0.2 genau von vorn: das Displayglas über den Ringkernen.</figcaption>
+</figure>
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 10. Dezember: Recherche, Simulation und Schaltplan sind fertig, die
-Platine OSW v0.2 ist für das Display platziert, die Firmware für den
-Si5351-Schnelltest ist geschrieben und am Rechner getestet. Die Bauteile
-bestelle ich gerade, gleich alles für die volle Bestückung. Gebaut und gemessen
-ist noch nichts. Als Nächstes:
+Stand am 11. Dezember: Recherche, Simulation und Schaltplan sind fertig, die
+Platine OSW v0.2 ist für das Display platziert, das jetzt höher als die
+Ringkerne steht. Die Firmware für den Si5351-Schnelltest ist geschrieben und
+am Rechner getestet. Die Bauteile bestelle ich gerade, gleich alles für die
+volle Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
 
 1. **Der Si5351-Schnelltest auf dem Steckbrett.** Er braucht keine Platine und
    zeigt, ob der Si5351 die Phase gut genug liefert. Wenn nicht, käme der
@@ -5175,7 +5200,9 @@ ist noch nichts. Als Nächstes:
    Sonst ändert er höchstens die Pull-ups am Bus.
 2. **Footprints und Display prüfen:** die selbst gezeichneten Footprints im
    Maßstab 1:1 ausdrucken und das erste Displaymodul an seiner Zeichnung
-   nachmessen, vor allem Buchsenleiste und Löcher.
+   nachmessen, vor allem Stiftleiste und Löcher. Seine Stifte müssen
+   mindestens 3,7 mm tief in die neue Buchsenleiste reichen, nach Zeichnung
+   sind es 4,9 mm.
 3. **Feinplatzierung und Routing** in KiCad, nach dem Layout-Leitfaden.
 4. **Ein Experte schaut über den Schaltplan,** vor oder nach dem Routing.
 5. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
