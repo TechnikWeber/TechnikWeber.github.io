@@ -19,7 +19,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 11.12.2026: Das Display steht jetzt höher als die Ringkerne, damit die Frontplatte eben bleibt – [zum Update](#update-2026-12-11).*
+*Update 14.12.2026: Die Platine wird geroutet, die Zubehörbuchse ist jetzt ein Wannenstecker für ein Flachbandkabel – [zum Update](#update-2026-12-14).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg">
@@ -5187,25 +5187,49 @@ Platte bleibt:
   <figcaption>OSW v0.2 genau von vorn: das Displayglas über den Ringkernen.</figcaption>
 </figure>
 
+## Update vom 14.12.2026
+{: .update #update-2026-12-14}
+
+**Das Routing läuft.** Am Wochenende sind die kritischen Wege entstanden:
+Endstufe, Hüllkurve, Schaltregler, Takte, Tiefpässe, Empfänger und Display.
+Jetzt kommen die Versorgungen dazu, jeweils in der vorgesehenen Breite und mit
+einem eigenen Masse-Via an jedem Regler und Abblockkondensator. Offen sind nur
+noch die langsamen Signale. Die Regelprüfung von KiCad und das eigene
+Prüfskript sind ohne Fehler.
+
+**Zubehörbuchse: minimalistisch.** Die Cinch-Buchse zum Tasten und die Klemme
+an der Rückkante sind weg. Vorne rechts, wo bisher Platz frei war, sitzt jetzt
+ein 2 × 5-Wannenstecker für ein Flachbandkabel zur Endstufe: +5 V, I²C und die
+Sendeleitung TR, jede Signalader zwischen zwei Masseadern. Die HF geht weiter
+über ein eigenes BNC-Kabel. TR ist ein 3,3-V-Logikpegel; eine fremde Endstufe,
+die einen Kontakt nach Masse erwartet, braucht einen kleinen Adapter.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/09-platine-3d-geroutet.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/09-platine-3d-geroutet.jpg"
+         alt="3D-Ansicht von OSW v0.2 von oben ohne Display, mit den ersten Leiterbahnen; vorne rechts der neue schwarze Wannenstecker der Zubehörbuchse, an der Rückkante nur noch Stromanschluss und BNC-Buchse">
+  </a>
+  <figcaption>Stand am 14. Dezember: kritische Wege und Versorgungen geroutet, vorne rechts der Wannenstecker.</figcaption>
+</figure>
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 11. Dezember: Recherche, Simulation und Schaltplan sind fertig, die
-Platine OSW v0.2 ist für das Display platziert, das jetzt höher als die
-Ringkerne steht. Die Firmware für den Si5351-Schnelltest ist geschrieben und
+Stand am 14. Dezember: Recherche, Simulation und Schaltplan sind fertig, die
+Platine OSW v0.2 ist für das Display platziert und zum großen Teil geroutet. Die Firmware für den Si5351-Schnelltest ist geschrieben und
 am Rechner getestet. Die Bauteile bestelle ich gerade, gleich alles für die
 volle Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
 
 1. **Der Si5351-Schnelltest auf dem Steckbrett.** Er braucht keine Platine und
    zeigt, ob der Si5351 die Phase gut genug liefert. Wenn nicht, käme der
-   Hybrid zurück auf die Platine; deshalb kommt der Test vor dem Routing.
-   Sonst ändert er höchstens die Pull-ups am Bus.
+   Hybrid zurück auf die Platine. Sonst ändert er höchstens die Pull-ups am Bus.
 2. **Footprints und Display prüfen:** die selbst gezeichneten Footprints im
    Maßstab 1:1 ausdrucken und das erste Displaymodul an seiner Zeichnung
    nachmessen, vor allem Stiftleiste und Löcher. Seine Stifte müssen
    mindestens 3,7 mm tief in die neue Buchsenleiste reichen, nach Zeichnung
    sind es 4,9 mm.
-3. **Feinplatzierung und Routing** in KiCad, nach dem Layout-Leitfaden.
+3. **Das Routing fertig machen:** die langsamen Signale, dann die Masse-Vias
+   entlang der Kanten und der HF-Wege.
 4. **Ein Experte schaut über den Schaltplan,** vor oder nach dem Routing.
 5. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
    22 Ω (Sprungantwort, Restwelligkeit, Laufzeit, Wirkungsgrad), dann den
