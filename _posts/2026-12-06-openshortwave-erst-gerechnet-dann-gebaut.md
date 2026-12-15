@@ -4817,7 +4817,8 @@ unten der Tuner. Jedes Modul geht auch allein unter das Gerät.
 Ein Tuner am Gerät passt die Leitung an, nicht die Antenne: Die Verluste im
 Koax bei hohem SWR bleiben. Bei 10 m RG-58 und SWR 10 sind das 1 dB (80 m) bis
 2 dB (10 m) zusätzlich. An der Platine v0.1 ändert sich nichts. Das Konzept
-steht in der [Architektur](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/01-architektur.md#52-antennentuner).
+steht in der [Architektur](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/01-architecture.md#52-antenna-tuner)
+(englisch).
 
 ### Nachgerechnet
 {: #tuner-gerechnet}
@@ -5296,9 +5297,9 @@ und der Tuner als Etagen unter das Gerät; der Tuner ist schon durchgerechnet.
 - [OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave) mit
   Simulation, Firmware, Hardware und Fahrplan
 - [Artikel auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/) (englisch)
-- [Recherche und Konzept](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/00-recherche-und-konzept.md),
-  [Architektur](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/01-architektur.md)
-  und [Bericht zur Polar-Simulation](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/de/02-polar-simulation.md)
+- [Recherche und Konzept](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/00-research-and-concept.md),
+  [Architektur](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/01-architecture.md)
+  und [Bericht zur Polar-Simulation](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/02-polar-simulation.md) (englisch)
 - [Simulation der Endstufe mit den Grenzen der Firmware](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/pa#heat-and-the-firmware-limits),
   [der Bandfilter](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/filters),
   [des Tuners](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/tuner)
