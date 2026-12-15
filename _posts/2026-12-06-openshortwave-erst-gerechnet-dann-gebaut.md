@@ -19,7 +19,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 14.12.2026: Die Platine wird geroutet, die Zubehörbuchse ist jetzt ein Wannenstecker für ein Flachbandkabel – [zum Update](#update-2026-12-14).*
+*Update 15.12.2026: Die Platine ist fertig geroutet, die vier Lagen sind als Bild zu sehen und die Gerber-Dateien liegen zum Bestellen bereit – [zum Update](#update-2026-12-15).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg">
@@ -5212,11 +5212,51 @@ die einen Kontakt nach Masse erwartet, braucht einen kleinen Adapter.
   <figcaption>Stand am 14. Dezember: kritische Wege und Versorgungen geroutet, vorne rechts der Wannenstecker.</figcaption>
 </figure>
 
+## Update vom 15.12.2026
+{: .update #update-2026-12-15}
+
+**Die Platine ist fertig geroutet.** Alle Verbindungen liegen, dazu Masse-Vias
+entlang der Kante, neben den Takt- und HF-Leitungen und in den Masseflächen.
+KiCads Regelprüfung meldet weder Fehler noch Warnungen, und das eigene
+Prüfskript findet jeden kritischen Weg innerhalb seines Ziels.
+
+**Durchgesehen.** Ich bin das Routing in KiCad von Hand durchgegangen und habe
+an vier Leitungen nachgebessert. Beim Blick auf die Fertigung fielen 23 Vias
+auf, deren Bohrung in einem SMD-Pad saß: Beim Löten liefe das Zinn ins Loch.
+Sie sitzen jetzt neben ihren Pads. Nur die Wärme-Vias unter den beiden Reglern
+bleiben, und eines im großen Pad der Eingangsdiode.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/10-platine-3d-fertig.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/10-platine-3d-fertig.jpg"
+         alt="3D-Ansicht von OSW v0.2 von oben ohne Display, fertig geroutet: links der Pico 2, in der Mitte Codec, Synthesizer und Portexpander, rechts die Relais und die stehenden Ringkerne der Tiefpässe und Endstufen-Netzwerke, vorne Klinkenbuchsen, Drehgeber, zwei Taster und rechts der Wannenstecker der Zubehörbuchse">
+  </a>
+  <figcaption>Stand am 15. Dezember: fertig geroutet.</figcaption>
+</figure>
+
+**Die vier Lagen zum Draufschauen,** ohne KiCad: oben die Bauteilseite, darunter
+die durchgehende Massefläche, dann die Lage mit den Versorgungen und unten die
+Rückseite, von oben gesehen. Wer drüberschaut und etwas findet: gern als
+[Issue auf GitHub](https://github.com/TechnikWeber/OpenShortWave/issues).
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/11-lagen.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/11-lagen.jpg"
+         alt="Die vier Kupferlagen von OSW v0.2 nebeneinander: Lage 1 oben in Rot mit den meisten Leiterbahnen, Lage 2 als fast geschlossene grüne Massefläche mit den Bohrungen, Lage 3 in Orange mit den Versorgungsleitungen in einer Massefläche, Lage 4 unten in Blau mit weiteren Signalleitungen">
+  </a>
+  <figcaption>Die vier Kupferlagen; in voller Größe im <a href="https://github.com/TechnikWeber/OpenShortWave#the-pcb">README</a>.</figcaption>
+</figure>
+
+**Die Gerber-Dateien liegen bereit:** [als Zip zum Hochladen](https://github.com/TechnikWeber/OpenShortWave/raw/main/hardware/fab/osw-v0.2-gerbers.zip), für
+JLCPCB mit 4 Lagen, 1,6 mm und dem Lagenaufbau JLC04161H-7628, auf den die
+Leiterbahnbreiten gerechnet sind. Gebaut und gemessen ist noch nichts: Wer eine
+bestellt, baut und testet mit.
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 14. Dezember: Recherche, Simulation und Schaltplan sind fertig, die
-Platine OSW v0.2 ist für das Display platziert und zum großen Teil geroutet. Die Firmware für den Si5351-Schnelltest ist geschrieben und
+Stand am 15. Dezember: Recherche, Simulation und Schaltplan sind fertig, die
+Platine OSW v0.2 ist fertig geroutet, und die Gerber-Dateien liegen bereit. Die Firmware für den Si5351-Schnelltest ist geschrieben und
 am Rechner getestet. Die Bauteile bestelle ich gerade, gleich alles für die
 volle Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
 
@@ -5228,8 +5268,7 @@ volle Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
    nachmessen, vor allem Stiftleiste und Löcher. Seine Stifte müssen
    mindestens 3,7 mm tief in die neue Buchsenleiste reichen, nach Zeichnung
    sind es 4,9 mm.
-3. **Das Routing fertig machen:** die langsamen Signale, dann die Masse-Vias
-   entlang der Kanten und der HF-Wege.
+3. **Die Platine bestellen** und bestücken.
 4. **Ein Experte schaut über den Schaltplan,** vor oder nach dem Routing.
 5. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
    22 Ω (Sprungantwort, Restwelligkeit, Laufzeit, Wirkungsgrad), dann den
@@ -5257,4 +5296,7 @@ und der Tuner als Etagen unter das Gerät; der Tuner ist schon durchgerechnet.
   und [Layout-Leitfaden](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/LAYOUT.md) (englisch)
 - [3D-Modell der Platine](https://technikweber.github.io/OpenShortWave/3d/) zum Drehen im Browser; Platine und Display
   lassen sich einzeln ausblenden
+- [Gerber-Dateien als Zip](https://github.com/TechnikWeber/OpenShortWave/raw/main/hardware/fab/osw-v0.2-gerbers.zip) zum Bestellen,
+  [die vier Kupferlagen als Bild](https://github.com/TechnikWeber/OpenShortWave#the-pcb)
+  und [Bestellhinweise](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/README.md#fabrication-files) (englisch)
 - [Anleitung zum Si5351-Schnelltest](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/si5351-quicktest) (englisch)
