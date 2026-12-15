@@ -19,14 +19,14 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 15.12.2026: Die Platine ist fertig geroutet, die vier Lagen sind als Bild zu sehen und die Gerber-Dateien liegen zum Bestellen bereit – [zum Update](#update-2026-12-15).*
+*Update 15.12.2026: Die Platine ist fertig geroutet und beschriftet, die vier Lagen sind als Bild zu sehen und die Gerber-Dateien liegen zum Bestellen bereit – [zum Update](#update-2026-12-15).*
 
 <figure class="abb klein">
-  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg">
-    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg"
-         alt="3D-Ansicht der Entwicklungsplatine von oben, bestückt für 20 und 10 m: links unten der Pico 2, an der Rückkante Stromklemme, Zubehörbuchse und BNC-Buchse, rechts die stehenden Ringkerne der Tiefpässe und Endstufen-Netzwerke mit den weißen Relais, in den Reihen von 80 und 40 m nur leere Pads, rechts unten die Stiftleiste für das Display und der Lautsprecherverstärker">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/12-platine-3d-mit-display.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/12-platine-3d-mit-display.jpg"
+         alt="3D-Ansicht von OSW v0.2 schräg von vorn links, fertig geroutet und beschriftet: links das 4″-Display mit roter Platine auf vier Abstandsbolzen, darunter an der Vorderkante Elektretmikrofon und die Klinkenbuchsen MIC/PTT, PHONES und KEY; daneben Lautsprecherklemme, Drehgeber und die Taster BTN1 und BTN2; hinten Stromanschluss und BNC-Buchse, rechts die Relais und die stehenden Ringkerne, ganz rechts der Wannenstecker der Zubehörbuchse">
   </a>
-  <figcaption>Stand am 6. Dezember: 394 Bauteile platziert, bestückt für 20 und 10 m, noch ohne Leiterbahnen.</figcaption>
+  <figcaption>Stand am 15. Dezember: fertig geroutet und beschriftet, das Display auf seinen Abstandsbolzen.</figcaption>
 </figure>
 
 **[→ 3D-Modell im Browser drehen](https://technikweber.github.io/OpenShortWave/3d/)** – die aktuelle Platine OSW v0.2 samt Display, auch am Handy
@@ -36,6 +36,7 @@ die Updates der letzten Tage zusammen.
 [4. Dezember: vier Bänder](#vier-baender) ·
 [5. Dezember: Bedienung, Zubehör, Review](#bedienung) ·
 [6. Dezember: Review](#review) ·
+[Updates ab 7. Dezember](#update-2026-12-07) ·
 [Stand und nächste Schritte](#stand)
 
 Wer mit dBc, IMD3 oder SWR wenig anfangen kann, liest zuerst die
@@ -4546,6 +4547,14 @@ Vor dem Routing habe ich das ganze Projekt noch einmal durchgerechnet: jede
 Zahl, das Konzept als Ganzes und was fehlt. Das meiste hielt, ein Fehler hätte
 die Selbstkalibrierung lahmgelegt.
 
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/01-platine-3d-20-und-10-m.jpg"
+         alt="3D-Ansicht der Entwicklungsplatine von oben, bestückt für 20 und 10 m: links unten der Pico 2, an der Rückkante Stromklemme, Zubehörbuchse und BNC-Buchse, rechts die stehenden Ringkerne der Tiefpässe und Endstufen-Netzwerke mit den weißen Relais, in den Reihen von 80 und 40 m nur leere Pads, rechts unten die Stiftleiste für das Display und der Lautsprecherverstärker">
+  </a>
+  <figcaption>Stand am 6. Dezember: 394 Bauteile platziert, bestückt für 20 und 10 m, noch ohne Leiterbahnen.</figcaption>
+</figure>
+
 ### Zu viel Pegel am Empfänger
 {: #pegel}
 
@@ -5226,12 +5235,16 @@ auf, deren Bohrung in einem SMD-Pad saß: Beim Löten liefe das Zinn ins Loch.
 Sie sitzen jetzt neben ihren Pads. Nur die Wärme-Vias unter den beiden Reglern
 bleiben, und eines im großen Pad der Eingangsdiode.
 
+**Beschriftet.** Auf dem Bestückungsdruck stehen jetzt Name, Version, Bänder
+und Betriebsarten, die Anschlüsse, Bedienelemente und Lötbrücken, dazu die
+Polarität von Versorgung und Lautsprecher.
+
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/10-platine-3d-fertig.jpg">
     <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/10-platine-3d-fertig.jpg"
          alt="3D-Ansicht von OSW v0.2 von oben ohne Display, fertig geroutet: links der Pico 2, in der Mitte Codec, Synthesizer und Portexpander, rechts die Relais und die stehenden Ringkerne der Tiefpässe und Endstufen-Netzwerke, vorne Klinkenbuchsen, Drehgeber, zwei Taster und rechts der Wannenstecker der Zubehörbuchse">
   </a>
-  <figcaption>Stand am 15. Dezember: fertig geroutet.</figcaption>
+  <figcaption>Stand am 15. Dezember: fertig geroutet und beschriftet.</figcaption>
 </figure>
 
 **Die vier Lagen zum Draufschauen,** ohne KiCad: oben die Bauteilseite, darunter
@@ -5256,7 +5269,7 @@ bestellt, baut und testet mit.
 {: .update #stand}
 
 Stand am 15. Dezember: Recherche, Simulation und Schaltplan sind fertig, die
-Platine OSW v0.2 ist fertig geroutet, und die Gerber-Dateien liegen bereit. Die Firmware für den Si5351-Schnelltest ist geschrieben und
+Platine OSW v0.2 ist fertig geroutet und beschriftet, und die Gerber-Dateien liegen bereit. Die Firmware für den Si5351-Schnelltest ist geschrieben und
 am Rechner getestet. Die Bauteile bestelle ich gerade, gleich alles für die
 volle Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
 
@@ -5268,14 +5281,14 @@ volle Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
    nachmessen, vor allem Stiftleiste und Löcher. Seine Stifte müssen
    mindestens 3,7 mm tief in die neue Buchsenleiste reichen, nach Zeichnung
    sind es 4,9 mm.
-3. **Die Platine bestellen** und bestücken.
-4. **Ein Experte schaut über den Schaltplan,** vor oder nach dem Routing.
-5. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
+3. **Kleinkram vor dem Aufbau:** das Phasenrauschen des TCXO klären (Würth
+   sucht nach Messwerten) und eine Wickelanleitung für alle Ringkerne
+   schreiben.
+4. **Die Platine bestellen** und bestücken.
+5. **Ein Experte schaut über den Schaltplan.**
+6. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
    22 Ω (Sprungantwort, Restwelligkeit, Laufzeit, Wirkungsgrad), dann den
    Zweiton mit der Endstufe.
-6. **Kleinkram vor der Platinenbestellung:** das Phasenrauschen des TCXO klären
-   (Würth sucht nach Messwerten) und eine Wickelanleitung für alle Ringkerne
-   schreiben.
 
 Gemessene Kurven gibt es, sobald die Hardware da ist. Später kommen die PA25
 und der Tuner als Etagen unter das Gerät; der Tuner ist schon durchgerechnet.
