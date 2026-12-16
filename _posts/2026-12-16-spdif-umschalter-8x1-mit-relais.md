@@ -14,12 +14,12 @@ gebaut ist sie noch nicht.
 
 **[S/PDIF-Umschalter 8x1 auf GitHub](https://github.com/TechnikWeber/spdif-8x1-rca)** – KiCad-Projekt, Gerber-Dateien für JLCPCB, Stückliste und Bestückungsplan (englisch)
 
-**[3D-Ansicht im Browser](https://technikweber.github.io/spdif-8x1-rca/)** – die Platine drehen und hineinzoomen
+**[3D-Ansicht im Browser](https://technikweber.github.io/spdif-8x1-rca/)** – die Platine drehen, hineinzoomen und die Cinch-Buchsen ausblenden
 
 <figure class="abb klein">
   <a href="/assets/2026-12-16-spdif-umschalter-8x1-mit-relais/01-platine-3d-schraeg.jpg">
     <img src="/assets/2026-12-16-spdif-umschalter-8x1-mit-relais/01-platine-3d-schraeg.jpg"
-         alt="3D-Ansicht der Platine schräg von vorn links: vorn neun Taster und acht grüne LEDs, in der Mitte acht weiße Relais, hinten neun schwarze Cinch-Buchsen, links Hohlbuchse, Elko und die Logik-ICs">
+         alt="3D-Ansicht der Platine schräg von vorn links: vorn neun Taster und acht grüne LEDs, in der Mitte acht weiße Relais, hinten neun orange Cinch-Buchsen, links Hohlbuchse, Elko und die Logik-ICs">
   </a>
   <figcaption>Vorn Taster und LEDs, in der Mitte die Relais, hinten acht Eingänge und der Ausgang.</figcaption>
 </figure>
