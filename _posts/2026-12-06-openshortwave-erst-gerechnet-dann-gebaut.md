@@ -19,7 +19,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 15.12.2026: Die Platine ist fertig geroutet und beschriftet, die vier Lagen sind als Bild zu sehen und die Gerber-Dateien liegen zum Bestellen bereit – [zum Update](#update-2026-12-15).*
+*Update 16.12.2026: Die Platine ist bestellt, was sie kostet, und vier sind übrig – [zum Update](#update-2026-12-16).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/12-platine-3d-mit-display.jpg">
@@ -5266,11 +5266,22 @@ JLCPCB mit 4 Lagen, 1,6 mm und dem Lagenaufbau JLC04161H-7628, auf den die
 Leiterbahnbreiten gerechnet sind. Gebaut und gemessen ist noch nichts: Wer eine
 bestellt, baut und testet mit.
 
+## Update vom 16.12.2026
+{: .update #update-2026-12-16}
+
+**Die Platine ist bestellt.** Fünf Stück kosten bei JLCPCB 41 $, dazu 12 $
+Versand mit Global Standard Direct Line und 15 $ Zoll bei Lieferung nach
+Deutschland, zusammen 68 $.
+
+**Vier Platinen sind übrig.** Wer eine haben möchte, meldet sich gern
+[per E-Mail](/impressum/#kontakt) oder als
+[Issue auf GitHub](https://github.com/TechnikWeber/OpenShortWave/issues).
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 15. Dezember: Recherche, Simulation und Schaltplan sind fertig, die
-Platine OSW v0.2 ist fertig geroutet und beschriftet, und die Gerber-Dateien liegen bereit. Die Firmware für den Si5351-Schnelltest ist geschrieben und
+Stand am 16. Dezember: Recherche, Simulation und Schaltplan sind fertig, die
+Platine OSW v0.2 ist fertig geroutet, beschriftet und bei JLCPCB bestellt; vier sind übrig. Die Firmware für den Si5351-Schnelltest ist geschrieben und
 am Rechner getestet. Die Bauteile bestelle ich gerade, gleich alles für die
 volle Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
 
@@ -5285,7 +5296,7 @@ volle Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
 3. **Kleinkram vor dem Aufbau:** das Phasenrauschen des TCXO klären (Würth
    sucht nach Messwerten) und eine Wickelanleitung für alle Ringkerne
    schreiben.
-4. **Die Platine bestellen** und bestücken.
+4. **Die Platine bestücken,** sobald sie da ist.
 5. **Ein Experte schaut über den Schaltplan.**
 6. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
    22 Ω (Sprungantwort, Restwelligkeit, Laufzeit, Wirkungsgrad), dann den
