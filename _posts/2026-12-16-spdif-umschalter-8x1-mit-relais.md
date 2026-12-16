@@ -12,6 +12,8 @@ eine Platine entworfen, die mit Relais und ein paar 74HC-Bausteinen auskommt,
 ganz ohne Mikrocontroller und Firmware. Sie ist geroutet und bestellfertig,
 gebaut ist sie noch nicht.
 
+*Update 16.12.2026: Er merkt sich jetzt den gewählten Eingang, auch ohne Strom – [zum Update](#update-2026-12-16).*
+
 **[S/PDIF-Umschalter 8x1 auf GitHub](https://github.com/TechnikWeber/spdif-8x1-rca)** – KiCad-Projekt, Gerber-Dateien für JLCPCB, Stückliste und Bestückungsplan (englisch)
 
 **[3D-Ansicht im Browser](https://technikweber.github.io/spdif-8x1-rca/)** – die Platine drehen, hineinzoomen und die Cinch-Buchsen ausblenden
@@ -58,3 +60,17 @@ Vor der Bestellung drucke ich die Platine 1:1 aus und halte Relais und Buchse
 an, denn beide Footprints sind nur nach Datenblatt gezeichnet. Das Gehäuse
 muss innen mindestens 22 mm hoch sein – das meines gekauften
 4x1-Umschalters ist mit 15,5 mm zu flach.
+
+## Update vom 16.12.2026
+{: .update #update-2026-12-16}
+
+Der Umschalter merkt sich jetzt den gewählten Eingang, auch wenn er
+ausgeschaltet ist: Zähler und Decoder laufen dann aus einer Knopfzelle
+(CR2032) im Halter Würth 79528211 auf der Unterseite. Nach dem Einschalten
+ist also der zuletzt gewählte Eingang aktiv, nicht mehr Eingang 1. Wer ohne
+Zelle baut, trennt an der Lötbrücke JP2 die Verbindung KEEP und brückt IN1;
+dann startet er wieder mit Eingang 1.
+
+Der Halter steht 8,4 mm unter der Platine, sein Footprint ist ebenfalls nur
+nach Datenblatt gezeichnet. Das Gehäuse muss deshalb innen mindestens 28 mm
+hoch sein, die Platine sitzt auf Abstandsbolzen von mindestens 10 mm.
