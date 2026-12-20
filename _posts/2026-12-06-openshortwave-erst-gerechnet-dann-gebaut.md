@@ -11,15 +11,14 @@ Ich möchte einen Kurzwellen-Transceiver, den man selbst bauen, verstehen und
 reparieren kann: SSB, 5 W, offene Hardware und Firmware, Bauteile, die es noch
 lange gibt. Das Projekt heißt **OpenShortWave**. In vier Tagen sind daraus eine
 Simulation des Senders, ein Schaltplan und eine platzierte Platine für 80, 40,
-20 und 10 m geworden. Gebaut und gemessen ist noch nichts, alle Kurven hier
-sind gerechnet. Der Beitrag erzählt der Reihe nach, wie es dazu kam, und fasst
+20 und 10 m geworden. Beim ersten Stand am 6. Dezember waren alle Kurven gerechnet. Der Beitrag erzählt der Reihe nach, wie es dazu kam, und fasst
 die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave)** – Simulation, Firmware, Hardware und Fahrplan
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 16.12.2026: Was die Platine kostet, und wenn ich bestelle, hätte ich vier zu vergeben – [zum Update](#update-2026-12-16).*
+*Update 20.12.2026: Erste Messungen am Si5351 mit 24.000 Phasenupdates pro Sekunde auf vier Bändern – [zum Update](#update-2026-12-20).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/12-platine-3d-mit-display.jpg">
@@ -5278,17 +5277,37 @@ hätte ich vier Platinen übrig. Wer eine haben möchte, meldet sich gern
 [per E-Mail](/impressum/#kontakt) oder als
 [Issue auf GitHub](https://github.com/TechnikWeber/OpenShortWave/issues).
 
+## Update vom 20.12.2026
+{: .update #update-2026-12-20}
+
+Jetzt gibt es die ersten Messungen auf dem Steckbrett. Beim ersten Si5351-Modul rastete die PLL nicht ein. Mit dem Ersatzmodul konnte der Pico 2 die Phase direkt am Taktausgang CLK0 messen. Für den Zweitontest habe ich diese Phase mit der berechneten Hüllkurve kombiniert. Die Verzerrung am Antennenausgang messe ich später mit der Endstufe.
+
+Auf 20 m sank die so ermittelte IMD3 von −50,1 dBc bei 15.600 Updates pro Sekunde auf −57,2 dBc bei 24.000. Mit einem kürzeren Testmuster waren sogar 66.250 Updates/s möglich. Bei 67.500 passte der nächste Schreibzugriff nicht mehr ins Zeitfenster.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/13-updaterate-20m.png">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/13-updaterate-20m.png" alt="Zweiton auf 20 m. Mit steigender Updaterate sinkt die aus der gemessenen Phase abgeleitete IMD3 von rund −50 auf −70 dBc. Die gestrichelte Kurve zeigt die Rechnung.">
+  </a>
+  <figcaption>Gleicher Zweiton bei 700 und 1.900 Hz. Je tiefer der Punkt liegt, desto schwächer sind die unerwünschten Mischprodukte.</figcaption>
+</figure>
+
+Für den Vergleich auf allen vier Bändern blieb die Rate bei **24.000 Updates/s**. Ich habe einmal nach knapp fünf Stunden ohne USB-Strom gemessen und einmal nach einem Warmlauf mit je 150 Sekunden pro Band. In beiden Fällen lagen die Mittelwerte um −57 dBc. Der größte Unterschied zwischen kalt und warm betrug 0,28 dB.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/14-zweiton-vier-baender.png">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/14-zweiton-vier-baender.png" alt="Vergleich auf 80, 40, 20 und 10 m. Blaue Kreise zeigen den Kaltstart, orange Quadrate die Messung nach dem Warmlauf. Die Mittelwerte liegen auf allen vier Bändern um −57 dBc.">
+  </a>
+  <figcaption>Die Punkte zeigen das Leistungsmittel, die Striche die Spannweite über acht Zeitlagen des Zweitons zwischen den Updates.</figcaption>
+</figure>
+
+Für die Platine teste ich mit 24.000 Updates/s weiter. Alle 10.000 separat kontrollierten Schreibzugriffe stimmten beim Rücklesen. Auf 40 m meldete der Chip in zwei Warmläufen bei derselben Zeitlage eine laufende Initialisierung (`SYS_INIT`). Bei der Nachmessung 50 ms später war das Bit wieder gelöscht. Der Bus lief beim Schreiben mit 2 MHz, spezifiziert sind 400 kHz. Als Nächstes will ich mir genau diese Stelle mit dem Oszilloskop ansehen. [Messprotokoll und Rohdaten](https://github.com/TechnikWeber/OpenShortWave/blob/d795591/measurements/four-band-20261220/report.md) · [Test der maximalen Rate](https://github.com/TechnikWeber/OpenShortWave/blob/d795591/measurements/rate-sweep-20261219-195511/report.md)
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 16. Dezember: Recherche, Simulation und Schaltplan sind fertig, die
-Platine OSW v0.2 ist fertig geroutet und beschriftet, und die Gerber-Dateien liegen bereit. Die Firmware für den Si5351-Schnelltest ist geschrieben und
-am Rechner getestet. Die Bauteile bestelle ich gerade, gleich alles für die
-volle Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
+Stand am 20. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine OSW v0.2 ist geroutet und beschriftet, die Gerber-Dateien liegen bereit. Die Bauteile bestelle ich für die volle Bestückung. Auf dem Steckbrett ist der Phasenpfad jetzt auf allen vier Bändern vermessen.
 
-1. **Der Si5351-Schnelltest auf dem Steckbrett.** Er braucht keine Platine und
-   zeigt, ob der Si5351 die Phase gut genug liefert. Wenn nicht, käme der
-   Hybrid zurück auf die Platine. Sonst ändert er höchstens die Pull-ups am Bus.
+1. **Den I²C-Bus prüfen.** Die Statusmeldung nach schnellen Schreibzugriffen mit SCL, SDA und der Versorgung am Chip vergleichen. Auf der bestückten Platine den Vierbandtest wiederholen, bevor ich die Updaterate festlege.
 2. **Footprints und Display prüfen:** die selbst gezeichneten Footprints im
    Maßstab 1:1 ausdrucken und das erste Displaymodul an seiner Zeichnung
    nachmessen, vor allem Stiftleiste und Löcher. Seine Stifte müssen
@@ -5303,7 +5322,7 @@ volle Bestückung. Gebaut und gemessen ist noch nichts. Als Nächstes:
    22 Ω (Sprungantwort, Restwelligkeit, Laufzeit, Wirkungsgrad), dann den
    Zweiton mit der Endstufe.
 
-Gemessene Kurven gibt es, sobald die Hardware da ist. Später kommen die PA25
+Später kommen die PA25
 und der Tuner als Etagen unter das Gerät; der Tuner ist schon durchgerechnet.
 
 - [OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave) mit
