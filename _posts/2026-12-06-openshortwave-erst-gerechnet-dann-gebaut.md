@@ -18,7 +18,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 20.12.2026: Erste Messungen am Si5351 mit 24.000 Phasenupdates pro Sekunde auf vier Bändern – [zum Update](#update-2026-12-20).*
+*Update 21.12.2026: Der Testaufbau im Bild, die Statusmeldung geklärt, vier Fehler vor der Bestellung behoben – [zum Update](#update-2026-12-21).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/12-platine-3d-mit-display.jpg">
@@ -5302,25 +5302,49 @@ Für den Vergleich auf allen vier Bändern blieb die Rate bei **24.000 Updates/s
 
 Für die Platine teste ich mit 24.000 Updates/s weiter. Alle 10.000 separat kontrollierten Schreibzugriffe stimmten beim Rücklesen. Auf 40 m meldete der Chip in zwei Warmläufen bei derselben Zeitlage eine laufende Initialisierung (`SYS_INIT`). Bei der Nachmessung 50 ms später war das Bit wieder gelöscht. Der Bus lief beim Schreiben mit 2 MHz, spezifiziert sind 400 kHz. Als Nächstes will ich mir genau diese Stelle mit dem Oszilloskop ansehen. [Messprotokoll und Rohdaten](https://github.com/TechnikWeber/OpenShortWave/blob/d795591/measurements/four-band-20261220/report.md) · [Test der maximalen Rate](https://github.com/TechnikWeber/OpenShortWave/blob/d795591/measurements/rate-sweep-20261219-195511/report.md)
 
+## Update vom 21.12.2026
+{: .update #update-2026-12-21}
+
+So sieht der Aufbau aus, mit dem die Messungen der letzten Tage entstanden sind.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/15-si5351-testaufbau.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/15-si5351-testaufbau.jpg" alt="Ein Raspberry Pi Pico 2, darunter ein lila Si5351-Modul mit 25-MHz-Quarz. Beide sind frei mit Silberdraht verbunden, die Widerstände hängen in den Drähten, rechts steckt das USB-Kabel.">
+  </a>
+  <figcaption>Pico 2 und Si5351-Modul, frei verdrahtet.</figcaption>
+</figure>
+
+**Die Statusmeldung ist geklärt.** `SYS_INIT` auf 40 m kam von der zweiten PLL des Si5351, die die Testfirmware nie einrichtet. Solange sie nicht eingerastet ist, setzt sie das Bit alle 9,74 ms für etwa 0,19 ms. Mit eingerichteter PLL kam die Meldung in 4.500 Abfragen kein einziges Mal. Der Bus war in Ordnung, das Oszilloskop brauche ich dafür nicht mehr. [Messprotokoll](https://github.com/TechnikWeber/OpenShortWave/blob/f09f722/measurements/sys-init-20261220/report.md)
+
+**Vier Fehler vor der Bestellung.** Vor dem Bestellen bin ich Netzliste und Stückliste noch einmal mit den Datenblättern durchgegangen. Dabei fielen vier Fehler auf, die keine automatische Prüfung findet:
+
+1. **Der Richtkoppler hätte nichts angezeigt.** Seinen beiden Messdioden fehlte der Gleichstromweg nach Masse: Bei 5 W wären 6 mV herausgekommen statt rund 2 V. Eine Drossel mit 100 µH schließt die Lücke.
+2. **Das Sende-Empfangs-Relais passte nicht in seine Löcher.** Der Footprint gehörte zu einer Variante mit anderem Pinabstand. Jetzt hat es einen eigenen.
+3. **Drei Schottky-Dioden hatten die Bestellnummer eines größeren Gehäuses.**
+4. **Die Strommessung der Endstufe wäre bei 0,66 A am Anschlag gewesen.** Mit kleinerer Verstärkung reicht sie jetzt bis etwa 1,6 A.
+
+Alle vier sind in Schaltplan und Platine behoben, die Prüfungen laufen ohne Fehler, die Gerber-Dateien sind neu. Damit ist die Platine bestellbar. [Die Änderungen im Detail](https://github.com/TechnikWeber/OpenShortWave/blob/f09f722/hardware/README.md#open-points) (englisch)
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 20. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine OSW v0.2 ist geroutet und beschriftet, die Gerber-Dateien liegen bereit. Die Bauteile bestelle ich für die volle Bestückung. Auf dem Steckbrett ist der Phasenpfad jetzt auf allen vier Bändern vermessen.
+Stand am 21. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine OSW v0.2 ist geroutet und beschriftet, die vier Fehler aus der Prüfung vor der Bestellung sind behoben, die Gerber-Dateien liegen bereit. Die Bauteile bestelle ich für die volle Bestückung. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen.
 
-1. **Den I²C-Bus prüfen.** Die Statusmeldung nach schnellen Schreibzugriffen mit SCL, SDA und der Versorgung am Chip vergleichen. Auf der bestückten Platine den Vierbandtest wiederholen, bevor ich die Updaterate festlege.
-2. **Footprints und Display prüfen:** die selbst gezeichneten Footprints im
+1. **Footprints und Display prüfen:** die selbst gezeichneten Footprints, jetzt auch den des Sende-Empfangs-Relais, im
    Maßstab 1:1 ausdrucken und das erste Displaymodul an seiner Zeichnung
    nachmessen, vor allem Stiftleiste und Löcher. Seine Stifte müssen
    mindestens 3,7 mm tief in die neue Buchsenleiste reichen, nach Zeichnung
    sind es 4,9 mm.
-3. **Kleinkram vor dem Aufbau:** das Phasenrauschen des TCXO klären (Würth
+2. **Kleinkram vor dem Aufbau:** das Phasenrauschen des TCXO klären (Würth
    sucht nach Messwerten) und eine Wickelanleitung für alle Ringkerne
    schreiben.
-4. **Die Platine bestellen** und bestücken.
-5. **Ein Experte schaut über den Schaltplan.**
-6. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
+3. **Die Platine bestellen** und bestücken.
+4. **Ein Experte schaut über den Schaltplan.**
+5. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
    22 Ω (Sprungantwort, Restwelligkeit, Laufzeit, Wirkungsgrad), dann den
    Zweiton mit der Endstufe.
+6. **Den Vierbandtest auf der Platine wiederholen,** mit ihrem eigenen Bus und
+   Takt, bevor ich die Updaterate festlege.
 
 Später kommen die PA25
 und der Tuner als Etagen unter das Gerät; der Tuner ist schon durchgerechnet.
