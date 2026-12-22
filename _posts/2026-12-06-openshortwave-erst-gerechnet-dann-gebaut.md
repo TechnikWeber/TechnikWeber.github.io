@@ -21,11 +21,11 @@ die Updates der letzten Tage zusammen.
 *Update 22.12.2026: 25 W statt 5 W – die Platine OSW v0.3 ist platziert, v0.2 archiviert – [zum Update](#update-2026-12-22).*
 
 <figure class="abb klein">
-  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/16-platine-v03-mit-display.jpg">
-    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/16-platine-v03-mit-display.jpg"
-         alt="3D-Ansicht von OSW v0.3 schräg von vorn links, platziert, noch nicht geroutet: links das 4″-Display auf vier Abstandsbolzen über dem Pico 2, vorn Mikrofon, Klinkenbuchsen, Lautsprecherklemme, Drehgeber und zwei Taster; in der Mitte die Spulen und roten Folienkondensatoren der Hüllkurvenstufe und der Wannenstecker der Zubehörbuchse; rechts vorn der schwarze Kühlkörper über den Endstufen, dahinter zwei liegende Ringkerne der Endstufen-Netzwerke, hinten die stehenden Ringkerne der Tiefpässe und die BNC-Buchse">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/18-platine-v03-alle-baender.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/18-platine-v03-alle-baender.jpg"
+         alt="3D-Ansicht von OSW v0.3 schräg von vorn links, alle Bänder bestückt, platziert, noch nicht geroutet: links das 4″-Display auf vier Abstandsbolzen über dem Pico 2, vorn Mikrofon, Klinkenbuchsen, Lautsprecherklemme, Drehgeber und zwei Taster; in der Mitte die Spulen und roten Folienkondensatoren der Hüllkurvenstufe und der Wannenstecker der Zubehörbuchse; rechts vorn der schwarze Kühlkörper über den vier Endstufen, dahinter die vier liegenden Ringkerne der Endstufen-Netzwerke, hinten die stehenden Ringkerne der Tiefpässe und die BNC-Buchse">
   </a>
-  <figcaption>Stand am 22. Dezember: OSW v0.3 mit 25 W, platziert, noch nicht geroutet.</figcaption>
+  <figcaption>Stand am 22. Dezember: OSW v0.3 mit 25 W, alle Bänder bestückt, platziert, noch nicht geroutet.</figcaption>
 </figure>
 
 **[→ 3D-Modell im Browser drehen](https://technikweber.github.io/OpenShortWave/3d/)** – die aktuelle Platine OSW v0.3 samt Display und Kühlkörper, auch am Handy
