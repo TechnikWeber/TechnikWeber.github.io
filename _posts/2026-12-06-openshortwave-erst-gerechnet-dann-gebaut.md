@@ -5388,8 +5388,8 @@ Die PA25 als eigene Etage entfällt, die 25 W sitzen jetzt auf der Platine.
   [Stückliste](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw/osw-bom.csv),
   [KiCad-Projekt](https://github.com/TechnikWeber/OpenShortWave/tree/main/hardware)
   und [Layout-Leitfaden](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/LAYOUT.md) (englisch)
-- [3D-Modell der Platine](https://technikweber.github.io/OpenShortWave/3d/) zum Drehen im Browser; Platine, Display
-  und die Endstufen für 80 und 40 m („Alle Bänder“) lassen sich einzeln ausblenden
+- [3D-Modell der Platine](https://technikweber.github.io/OpenShortWave/3d/) zum Drehen im Browser; Platine, Display,
+  Kühlkörper und die Endstufen für 80 und 40 m („Alle Bänder“) lassen sich einzeln ausblenden
 - [OSW v0.2 im Archiv](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-v0.2) mit Gerber-Dateien, Stückliste, Schaltplan und 3D-Modell,
   [ihre vier Kupferlagen als Bild](https://github.com/TechnikWeber/OpenShortWave/tree/osw-v0.2#the-pcb)
   und [Bestellhinweise](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/README.md#fabrication-files) (englisch)
