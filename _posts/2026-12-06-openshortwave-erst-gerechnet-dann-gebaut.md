@@ -23,7 +23,7 @@ die Updates der letzten Tage zusammen.
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/18-platine-v03-alle-baender.jpg">
     <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/18-platine-v03-alle-baender.jpg"
-         alt="3D-Ansicht von OSW v0.3 schräg von vorn links, alle Bänder bestückt, platziert, noch nicht geroutet: links das 4″-Display auf vier Abstandsbolzen über dem Pico 2, vorn Mikrofon, Klinkenbuchsen, Lautsprecherklemme, Drehgeber und zwei Taster; in der Mitte die Spulen und roten Folienkondensatoren der Hüllkurvenstufe und der Wannenstecker der Zubehörbuchse; rechts vorn der schwarze Kühlkörper über den vier Endstufen, dahinter die vier liegenden Ringkerne der Endstufen-Netzwerke, hinten die stehenden Ringkerne der Tiefpässe und die BNC-Buchse">
+         alt="3D-Ansicht von OSW v0.3 schräg von vorn links, alle Bänder bestückt, platziert, noch nicht geroutet: links das 4″-Display auf vier Abstandsbolzen über dem Pico 2, vorn Mikrofon, Klinkenbuchsen, Lautsprecherklemme, Drehgeber und zwei Taster; in der Mitte die Spulen und roten Folienkondensatoren der Hüllkurvenstufe; rechts vorn der schwarze Kühlkörper über den vier Endstufen, dahinter die vier liegenden Ringkerne der Endstufen-Netzwerke, hinten die stehenden Ringkerne der Tiefpässe und die BNC-Buchse">
   </a>
   <figcaption>Stand am 22. Dezember: OSW v0.3 mit 25 W, alle Bänder bestückt, platziert, noch nicht geroutet.</figcaption>
 </figure>
@@ -5332,7 +5332,7 @@ Alle vier sind in Schaltplan und Platine behoben, die Prüfungen laufen ohne Feh
 
 **Gerechnet:** In der Simulation gibt die Endstufe auf 80, 40 und 20 m mindestens 25 W ab, auf 11 m und bis 29,0 MHz 25 bis 30 W, an der oberen Kante von 10 m noch 20 W, bei 82 bis 91 % Wirkungsgrad. Mit einem Dauerträger von 25 W und 40 °C Raumtemperatur wird der heißeste Transistor 118 °C warm. Reißt die Antennenleitung ab oder ist sie kurzgeschlossen, regelt die Firmware die Hüllkurve nach etwa 35 µs ab, und der Transistor erreicht höchstens 135 °C.
 
-**Zuerst zwei Sendebänder:** Bestückt werden die Endstufen für 20 m und für 11 und 10 m; empfangen wird auf allen Bändern. Die Endstufen für 80 und 40 m sind platziert und kommen später dazu. Auf 11 m sendet das Gerät nur in eine Kunstantenne, freigeschaltet über eine Lötbrücke.
+**Zuerst zwei Sendebänder:** Bestückt werden die Endstufen für 20 m und für 11 und 10 m; empfangen wird auf allen Bändern. Die Endstufen für 80 und 40 m sind platziert und kommen später dazu. Auch die Zubehörbuchse für Tuner oder externe Endstufe bleibt vorerst leer; sie sitzt jetzt auf der Unterseite, damit das Flachbandkabel direkt nach unten zum Tuner gehen kann. Auf 11 m sendet das Gerät nur in eine Kunstantenne, freigeschaltet über eine Lötbrücke.
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/17-platine-v03-erste-bestueckung.jpg">
