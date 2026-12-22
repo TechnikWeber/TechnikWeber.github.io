@@ -18,17 +18,17 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 21.12.2026: Der Testaufbau im Bild, die Statusmeldung geklärt, vier Fehler vor der Bestellung behoben – [zum Update](#update-2026-12-21).*
+*Update 22.12.2026: 25 W statt 5 W – die Platine OSW v0.3 ist platziert, v0.2 archiviert – [zum Update](#update-2026-12-22).*
 
 <figure class="abb klein">
-  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/12-platine-3d-mit-display.jpg">
-    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/12-platine-3d-mit-display.jpg"
-         alt="3D-Ansicht von OSW v0.2 schräg von vorn links, fertig geroutet und beschriftet: links das 4″-Display mit roter Platine auf vier Abstandsbolzen, darunter an der Vorderkante Elektretmikrofon und die Klinkenbuchsen MIC/PTT, PHONES und KEY; daneben Lautsprecherklemme, Drehgeber und die Taster BTN1 und BTN2; hinten Stromanschluss und BNC-Buchse, rechts die Relais und die stehenden Ringkerne, ganz rechts der Wannenstecker der Zubehörbuchse">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/16-platine-v03-mit-display.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/16-platine-v03-mit-display.jpg"
+         alt="3D-Ansicht von OSW v0.3 schräg von vorn links, platziert, noch nicht geroutet: links das 4″-Display auf vier Abstandsbolzen über dem Pico 2, vorn Mikrofon, Klinkenbuchsen, Lautsprecherklemme, Drehgeber und zwei Taster; in der Mitte die Spulen und roten Folienkondensatoren der Hüllkurvenstufe und der Wannenstecker der Zubehörbuchse; rechts vorn der schwarze Kühlkörper über den Endstufen, dahinter zwei liegende Ringkerne der Endstufen-Netzwerke, hinten die stehenden Ringkerne der Tiefpässe und die BNC-Buchse">
   </a>
-  <figcaption>Stand am 15. Dezember: fertig geroutet und beschriftet, das Display auf seinen Abstandsbolzen.</figcaption>
+  <figcaption>Stand am 22. Dezember: OSW v0.3 mit 25 W, platziert, noch nicht geroutet.</figcaption>
 </figure>
 
-**[→ 3D-Modell im Browser drehen](https://technikweber.github.io/OpenShortWave/3d/)** – die aktuelle Platine OSW v0.2 samt Display, auch am Handy
+**[→ 3D-Modell im Browser drehen](https://technikweber.github.io/OpenShortWave/3d/)** – die aktuelle Platine OSW v0.3 samt Display und Kühlkörper, auch am Handy
 
 [2. Dezember: polar statt linear](#polar) ·
 [3. Dezember: Schaltplan und Endstufe](#schaltplan) ·
@@ -4773,7 +4773,7 @@ Hybrid-Pfad. Gehört wird mit Kopfhörer, angezeigt auf dem OLED. Den Hybrid
 bestücke ich nur, wenn der Si5351 die Phase nicht gut genug liefert; das zeigt
 der Schnelltest. So sind 248 statt 326 Bauteile zu löten. Bestellt wird
 trotzdem gleich alles für die volle Bestückung. Was wann dazukommt, steht in den
-[Bestückungsoptionen](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/BUILD-OPTIONS.md#first-build)
+[Bestückungsoptionen](https://github.com/TechnikWeber/OpenShortWave/blob/devboard-v0.1/hardware/BUILD-OPTIONS.md#first-build)
 (englisch).
 
 <figure class="abb klein">
@@ -5257,10 +5257,10 @@ Rückseite, von oben gesehen. Wer drüberschaut und etwas findet: gern als
     <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/11-lagen.jpg"
          alt="Die vier Kupferlagen von OSW v0.2 nebeneinander: Lage 1 oben in Rot mit den meisten Leiterbahnen, Lage 2 als fast geschlossene grüne Massefläche mit den Bohrungen, Lage 3 in Orange mit den Versorgungsleitungen in einer Massefläche, Lage 4 unten in Blau mit weiteren Signalleitungen">
   </a>
-  <figcaption>Die vier Kupferlagen; in voller Größe im <a href="https://github.com/TechnikWeber/OpenShortWave#the-pcb">README</a>.</figcaption>
+  <figcaption>Die vier Kupferlagen; in voller Größe im <a href="https://github.com/TechnikWeber/OpenShortWave/tree/osw-v0.2#the-pcb">README von v0.2</a>.</figcaption>
 </figure>
 
-**Die Gerber-Dateien liegen bereit:** [als Zip zum Hochladen](https://github.com/TechnikWeber/OpenShortWave/raw/main/hardware/fab/osw-v0.2-gerbers.zip), für
+**Die Gerber-Dateien liegen bereit:** [als Zip zum Hochladen](https://github.com/TechnikWeber/OpenShortWave/releases/download/osw-v0.2/osw-v0.2-gerbers.zip), für
 JLCPCB mit 4 Lagen, 1,6 mm und dem Lagenaufbau JLC04161H-7628, auf den die
 Leiterbahnbreiten gerechnet sind. Gebaut und gemessen ist noch nichts: Wer eine
 bestellt, baut und testet mit.
@@ -5325,29 +5325,54 @@ So sieht der Aufbau aus, mit dem die Messungen der letzten Tage entstanden sind.
 
 Alle vier sind in Schaltplan und Platine behoben, die Prüfungen laufen ohne Fehler, die Gerber-Dateien sind neu. Damit ist die Platine bestellbar. [Die Änderungen im Detail](https://github.com/TechnikWeber/OpenShortWave/blob/f09f722/hardware/README.md#open-points) (englisch)
 
+## Update vom 22.12.2026
+{: .update #update-2026-12-22}
+
+**25 W statt 5 W.** Ich bestelle nicht OSW v0.2, sondern gleich die nächste Platine: OSW v0.3 sendet mit 25 W, weiter polar und auf der Platine selbst statt in einer eigenen Endstufen-Etage. Jedes Band bekommt seine eigene Endstufe aus einem GaN-Transistor EPC2052 und einem Treiber LMG1020. GaN-Transistoren schalten schneller und mit weniger Verlust als die drei BS170 von v0.2. Die vier Endstufen sitzen unter einem gemeinsamen Kühlkörper, dessen Rippen später durch den Deckel ragen. Die Hüllkurvenstufe liefert jetzt bis 3 A, und die Platine wächst auf 275 × 150 mm.
+
+**Gerechnet:** In der Simulation gibt die Endstufe auf 80, 40 und 20 m mindestens 25 W ab, auf 11 m und bis 29,0 MHz 25 bis 30 W, an der oberen Kante von 10 m noch 20 W, bei 82 bis 91 % Wirkungsgrad. Mit einem Dauerträger von 25 W und 40 °C Raumtemperatur wird der heißeste Transistor 118 °C warm. Reißt die Antennenleitung ab oder ist sie kurzgeschlossen, regelt die Firmware die Hüllkurve nach etwa 35 µs ab, und der Transistor erreicht höchstens 135 °C.
+
+**Zuerst zwei Sendebänder:** Bestückt werden die Endstufen für 20 m und für 11 und 10 m; empfangen wird auf allen Bändern. Die Endstufen für 80 und 40 m sind platziert und kommen später dazu. Auf 11 m sendet das Gerät nur in eine Kunstantenne, freigeschaltet über eine Lötbrücke.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/17-platine-v03-erste-bestueckung.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/17-platine-v03-erste-bestueckung.jpg"
+         alt="3D-Ansicht von OSW v0.3 von oben ohne Display, platziert: links der Pico 2, in der Mitte die grauen Spulen und roten Folienkondensatoren der Hüllkurvenstufe, rechts unten der Kühlkörper über den Endstufen, darüber die Netzwerke mit einem blauen und einem gelben liegenden Ringkern und zwei leeren Plätzen, oben rechts die Relais und die stehenden Ringkerne der Tiefpässe, oben die BNC-Buchse">
+  </a>
+  <figcaption>Erste Bestückung von oben; die beiden leeren Kreise sind die Plätze für 80 und 40 m.</figcaption>
+</figure>
+
+**Platziert, noch nicht geroutet.** Alle Bauteile sitzen, die Prüfungen laufen ohne Fehler. Als Nächstes kommen die Leiterbahnen, zuerst die Hochfrequenzwege.
+
+**v0.2 ist archiviert.** Die geroutete 5-W-Platine habe ich nie gebaut. Sie bleibt als [Release OSW v0.2](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-v0.2) erhalten, mit Gerber-Dateien, Stückliste, Schaltplan, Bestückungsplan und 3D-Modell. Wer sie trotzdem baut, findet [drei offene Punkte](https://github.com/TechnikWeber/OpenShortWave/blob/osw-v0.2/NEXT.md) im Archiv. Jede neue Platine bekommt ein eigenes Release.
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 21. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine OSW v0.2 ist geroutet und beschriftet, die vier Fehler aus der Prüfung vor der Bestellung sind behoben, die Gerber-Dateien liegen bereit. Die Bauteile bestelle ich für die volle Bestückung. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen.
+Stand am 22. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine heißt jetzt OSW v0.3: 25 W, platziert, noch nicht geroutet. Die geroutete 5-W-Platine OSW v0.2 ist archiviert. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen.
 
-1. **Footprints und Display prüfen:** die selbst gezeichneten Footprints, jetzt auch den des Sende-Empfangs-Relais, im
-   Maßstab 1:1 ausdrucken und das erste Displaymodul an seiner Zeichnung
-   nachmessen, vor allem Stiftleiste und Löcher. Seine Stifte müssen
-   mindestens 3,7 mm tief in die neue Buchsenleiste reichen, nach Zeichnung
-   sind es 4,9 mm.
-2. **Kleinkram vor dem Aufbau:** das Phasenrauschen des TCXO klären (Würth
+1. **Routen:** zuerst die Hochfrequenzwege (Gate-Schleifen der Endstufen,
+   Drains bis zu den Relais, Tiefpässe, Richtkoppler und Antennenweg,
+   Hüllkurvenstufe), dann Takte, Versorgung und der Rest.
+2. **Footprints und Display prüfen:** die selbst gezeichneten Footprints im
+   Maßstab 1:1 ausdrucken, auch mit dem Kühlkörper auf seinen
+   Abstandsbolzen, und das erste Displaymodul an seiner Zeichnung nachmessen,
+   vor allem Stiftleiste und Löcher. Seine Stifte müssen mindestens 3,7 mm
+   tief in die Buchsenleiste reichen, nach Zeichnung sind es 4,9 mm.
+3. **Ein Experte schaut über den Schaltplan.**
+4. **Kleinkram vor dem Aufbau:** das Phasenrauschen des TCXO klären (Würth
    sucht nach Messwerten) und eine Wickelanleitung für alle Ringkerne
    schreiben.
-3. **Die Platine bestellen** und bestücken.
-4. **Ein Experte schaut über den Schaltplan.**
-5. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von 18 bis
-   22 Ω (Sprungantwort, Restwelligkeit, Laufzeit, Wirkungsgrad), dann den
+5. **Die Platine bestellen** und bestücken; die GaN-Transistoren und ihre
+   Treiber werden im Reflow-Verfahren gelötet.
+6. **Die Hüllkurvenstufe messen:** zuerst an einem Lastwiderstand von rund
+   3,5 Ω (Sprungantwort, Restwelligkeit, Laufzeit, Wirkungsgrad), dann den
    Zweiton mit der Endstufe.
-6. **Den Vierbandtest auf der Platine wiederholen,** mit ihrem eigenen Bus und
+7. **Den Vierbandtest auf der Platine wiederholen,** mit ihrem eigenen Bus und
    Takt, bevor ich die Updaterate festlege.
 
-Später kommen die PA25
-und der Tuner als Etagen unter das Gerät; der Tuner ist schon durchgerechnet.
+Später kommt der Tuner als Etage unter das Gerät; er ist schon durchgerechnet.
+Die PA25 als eigene Etage entfällt, die 25 W sitzen jetzt auf der Platine.
 
 - [OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave) mit
   Simulation, Firmware, Hardware und Fahrplan
@@ -5355,7 +5380,7 @@ und der Tuner als Etagen unter das Gerät; der Tuner ist schon durchgerechnet.
 - [Recherche und Konzept](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/00-research-and-concept.md),
   [Architektur](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/01-architecture.md)
   und [Bericht zur Polar-Simulation](https://github.com/TechnikWeber/OpenShortWave/blob/main/docs/02-polar-simulation.md) (englisch)
-- [Simulation der Endstufe mit den Grenzen der Firmware](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/pa#heat-and-the-firmware-limits),
+- [Simulation der Endstufe bei 25 W mit den Grenzen der Firmware](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/pa#25-w-for-board-v03),
   [der Bandfilter](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/filters),
   [des Tuners](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/tuner)
   und [der Platine unter Drehgeber und Touch](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/mech) (englisch)
@@ -5363,9 +5388,9 @@ und der Tuner als Etagen unter das Gerät; der Tuner ist schon durchgerechnet.
   [Stückliste](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/osw/osw-bom.csv),
   [KiCad-Projekt](https://github.com/TechnikWeber/OpenShortWave/tree/main/hardware)
   und [Layout-Leitfaden](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/LAYOUT.md) (englisch)
-- [3D-Modell der Platine](https://technikweber.github.io/OpenShortWave/3d/) zum Drehen im Browser; Platine und Display
-  lassen sich einzeln ausblenden
-- [Gerber-Dateien als Zip](https://github.com/TechnikWeber/OpenShortWave/raw/main/hardware/fab/osw-v0.2-gerbers.zip) zum Bestellen,
-  [die vier Kupferlagen als Bild](https://github.com/TechnikWeber/OpenShortWave#the-pcb)
+- [3D-Modell der Platine](https://technikweber.github.io/OpenShortWave/3d/) zum Drehen im Browser; Platine, Display
+  und die Endstufen für 80 und 40 m („Alle Bänder“) lassen sich einzeln ausblenden
+- [OSW v0.2 im Archiv](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-v0.2) mit Gerber-Dateien, Stückliste, Schaltplan und 3D-Modell,
+  [ihre vier Kupferlagen als Bild](https://github.com/TechnikWeber/OpenShortWave/tree/osw-v0.2#the-pcb)
   und [Bestellhinweise](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/README.md#fabrication-files) (englisch)
 - [Anleitung zum Si5351-Schnelltest](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/si5351-quicktest) (englisch)
