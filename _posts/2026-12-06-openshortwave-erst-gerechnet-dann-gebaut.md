@@ -18,7 +18,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 22.12.2026: 25 W statt 5 W – die Platine OSW v0.3 ist platziert, v0.2 archiviert – [zum Update](#update-2026-12-22).*
+*Update 22.12.2026: 25 W statt 5 W, GaN statt BS170 – die Platine OSW v0.3 ist platziert, v0.2 archiviert – [zum Update](#update-2026-12-22).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/18-platine-v03-alle-baender.jpg">
