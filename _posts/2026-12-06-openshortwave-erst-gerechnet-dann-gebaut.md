@@ -5342,6 +5342,8 @@ Alle vier sind in Schaltplan und Platine behoben, die Prüfungen laufen ohne Feh
   <figcaption>Erste Bestückung von oben; die beiden leeren Kreise sind die Plätze für 80 und 40 m.</figcaption>
 </figure>
 
+**Der Kühlkörper schaut oben heraus.** Er ist 26 mm hoch, 3,4 mm höher als das Display. Das Display bleibt, wo es ist, bündig in der ebenen Frontplatte; die Rippen ragen durch einen Ausschnitt von etwa 99 × 40 mm, ohne Gitter. Schlitze in der Vorderwand direkt davor lassen kühle Raumluft in die Rippen, und die erwärmte Luft steigt oben hinaus wie in einem Kamin. So stehen die Rippen in Raumluft, wie es die Rechnung annimmt; in einem geschlossenen Gehäuse würde der Transistor rund 11 °C heißer.
+
 **Platziert, noch nicht geroutet.** Alle Bauteile sitzen, die Prüfungen laufen ohne Fehler. Als Nächstes kommen die Leiterbahnen, zuerst die Hochfrequenzwege.
 
 **v0.2 ist archiviert.** Die geroutete 5-W-Platine habe ich nie gebaut. Sie bleibt als [Release OSW v0.2](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-v0.2) erhalten, mit Gerber-Dateien, Stückliste, Schaltplan, Bestückungsplan und 3D-Modell. Wer sie trotzdem baut, findet [drei offene Punkte](https://github.com/TechnikWeber/OpenShortWave/blob/osw-v0.2/NEXT.md) im Archiv. Jede neue Platine bekommt ein eigenes Release.
