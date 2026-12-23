@@ -18,7 +18,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 23.12.2026: OSW v0.3 ist geroutet und mit dem echten Kupfer nachgerechnet; die Firmware hat begonnen, ihr Empfangsbildschirm läuft schon im Browser – [zum Update](#update-2026-12-23).*
+*Update 23.12.2026: OSW v0.3 ist geroutet und mit dem echten Kupfer nachgerechnet; die Firmware hat begonnen, ihre sechs Bildschirme laufen mit Ton im Browser – [zum Update](#update-2026-12-23).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/23-platine-v03-mit-bedienoberflaeche.jpg">
@@ -5395,10 +5395,12 @@ Im 3D-Modell sitzt der Empfangsbildschirm schon auf dem Display, und im [3D-Mode
   <figcaption>Der Empfangsbildschirm, wie die Firmware ihn zeichnet, im Simulator im Browser.</figcaption>
 </figure>
 
+**Mit Ton und allen sechs Bildschirmen.** Der Simulator spielt jetzt auch Ton: Die Firmware filtert, regelt und demoduliert SSB, CW, AM und FM selbst, genau so wie später auf dem Pico 2. Auch die übrigen fünf Bildschirme laufen: die Bandwahl mit Kacheln und einem Tastenfeld für jede Frequenz, Senden, FT8 mit einem echten Wasserfall, CW mit Bildschirmtastatur und der Selbsttest. Die Treiber für Codec, Display und Touch sind geschrieben; ob sie laufen, zeigt erst die Platine.
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 23. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine heißt jetzt OSW v0.3: 25 W, geroutet und mit dem Kupfer nachgerechnet. Die geroutete 5-W-Platine OSW v0.2 ist archiviert. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen. Die Firmware hat begonnen: Das Grundgerüst läuft auf dem Pico 2, die Bedienoberfläche ist entworfen, ihr Empfangsbildschirm läuft schon im Simulator im Browser.
+Stand am 23. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine heißt jetzt OSW v0.3: 25 W, geroutet und mit dem Kupfer nachgerechnet. Die geroutete 5-W-Platine OSW v0.2 ist archiviert. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen. Die Firmware hat begonnen: Das Grundgerüst läuft auf dem Pico 2, die sechs Bildschirme laufen mit Ton im Simulator im Browser, und die Treiber für Codec, Display und Touch warten auf die Platine.
 
 1. **Footprints und Display prüfen:** die selbst gezeichneten Footprints im
    Maßstab 1:1 ausdrucken, auch mit dem Kühlkörper auf seinen
@@ -5417,9 +5419,10 @@ Stand am 23. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Pla
 6. **Den Vierbandtest auf der Platine wiederholen,** mit ihrem eigenen Bus und
    Takt, bevor ich die Updaterate festlege.
 
-Parallel wächst die Firmware: als Nächstes der Empfänger mit Codec,
-Signalverarbeitung, Display und Touch. Gesendet wird erst, wenn der Sendeschutz
-auf der Platine geprüft ist.
+Parallel wächst die Firmware: als Nächstes der Ton über USB, damit Programme
+wie WSJT-X das Gerät vom PC aus bedienen, und der geführte Abgleich des
+Touchscreens. Gesendet wird erst, wenn der Sendeschutz auf der Platine geprüft
+ist.
 
 Später kommt der Tuner als Etage unter das Gerät; er ist schon durchgerechnet.
 Die PA25 als eigene Etage entfällt, die 25 W sitzen jetzt auf der Platine.
