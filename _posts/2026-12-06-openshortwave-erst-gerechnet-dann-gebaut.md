@@ -18,7 +18,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 23.12.2026: OSW v0.3 ist geroutet und mit dem echten Kupfer nachgerechnet – [zum Update](#update-2026-12-23).*
+*Update 23.12.2026: OSW v0.3 ist geroutet und mit dem echten Kupfer nachgerechnet; die Firmware hat begonnen, samt Entwurf der Bedienoberfläche – [zum Update](#update-2026-12-23).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/20-platine-v03-geroutet.jpg">
@@ -5363,10 +5363,32 @@ Alle vier sind in Schaltplan und Platine behoben, die Prüfungen laufen ohne Feh
 
 **Mit dem echten Kupfer nachgerechnet.** Jede Leiterbahn hat eine kleine Induktivität, und bei GaN-Transistoren, die in rund einer Nanosekunde schalten, zählt schon ein Nanohenry. Deshalb habe ich die Endstufe mit den Werten aus dem Layout neu gerechnet: 3,1 nH in der Gate-Schleife statt 1 nH und 1,1 nH zwischen Drain und den ersten Kondensatoren statt 0,3 nH. Damit das Gate unter den erlaubten 6 V bleibt, bekommen 80 und 40 m größere Gate-Widerstände, 4,7 und 3,9 Ω statt 2,7 Ω; die Spitze liegt jetzt bei 5,25 V. Bei Fehlanpassung bis SWR 3 erreicht der Drain bis zu 89 V statt 69 V, weiter unter den 100 V des Transistors. Am unteren Ende von 80 m wird der Transistor mit einem Dauerträger von 25 W bei 40 °C Raumtemperatur 122 °C warm statt 117 °C; einen langen Träger lässt die Firmware dort nur noch mit 23 W zu. Für SSB ändert sich nichts, und die Endstufe für 80 m kommt ohnehin erst später dazu. [Die Rechnung im Detail](https://github.com/TechnikWeber/OpenShortWave/tree/main/sim/pa#25-w-for-board-v03) (englisch)
 
+**Die Firmware hat begonnen.** Eine einzige Firmware soll alles können: funken, testen, abgleichen und Fehler suchen. Was das Gerät an sich selbst prüfen kann, lässt sich auch vom PC aus über USB starten, Befehl für Befehl oder mit einem Testprogramm, das einen Bericht schreibt. Der erste Meilenstein steht: Konsole und CAT über USB, Synthesizer, Relais, Bedienelemente, Einstellungen und der Sendeschutz, dazu ein Simulator auf dem PC. Gesendet wird noch nicht. Auf dem Pico 2 des Si5351-Testaufbaus besteht die Firmware alle 26 Prüfungen; dabei fiel ein Fehler in der Anzeige des Selbsttests auf, der jetzt behoben ist. Die beiden Taster und der Druck auf den Drehgeber lassen sich frei belegen, auch mit PTT, damit das Gerät unterwegs ohne Mikrofontaste auskommt.
+
+**Entwurf der Bedienoberfläche.** Das 4″-Display bekommt sechs Bildschirme, vom Empfang mit Spektrum und Wasserfall bis zum geführten Selbsttest. Unten liegen sechs Softkeys, groß genug für den Finger; alles geht auch mit Drehgeber und Tastern. Später zeichnet die Firmware die Bildschirme mit der Grafikbibliothek LVGL, bis dahin ist es ein Entwurf mit erfundenen Signalen.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/21-bedienoberflaeche-entwurf.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/21-bedienoberflaeche-entwurf.jpg"
+         alt="Sechs Bildschirmentwürfe auf dunklem Grund: Empfang mit großer Frequenzanzeige 14.200.000, S-Meter, Spektrum und Wasserfall; Senden mit rotem Spektrum des eigenen Signals, Leistung, SWR und einem gelben Hinweis zur Leistungsbegrenzung; FT8 mit Wasserfall und einer Liste empfangener Stationen; CW mit Decoder-Text und Bildschirmtastatur; die Bandwahl mit Kacheln für 80, 40, 20, 11 und 10 m und für Rundfunk; der Selbsttest als Liste mit Häkchen und Messwerten">
+  </a>
+  <figcaption>Die sechs Bildschirme in echter Größe 480 × 320, hier doppelt groß; Signale und Werte sind erfunden.</figcaption>
+</figure>
+
+Im 3D-Modell sitzt der Empfangsbildschirm schon auf dem Display, und im [3D-Modell im Browser](https://technikweber.github.io/OpenShortWave/3d/) lassen sich alle sechs durchschalten.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/22-display-mit-bedienoberflaeche.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/22-display-mit-bedienoberflaeche.jpg"
+         alt="Ausschnitt der 3D-Ansicht schräg von vorn links: Das 4″-Display auf seinen Abstandsbolzen zeigt den Empfangsbildschirm mit 14.200.000, Spektrum, Wasserfall und sechs Softkeys; dahinter der Pico 2, darunter die Klinkenbuchsen, rechts Drehgeber und Taster">
+  </a>
+  <figcaption>Der Empfangsbildschirm auf dem Display des 3D-Modells.</figcaption>
+</figure>
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 23. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine heißt jetzt OSW v0.3: 25 W, geroutet und mit dem Kupfer nachgerechnet. Die geroutete 5-W-Platine OSW v0.2 ist archiviert. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen.
+Stand am 23. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine heißt jetzt OSW v0.3: 25 W, geroutet und mit dem Kupfer nachgerechnet. Die geroutete 5-W-Platine OSW v0.2 ist archiviert. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen. Die Firmware hat begonnen: Das Grundgerüst läuft auf dem Pico 2, die Bedienoberfläche ist entworfen.
 
 1. **Footprints und Display prüfen:** die selbst gezeichneten Footprints im
    Maßstab 1:1 ausdrucken, auch mit dem Kühlkörper auf seinen
@@ -5384,6 +5406,10 @@ Stand am 23. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Pla
    Zweiton mit der Endstufe.
 6. **Den Vierbandtest auf der Platine wiederholen,** mit ihrem eigenen Bus und
    Takt, bevor ich die Updaterate festlege.
+
+Parallel wächst die Firmware: als Nächstes der Empfänger mit Codec,
+Signalverarbeitung, Display und Touch. Gesendet wird erst, wenn der Sendeschutz
+auf der Platine geprüft ist.
 
 Später kommt der Tuner als Etage unter das Gerät; er ist schon durchgerechnet.
 Die PA25 als eigene Etage entfällt, die 25 W sitzen jetzt auf der Platine.
@@ -5404,7 +5430,9 @@ Die PA25 als eigene Etage entfällt, die 25 W sitzen jetzt auf der Platine.
   und [Layout-Leitfaden](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/LAYOUT.md) (englisch)
 - [3D-Modell der Platine](https://technikweber.github.io/OpenShortWave/3d/) zum Drehen im Browser; Platine, Bauteile,
   Display, Kühlkörper, die Endstufen für 80 und 40 m („Alle Bänder“) und die Zubehörbuchse lassen sich einzeln
-  ein- und ausblenden
+  ein- und ausblenden, auf dem Display die sechs geplanten Bildschirme durchschalten
+- [Firmware von OSW v0.3](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/osw) mit Konsole,
+  Testprogramm und dem [Entwurf der Bedienoberfläche](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/osw#the-display-planned) (englisch)
 - [OSW v0.2 im Archiv](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-v0.2) mit Gerber-Dateien, Stückliste, Schaltplan und 3D-Modell,
   [ihre vier Kupferlagen als Bild](https://github.com/TechnikWeber/OpenShortWave/tree/osw-v0.2#the-pcb)
   und [Bestellhinweise](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/README.md#fabrication-files) (englisch)
