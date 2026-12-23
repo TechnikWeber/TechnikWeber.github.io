@@ -18,7 +18,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 23.12.2026: OSW v0.3 ist geroutet und mit dem echten Kupfer nachgerechnet; die Firmware hat begonnen, samt Entwurf der Bedienoberfläche – [zum Update](#update-2026-12-23).*
+*Update 23.12.2026: OSW v0.3 ist geroutet und mit dem echten Kupfer nachgerechnet; die Firmware hat begonnen, ihr Empfangsbildschirm läuft schon im Browser – [zum Update](#update-2026-12-23).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/23-platine-v03-mit-bedienoberflaeche.jpg">
@@ -5385,10 +5385,20 @@ Im 3D-Modell sitzt der Empfangsbildschirm schon auf dem Display, und im [3D-Mode
   <figcaption>Der Empfangsbildschirm auf dem Display des 3D-Modells.</figcaption>
 </figure>
 
+**Der Empfangsbildschirm läuft.** Die Firmware zeichnet den ersten der sechs Bildschirme jetzt selbst: Tasten und Menüs mit LVGL, Spektrum und Wasserfall Pixel für Pixel. Ausprobieren lässt er sich schon ohne Platine, im [Simulator im Browser](https://technikweber.github.io/OpenShortWave/sim/). Dort läuft dieselbe Firmware; die Maus ist der Touchscreen, das Mausrad der Drehgeber. Ein Tipp in den Wasserfall stimmt auf das Signal ab, Ziehen verschiebt das Band. Der Empfänger hört ein erfundenes Band mit SSB, CW, FT8, Rundfunk und CB-Funk; die Rufzeichen gibt es nicht. Ton fehlt noch, er kommt mit der Signalverarbeitung.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/24-simulator-empfangsbildschirm.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/24-simulator-empfangsbildschirm.jpg"
+         alt="Der Empfangsbildschirm aus dem Simulator: oben die Statuszeile mit RX, 20 m, USB und Uhrzeit, darunter groß 14.200.000 und ein S-Meter auf S9; das Spektrum zeigt zwei SSB-Stationen, eine CW-Station und einen Träger, der Wasserfall darunter ihre Spuren in Blau, Türkis und Gelb; unten sechs Tasten: BAND, MODE, FILTER, DSP, TX und MENU">
+  </a>
+  <figcaption>Der Empfangsbildschirm, wie die Firmware ihn zeichnet, im Simulator im Browser.</figcaption>
+</figure>
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 23. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine heißt jetzt OSW v0.3: 25 W, geroutet und mit dem Kupfer nachgerechnet. Die geroutete 5-W-Platine OSW v0.2 ist archiviert. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen. Die Firmware hat begonnen: Das Grundgerüst läuft auf dem Pico 2, die Bedienoberfläche ist entworfen.
+Stand am 23. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine heißt jetzt OSW v0.3: 25 W, geroutet und mit dem Kupfer nachgerechnet. Die geroutete 5-W-Platine OSW v0.2 ist archiviert. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen. Die Firmware hat begonnen: Das Grundgerüst läuft auf dem Pico 2, die Bedienoberfläche ist entworfen, ihr Empfangsbildschirm läuft schon im Simulator im Browser.
 
 1. **Footprints und Display prüfen:** die selbst gezeichneten Footprints im
    Maßstab 1:1 ausdrucken, auch mit dem Kühlkörper auf seinen
@@ -5432,7 +5442,9 @@ Die PA25 als eigene Etage entfällt, die 25 W sitzen jetzt auf der Platine.
   Display, Kühlkörper, die Endstufen für 80 und 40 m („Alle Bänder“) und die Zubehörbuchse lassen sich einzeln
   ein- und ausblenden, auf dem Display die sechs geplanten Bildschirme durchschalten
 - [Firmware von OSW v0.3](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/osw) mit Konsole,
-  Testprogramm und dem [Entwurf der Bedienoberfläche](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/osw#the-display-planned) (englisch)
+  Testprogramm und dem [Entwurf der Bedienoberfläche](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/osw#the-display) (englisch)
+- [Simulator der Firmware im Browser](https://technikweber.github.io/OpenShortWave/sim/): der Empfangsbildschirm auf
+  einem erfundenen Band, mit Konsole
 - [OSW v0.2 im Archiv](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-v0.2) mit Gerber-Dateien, Stückliste, Schaltplan und 3D-Modell,
   [ihre vier Kupferlagen als Bild](https://github.com/TechnikWeber/OpenShortWave/tree/osw-v0.2#the-pcb)
   und [Bestellhinweise](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/README.md#fabrication-files) (englisch)
