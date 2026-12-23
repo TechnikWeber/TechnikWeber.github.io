@@ -21,14 +21,14 @@ die Updates der letzten Tage zusammen.
 *Update 23.12.2026: OSW v0.3 ist geroutet und mit dem echten Kupfer nachgerechnet; die Firmware hat begonnen, samt Entwurf der Bedienoberfläche – [zum Update](#update-2026-12-23).*
 
 <figure class="abb klein">
-  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/20-platine-v03-geroutet.jpg">
-    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/20-platine-v03-geroutet.jpg"
-         alt="3D-Ansicht von OSW v0.3 schräg von vorn links, alle Bänder bestückt, geroutet: links das 4″-Display auf vier Abstandsbolzen über dem Pico 2, vorn Mikrofon, Klinkenbuchsen, Lautsprecherklemme, Drehgeber und zwei Taster; in der Mitte die Spulen und roten Folienkondensatoren der Hüllkurvenstufe; rechts vorn der schwarze Kühlkörper über den vier Endstufen, dahinter die vier liegenden Ringkerne der Endstufen-Netzwerke, hinten die stehenden Ringkerne der Tiefpässe und die BNC-Buchse">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/23-platine-v03-mit-bedienoberflaeche.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/23-platine-v03-mit-bedienoberflaeche.jpg"
+         alt="3D-Ansicht von OSW v0.3 schräg von vorn links, alle Bänder bestückt, geroutet: links das 4″-Display auf vier Abstandsbolzen über dem Pico 2, es zeigt den Entwurf des Empfangsbildschirms mit Frequenz, Spektrum, Wasserfall und Softkeys; vorn Mikrofon, Klinkenbuchsen, Lautsprecherklemme, Drehgeber und zwei Taster; in der Mitte die Spulen und roten Folienkondensatoren der Hüllkurvenstufe; rechts vorn der schwarze Kühlkörper über den vier Endstufen, dahinter die vier liegenden Ringkerne der Endstufen-Netzwerke, hinten die stehenden Ringkerne der Tiefpässe und die BNC-Buchse">
   </a>
-  <figcaption>Stand am 23. Dezember: OSW v0.3 mit 25 W, alle Bänder bestückt, geroutet.</figcaption>
+  <figcaption>Stand am 23. Dezember: OSW v0.3 mit 25 W, alle Bänder bestückt, geroutet; auf dem Display der Entwurf des Empfangsbildschirms.</figcaption>
 </figure>
 
-**[→ 3D-Modell im Browser drehen](https://technikweber.github.io/OpenShortWave/3d/)** – die aktuelle Platine OSW v0.3 samt Display und Kühlkörper, auch am Handy
+**[→ 3D-Modell im Browser drehen](https://technikweber.github.io/OpenShortWave/3d/)** – die aktuelle Platine OSW v0.3 samt Display, Kühlkörper und den geplanten Bildschirmen, auch am Handy
 
 [2. Dezember: polar statt linear](#polar) ·
 [3. Dezember: Schaltplan und Endstufe](#schaltplan) ·
