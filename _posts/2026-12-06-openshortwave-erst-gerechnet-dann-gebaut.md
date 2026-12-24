@@ -18,7 +18,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 24.12.2026: Die Firmware für Version 1.0 ist geschrieben, dazu ein Bedienpanel und eine Werkstatt im Browser – [zum Update](#update-2026-12-24).*
+*Update 24.12.2026: Die Firmware für Version 1.0 ist geschrieben, mit FT8 und FT4 ohne PC, dazu ein Bedienpanel und eine Werkstatt im Browser – [zum Update](#update-2026-12-24).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/23-platine-v03-mit-bedienoberflaeche.jpg">
@@ -5406,8 +5406,10 @@ Im 3D-Modell sitzt der Empfangsbildschirm schon auf dem Display, und im [3D-Mode
 - **Ton über USB:** Am PC meldet sich das Gerät als Soundkarte; zusammen mit der CAT-Schnittstelle bedienen WSJT-X und andere Programme es vom PC aus.
 - **Abgleich:** Beim Senden hört der Empfänger über einen Abgriff am Richtkoppler mit. So gleicht sich das Gerät an einer Kunstantenne selbst ab: die Spiegelunterdrückung des Empfängers, das S-Meter, Laufzeit und Verzerrung des Polarsenders. Den Quarz misst es an einem Normalfrequenzsender wie RWM. Ein geführter Selbsttest auf dem Display geht alles der Reihe nach durch.
 - **Empfang:** Störaustaster, Rauschminderung, automatische Kerbe, Squelch, 16 Speicherkanäle mit Suchlauf, ein CW-Decoder und AM mit Synchrondetektor.
+- **FT8 und FT4 ohne PC:** Das Gerät dekodiert beide selbst, ruft CQ oder antwortet auf einen Tipp in die Liste und führt das QSO bis zum 73. Die Verbindungen landen in einem Logbuch im Flash, als ADIF fürs Logprogramm. Im Simulator antwortet eine erfundene Station, sobald in der Konsole ein Rufzeichen gesetzt ist (`set callsign`).
+- **WSPR-Bake und Antennenanalysator:** Die Bake sendet zu den geraden Minuten; der Analysator misst das SWR über ein Band, Punkt für Punkt mit 1 W.
 
-Getestet ist das alles bisher nur am PC, mit einer nachgebildeten Platine; ob es auf der echten läuft, zeigt erst der Aufbau. FT8 direkt im Gerät fehlt noch.
+Getestet ist das alles bisher nur am PC, mit einer nachgebildeten Platine; ob es auf der echten läuft, zeigt erst der Aufbau.
 
 **Bedienpanel und Werkstatt im Browser.** Zwei neue Webseiten sprechen über USB mit dem Gerät (Web Serial, in Chrome oder Edge) oder mit dem Simulator. Das [Bedienpanel](https://technikweber.github.io/OpenShortWave/panel/) stimmt ab, wählt Band, Betriebsart und Filter und zeigt die Messwerte. Gesendet wird, solange die Leertaste gedrückt ist; den Ton legt die Seite auf ein Headset am PC. Die [Werkstatt](https://technikweber.github.io/OpenShortWave/workshop/) prüft das Gerät wie das Testprogramm, führt Schritt für Schritt durch den Abgleich und schreibt einen Bericht.
 
@@ -5441,8 +5443,8 @@ Stand am 24. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Pla
 6. **Den Vierbandtest auf der Platine wiederholen,** mit ihrem eigenen Bus und
    Takt, bevor ich die Updaterate festlege.
 
-Parallel wächst die Firmware: als Nächstes FT8 und FT4 direkt im Gerät, ohne
-PC. Gesendet wird erst, wenn der Sendeschutz auf der Platine geprüft ist.
+Die Firmware ist am PC fertig und wartet auf die Platine. Gesendet wird erst,
+wenn der Sendeschutz dort geprüft ist.
 
 Später kommt der Tuner als Etage unter das Gerät; er ist schon durchgerechnet.
 Die PA25 als eigene Etage entfällt, die 25 W sitzen jetzt auf der Platine.
