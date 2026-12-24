@@ -5421,10 +5421,12 @@ Getestet ist das alles bisher nur am PC, mit einer nachgebildeten Platine; ob es
   <figcaption>Das Bedienpanel am Simulator, beim Senden.</figcaption>
 </figure>
 
+**Erster Fehler auf echter Hardware.** Auf dem Pico 2 im Testaufbau startete die Firmware alle ein, zwei Sekunden neu, sobald Windows die USB-Soundkarte einrichtete. Schuld war ein bekannter Fehler in TinyUSB, dem USB-Teil des Pico-SDK: Schaltet der PC den Mikrofonkanal aus und gleich wieder ein, bleibt ein Puffer belegt, und TinyUSB bricht ab. Ein paar Zeilen eigener Code geben ihn jetzt frei; seitdem läuft der Pico durch. Dabei fiel noch etwas auf: Windows 11 hängt an das „Mikrofon“ der Soundkarte seine Sprachaufbereitung, und ein Prüfton ist nach einer halben Sekunde weggeregelt. Für FT8, das aus Dauertönen besteht, muss das noch gelöst werden.
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 24. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine heißt jetzt OSW v0.3: 25 W, geroutet und mit dem Kupfer nachgerechnet. Die geroutete 5-W-Platine OSW v0.2 ist archiviert. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen. Die Firmware für Version 1.0 ist geschrieben und am PC getestet, mit Bedienpanel und Werkstatt im Browser; ihr Grundgerüst läuft auf dem Pico 2, der Rest wartet auf die Platine.
+Stand am 24. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine heißt jetzt OSW v0.3: 25 W, geroutet und mit dem Kupfer nachgerechnet. Die geroutete 5-W-Platine OSW v0.2 ist archiviert. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen. Die Firmware für Version 1.0 ist geschrieben und am PC getestet, mit Bedienpanel und Werkstatt im Browser; ihr Grundgerüst läuft auf dem Pico 2, inzwischen auch mit der USB-Soundkarte, der Rest wartet auf die Platine.
 
 1. **Footprints und Display prüfen:** die selbst gezeichneten Footprints im
    Maßstab 1:1 ausdrucken, auch mit dem Kühlkörper auf seinen
