@@ -18,7 +18,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 23.12.2026: OSW v0.3 ist geroutet und mit dem echten Kupfer nachgerechnet; die Firmware hat begonnen, ihre sechs Bildschirme laufen mit Ton im Browser – [zum Update](#update-2026-12-23).*
+*Update 24.12.2026: Die Firmware für Version 1.0 ist geschrieben, dazu ein Bedienpanel und eine Werkstatt im Browser – [zum Update](#update-2026-12-24).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/23-platine-v03-mit-bedienoberflaeche.jpg">
@@ -5397,10 +5397,32 @@ Im 3D-Modell sitzt der Empfangsbildschirm schon auf dem Display, und im [3D-Mode
 
 **Mit Ton und allen sechs Bildschirmen.** Der Simulator spielt jetzt auch Ton: Die Firmware filtert, regelt und demoduliert SSB, CW, AM und FM selbst, genau so wie später auf dem Pico 2. Auch die übrigen fünf Bildschirme laufen: die Bandwahl mit Kacheln und einem Tastenfeld für jede Frequenz, Senden, FT8 mit einem echten Wasserfall, CW mit Bildschirmtastatur und der Selbsttest. Die Treiber für Codec, Display und Touch sind geschrieben; ob sie laufen, zeigt erst die Platine.
 
+## Update vom 24.12.2026
+{: .update #update-2026-12-24}
+
+**Die Firmware für Version 1.0 ist geschrieben.** Seit gestern dazugekommen:
+
+- **Senden:** Aus dem Mikrofonsignal rechnet der Pico 2 Hüllkurve und Phase. Ein PIO-Programm schreibt dem Si5351 alle 64 µs die neue Frequenz, die Hüllkurve steuert die Hüllkurvenstufe. Alle 8 µs vergleicht der Sendeschutz hin- und rücklaufende Leistung und schaltet ab, wenn zu viel zurückkommt. Dazu CW mit Keyer und aus Text, VOX, Kompressor, Equalizer und vier Sprachspeicher.
+- **Ton über USB:** Am PC meldet sich das Gerät als Soundkarte; zusammen mit der CAT-Schnittstelle bedienen WSJT-X und andere Programme es vom PC aus.
+- **Abgleich:** Beim Senden hört der Empfänger über einen Abgriff am Richtkoppler mit. So gleicht sich das Gerät an einer Kunstantenne selbst ab: die Spiegelunterdrückung des Empfängers, das S-Meter, Laufzeit und Verzerrung des Polarsenders. Den Quarz misst es an einem Normalfrequenzsender wie RWM. Ein geführter Selbsttest auf dem Display geht alles der Reihe nach durch.
+- **Empfang:** Störaustaster, Rauschminderung, automatische Kerbe, Squelch, 16 Speicherkanäle mit Suchlauf, ein CW-Decoder und AM mit Synchrondetektor.
+
+Getestet ist das alles bisher nur am PC, mit einer nachgebildeten Platine; ob es auf der echten läuft, zeigt erst der Aufbau. FT8 direkt im Gerät fehlt noch.
+
+**Bedienpanel und Werkstatt im Browser.** Zwei neue Webseiten sprechen über USB mit dem Gerät (Web Serial, in Chrome oder Edge) oder mit dem Simulator. Das [Bedienpanel](https://technikweber.github.io/OpenShortWave/panel/) stimmt ab, wählt Band, Betriebsart und Filter und zeigt die Messwerte. Gesendet wird, solange die Leertaste gedrückt ist; den Ton legt die Seite auf ein Headset am PC. Die [Werkstatt](https://technikweber.github.io/OpenShortWave/workshop/) prüft das Gerät wie das Testprogramm, führt Schritt für Schritt durch den Abgleich und schreibt einen Bericht.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/25-bedienpanel-im-browser.jpg">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/25-bedienpanel-im-browser.jpg"
+         alt="Das Bedienpanel im Browser auf dunklem Grund: oben die Knöpfe zum Verbinden mit dem Gerät oder dem Simulator, darunter die Anzeige mit VFO A, USB, 20 m und Filter 2,7 kHz, groß die Frequenz 14.074.000 Hz und rechts eine rote TX-Lampe; die Balken zeigen 15 W, SWR 1,00 und ALC 0 dB, das S-Meter ist beim Senden abgeblendet. Darunter Tasten für Band, Betriebsart und Filter, Einstellungen für AGC, Rauschminderung, Squelch und Lautsprecher, Frequenzeingabe, Abstimmschritt, VFO, RIT, die Leistung bis 25 W und eine große rote PTT-Taste">
+  </a>
+  <figcaption>Das Bedienpanel am Simulator, beim Senden.</figcaption>
+</figure>
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 23. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine heißt jetzt OSW v0.3: 25 W, geroutet und mit dem Kupfer nachgerechnet. Die geroutete 5-W-Platine OSW v0.2 ist archiviert. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen. Die Firmware hat begonnen: Das Grundgerüst läuft auf dem Pico 2, die sechs Bildschirme laufen mit Ton im Simulator im Browser, und die Treiber für Codec, Display und Touch warten auf die Platine.
+Stand am 24. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine heißt jetzt OSW v0.3: 25 W, geroutet und mit dem Kupfer nachgerechnet. Die geroutete 5-W-Platine OSW v0.2 ist archiviert. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen. Die Firmware für Version 1.0 ist geschrieben und am PC getestet, mit Bedienpanel und Werkstatt im Browser; ihr Grundgerüst läuft auf dem Pico 2, der Rest wartet auf die Platine.
 
 1. **Footprints und Display prüfen:** die selbst gezeichneten Footprints im
    Maßstab 1:1 ausdrucken, auch mit dem Kühlkörper auf seinen
@@ -5419,10 +5441,8 @@ Stand am 23. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Pla
 6. **Den Vierbandtest auf der Platine wiederholen,** mit ihrem eigenen Bus und
    Takt, bevor ich die Updaterate festlege.
 
-Parallel wächst die Firmware: als Nächstes der Ton über USB, damit Programme
-wie WSJT-X das Gerät vom PC aus bedienen, und der geführte Abgleich des
-Touchscreens. Gesendet wird erst, wenn der Sendeschutz auf der Platine geprüft
-ist.
+Parallel wächst die Firmware: als Nächstes FT8 und FT4 direkt im Gerät, ohne
+PC. Gesendet wird erst, wenn der Sendeschutz auf der Platine geprüft ist.
 
 Später kommt der Tuner als Etage unter das Gerät; er ist schon durchgerechnet.
 Die PA25 als eigene Etage entfällt, die 25 W sitzen jetzt auf der Platine.
@@ -5445,9 +5465,12 @@ Die PA25 als eigene Etage entfällt, die 25 W sitzen jetzt auf der Platine.
   Display, Kühlkörper, die Endstufen für 80 und 40 m („Alle Bänder“) und die Zubehörbuchse lassen sich einzeln
   ein- und ausblenden, auf dem Display die sechs geplanten Bildschirme durchschalten
 - [Firmware von OSW v0.3](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/osw) mit Konsole,
-  Testprogramm und dem [Entwurf der Bedienoberfläche](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/osw#the-display) (englisch)
-- [Simulator der Firmware im Browser](https://technikweber.github.io/OpenShortWave/sim/): der Empfangsbildschirm auf
-  einem erfundenen Band, mit Konsole
+  Testprogramm, Abgleich und den [Bildschirmen](https://github.com/TechnikWeber/OpenShortWave/tree/main/firmware/osw#the-display) (englisch)
+- [Simulator der Firmware im Browser](https://technikweber.github.io/OpenShortWave/sim/): alle sechs Bildschirme mit
+  Ton, auf einem erfundenen Band, mit Konsole
+- [Bedienpanel](https://technikweber.github.io/OpenShortWave/panel/) und
+  [Werkstatt](https://technikweber.github.io/OpenShortWave/workshop/) im Browser, für das Gerät über USB oder den
+  Simulator
 - [OSW v0.2 im Archiv](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-v0.2) mit Gerber-Dateien, Stückliste, Schaltplan und 3D-Modell,
   [ihre vier Kupferlagen als Bild](https://github.com/TechnikWeber/OpenShortWave/tree/osw-v0.2#the-pcb)
   und [Bestellhinweise](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/README.md#fabrication-files) (englisch)
