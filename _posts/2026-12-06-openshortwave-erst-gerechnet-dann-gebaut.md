@@ -5423,6 +5423,8 @@ Getestet ist das alles bisher nur am PC, mit einer nachgebildeten Platine; ob es
 
 **Erster Fehler auf echter Hardware.** Auf dem Pico 2 im Testaufbau startete die Firmware alle ein, zwei Sekunden neu, sobald Windows die USB-Soundkarte einrichtete. Schuld war ein bekannter Fehler in TinyUSB, dem USB-Teil des Pico-SDK: Schaltet der PC den Mikrofonkanal aus und gleich wieder ein, bleibt ein Puffer belegt, und TinyUSB bricht ab. Ein paar Zeilen eigener Code geben ihn jetzt frei; seitdem läuft der Pico durch. Dabei fiel noch etwas auf: Windows 11 hängt an das „Mikrofon“ der Soundkarte seine Sprachaufbereitung, und ein Prüfton ist nach einer halben Sekunde weggeregelt – schlecht für FT8, das aus Dauertönen besteht. Jetzt meldet sich die Soundkarte als Line-Eingang und -Ausgang statt als Headset; daran hängt Windows nichts, und der Ton kommt in beiden Richtungen sauber an.
 
+**Der zweite Fehler zeigte sich erst unter Last.** Der USB-Teil lief nur einmal pro Runde der Hauptschleife; dauerte eine Runde länger als eine Millisekunde, ging ein Tonpaket verloren, eine Millisekunde Stille. Jetzt bedient ihn ein eigener Interrupt, und ein Dauertest über eine Stunde in beiden Richtungen fand keine Lücke mehr.
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
