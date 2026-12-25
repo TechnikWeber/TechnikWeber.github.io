@@ -18,7 +18,7 @@ die Updates der letzten Tage zusammen.
 
 **[OpenShortWave auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/)** – Artikel von Jenny List, 8. Dezember 2026 (englisch)
 
-*Update 24.12.2026: Die Firmware für Version 1.0 ist geschrieben, mit FT8 und FT4 ohne PC, dazu ein Bedienpanel und eine Werkstatt im Browser – [zum Update](#update-2026-12-24).*
+*Update 25.12.2026: Der Stack von Kern 0 war zu knapp – erst gerechnet, dann gemessen, jetzt doppelt so groß – [zum Update](#update-2026-12-25).*
 
 <figure class="abb klein">
   <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/23-platine-v03-mit-bedienoberflaeche.jpg">
@@ -5425,10 +5425,32 @@ Getestet ist das alles bisher nur am PC, mit einer nachgebildeten Platine; ob es
 
 **Der zweite Fehler zeigte sich erst unter Last.** Der USB-Teil lief nur einmal pro Runde der Hauptschleife; dauerte eine Runde länger als eine Millisekunde, ging ein Tonpaket verloren, eine Millisekunde Stille. Jetzt bedient ihn ein eigener Interrupt, und ein Dauertest über eine Stunde in beiden Richtungen fand keine Lücke mehr.
 
+## Update vom 25.12.2026
+{: .update #update-2026-12-25}
+
+**Erst gerechnet, dann gemessen: der Stack.** Jeder der beiden Kerne des Pico 2 legt seine Zwischenwerte auf einem
+eigenen Stapel ab, dem Stack, bisher je 4 KB. Ein kleines Programm rechnet aus den Angaben des Compilers aus, wie tief
+die Aufrufe im schlimmsten Fall werden: Beim Zeichnen des Displays, mit den USB-Interrupts obendrauf, reichten die
+4 KB von Kern 0 nicht. Läuft der Stack über, startet das Gerät neu, auch mitten im QSO. Kern 0 bekommt jetzt beide
+kleinen Speicherbänke des RP2350, 8 KB; der Stack von Kern 1 zieht in den normalen Arbeitsspeicher.
+
+Damit es nicht bei der Rechnung bleibt, zeichnet der Pico 2 im Testaufbau jetzt alle Bildschirme, nur ohne Display.
+Gemessen braucht Kern 0 beim Start 3932 Bytes, bei einem Bandwechsel 4516 und bei einem Screenshot 4744: Die alten
+4 KB wären schon übergelaufen, wenn WSJT-X das Band wechselt. Mit 8 KB bleiben 3448 Bytes frei. Auch mit allen Bildschirmen kam der Ton über USB im zehnminütigen Dauertest ohne Lücke an.
+
+<figure class="abb klein">
+  <a href="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/26-empfangsbildschirm-vom-pico.png">
+    <img src="/assets/2026-12-06-openshortwave-erst-gerechnet-dann-gebaut/26-empfangsbildschirm-vom-pico.png"
+         alt="Der Empfangsbildschirm der Firmware: oben RX, 20 m, USB, 2,7 kHz und AGC, groß die Frequenz 14.074.000, rechts das S-Meter auf S0; darunter das leere Spektrum von 14,060 bis 14,090 MHz und unten die Tasten Band, Mode, Filter, DSP, TX und Menü">
+  </a>
+  <figcaption>Vom Pico 2 im Testaufbau gezeichnet, ohne Display, per USB abgeholt.</figcaption>
+</figure>
+
 ## Stand und nächste Schritte
 {: .update #stand}
 
-Stand am 24. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine heißt jetzt OSW v0.3: 25 W, geroutet und mit dem Kupfer nachgerechnet. Die geroutete 5-W-Platine OSW v0.2 ist archiviert. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen. Die Firmware für Version 1.0 ist geschrieben und am PC getestet, mit Bedienpanel und Werkstatt im Browser; ihr Grundgerüst läuft auf dem Pico 2, inzwischen auch mit der USB-Soundkarte, der Rest wartet auf die Platine.
+Stand am 25. Dezember: Recherche, Simulation und Schaltplan sind fertig. Die Platine heißt jetzt OSW v0.3: 25 W, geroutet und mit dem Kupfer nachgerechnet. Die geroutete 5-W-Platine OSW v0.2 ist archiviert. Im Testaufbau ist der Phasenpfad auf allen vier Bändern vermessen. Die Firmware für Version 1.0 ist geschrieben und am PC getestet, mit Bedienpanel und Werkstatt im Browser; ihr Grundgerüst läuft auf dem Pico 2, inzwischen mit der USB-Soundkarte und allen Bildschirmen, der Rest wartet auf
+die Platine.
 
 1. **Footprints und Display prüfen:** die selbst gezeichneten Footprints im
    Maßstab 1:1 ausdrucken, auch mit dem Kühlkörper auf seinen
