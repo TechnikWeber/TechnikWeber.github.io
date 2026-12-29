@@ -340,7 +340,7 @@ weiter polar, aber mit 25 W. Jedes Band bekam seinen eigenen GaN-Transistor.
   <figcaption>Gerechnet: Leistung und Wirkungsgrad je Band, blau der eingebaute GaN-Transistor.</figcaption>
 </figure>
 
-Das sind 25 W auf jedem Band mit 81 bis 91 % Wirkungsgrad; nur am oberen Ende von
+Das sind 25 W auf jedem Band mit 80 bis 91 % Wirkungsgrad; nur am oberen Ende von
 10 m braucht es dafür etwas mehr Spannung.
 
 **Wärme.** Im Dauerträger mit 25 W wird der heißeste Transistor rechnerisch
@@ -356,8 +356,8 @@ Das sind 25 W auf jedem Band mit 81 bis 91 % Wirkungsgrad; nur am oberen Ende 
 </figure>
 
 **Und wenn die Antenne abreißt?** Bei voller Leistung setzt der Transistor dann
-bis zu 76 W um und wäre nach 0,12 ms zu heiß. Die Firmware regelt nach etwa
-35 µs ab, damit bleibt er unter 140 °C.
+bis zu 77 W um und wäre nach 0,08 ms zu heiß. Die Firmware regelt nach etwa
+35 µs ab, damit bleibt er bei höchstens 142 °C.
 
 <figure class="abb">
   <a href="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/24-schutz-25w.png">
@@ -451,7 +451,8 @@ Das ist v0.4. Gedruckt ist noch nichts.
 
 Auch die Firmware kam weiter: Auf 11 m schaltet der Knopf die CB-Kanäle 1 bis 80
 durch, und solange eine Hand am Touchscreen ist, ruht er. Der Sender misst sich
-jetzt beim Sprechen auf die Antenne ein, [mehr dazu unten](#stand).
+jetzt beim Sprechen auf die Antenne ein und hält die eingestellte Leistung,
+[mehr dazu unten](#stand).
 
 <figure class="abb klein">
   <a href="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/29-gehaeuse-zerlegt.jpg">
@@ -495,7 +496,7 @@ Mitbauen und Testen, nicht als fertiges Gerät.
 
 | Frage | Antwort | Beleg |
 |---|---|---|
-| Wie sauber ist das Signal? | IMD3 −43 dBc an 50 Ω, −42 dBc an einer Antenne mit SWR 2 | gerechnet, die Phase gemessen |
+| Wie sauber ist das Signal? | IMD3 −43 dBc an 50 Ω, −41 dBc an einer Antenne mit SWR 2 | gerechnet, die Phase gemessen |
 | Wie stark? | 25 W auf jedem Band, mit der kleinen Platine 5 W | gerechnet |
 | Wie empfindlich ist der Empfänger? | Rauschzahl 14–17 dB | gerechnet |
 | Oberwellen? | 72 dB (25 W) und 67 dB (5 W) unter dem Träger | gerechnet |
@@ -505,9 +506,15 @@ Eingemessen wird an einem 50-Ω-Abschluss. An einer Antenne mit SWR 2 blieben
 damit im schlechtesten Fall nur −29 dBc
 ([die Rechnung](https://github.com/TechnikWeber/OpenShortWave/blob/main/sim/pa/README.md#the-calibration-and-the-antenna)).
 Deshalb hört das Gerät beim Sprechen den eigenen Sender mit und lernt die Antenne
-dazu: Im Simulator sind es nach zwei Sekunden wieder −42 dBc
+dazu: Im Simulator sind es nach zwei Sekunden wieder −41 dBc
 ([so geht es](https://github.com/TechnikWeber/OpenShortWave/blob/main/firmware/osw/README.md#the-calibration-follows-the-antenna),
 beides englisch).
+
+Auch die Leistung hängt von der Antenne ab: Bei SWR 2 gingen im Simulator statt
+der eingestellten 25 W bis zu 43 W hinaus. Jetzt regelt das Gerät in wenigen
+Millisekunden auf die eingestellte Leistung zurück
+([so geht es](https://github.com/TechnikWeber/OpenShortWave/blob/main/firmware/osw/README.md#the-power-towards-the-antenna),
+englisch).
 
 So geht es weiter:
 
