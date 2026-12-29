@@ -60,7 +60,7 @@ Wer mit dBc, IMD3 oder SWR wenig anfangen kann, liest zuerst die
 - **Leistung:** 5 W im Gerät; eine 25-W-Endstufe entsteht als eigenes Modul,
   das man unter das Gerät setzen kann.
 - **Bänder:** zuerst nur 20 m, weitere über steckbare Bandmodule. Seit dem
-  4. Dezember sitzen 80, 40, 20 und 10 m auf der Platine.
+  4\. Dezember sitzen 80, 40, 20 und 10 m auf der Platine.
 - **Kosten:** geplant waren unter 50 € Material für ein Band. Mit vier Bändern
   schätze ich jetzt 60 bis 80 €.
 - **Lizenzen:** CERN-OHL-P für die Hardware, MIT für die Firmware, CC BY für die
