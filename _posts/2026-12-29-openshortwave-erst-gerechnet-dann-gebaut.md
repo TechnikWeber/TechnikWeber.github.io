@@ -390,9 +390,9 @@ im [Simulator im Browser](https://technikweber.github.io/OpenShortWave/sim/).
 <figure class="abb">
   <a href="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/26-alle-bildschirme.png">
     <img src="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/26-alle-bildschirme.png" loading="lazy"
-         alt="Übersicht der 20 Bildschirme: Empfang, Bänder, Frequenz, Speicher, DSP, Senden, Sprache, CW, FT8, FT4, WSPR, viermal SSTV, Antenne, Menü, Einstellungen, Selbsttest und Touch-Abgleich">
+         alt="Übersicht der Bildschirme: Empfang, Bänder, Frequenz, CB-Kanäle, Speicher, DSP, Senden, Sprache, CW, FT8 und FT4, WSPR, viermal SSTV, Antenne, Menü, Einstellungen, Selbsttest und Touch-Abgleich">
   </a>
-  <figcaption>Alle 20 Bildschirme, 480 × 320 Pixel.</figcaption>
+  <figcaption>Alle Bildschirme, 480 × 320 Pixel. FT4 sieht aus wie FT8.</figcaption>
 </figure>
 
 Auf dem echten Pico 2 fiel auf, was der Simulator nicht zeigt:
@@ -449,6 +449,10 @@ Touchscreen nicht verstellt; wer lieber greift, druckt einen aufgesetzten.
 Für den größeren Knopf ist der Drehgeber auf beiden Platinen nach links gerückt:
 Das ist v0.4. Gedruckt ist noch nichts.
 
+Auch die Firmware kam weiter: Auf 11 m schaltet der Knopf die CB-Kanäle 1 bis 80
+durch, und solange eine Hand am Touchscreen ist, ruht er. Der Sender misst sich
+jetzt beim Sprechen auf die Antenne ein, [mehr dazu unten](#stand).
+
 <figure class="abb klein">
   <a href="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/29-gehaeuse-zerlegt.jpg">
     <img src="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/29-gehaeuse-zerlegt.jpg" loading="lazy"
@@ -491,17 +495,19 @@ Mitbauen und Testen, nicht als fertiges Gerät.
 
 | Frage | Antwort | Beleg |
 |---|---|---|
-| Wie sauber ist das Signal? | IMD3 −43 dBc an der Last, an der es eingemessen ist | gerechnet, die Phase gemessen |
+| Wie sauber ist das Signal? | IMD3 −43 dBc an 50 Ω, −42 dBc an einer Antenne mit SWR 2 | gerechnet, die Phase gemessen |
 | Wie stark? | 25 W auf jedem Band, mit der kleinen Platine 5 W | gerechnet |
 | Wie empfindlich ist der Empfänger? | Rauschzahl 14–17 dB | gerechnet |
 | Oberwellen? | 72 dB (25 W) und 67 dB (5 W) unter dem Träger | gerechnet |
 | Läuft die Firmware? | ganz im Simulator, das Grundgerüst auf dem Pico 2 | getestet |
 
-Eingemessen wird bisher an einem 50-Ω-Abschluss. Eine Antenne mit SWR 2 kann das
-Signal bis auf −29 dBc verschlechtern; an ihr neu eingemessen sind es wieder
-−41 dBc oder besser
-([die Rechnung](https://github.com/TechnikWeber/OpenShortWave/blob/main/sim/pa/README.md#the-calibration-and-the-antenna),
-englisch). Das soll die Firmware noch lernen.
+Eingemessen wird an einem 50-Ω-Abschluss. An einer Antenne mit SWR 2 blieben
+damit im schlechtesten Fall nur −29 dBc
+([die Rechnung](https://github.com/TechnikWeber/OpenShortWave/blob/main/sim/pa/README.md#the-calibration-and-the-antenna)).
+Deshalb hört das Gerät beim Sprechen den eigenen Sender mit und lernt die Antenne
+dazu: Im Simulator sind es nach zwei Sekunden wieder −42 dBc
+([so geht es](https://github.com/TechnikWeber/OpenShortWave/blob/main/firmware/osw/README.md#the-calibration-follows-the-antenna),
+beides englisch).
 
 So geht es weiter:
 
