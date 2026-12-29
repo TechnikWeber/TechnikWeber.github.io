@@ -47,8 +47,8 @@ Empfänger, Display, Bedienung und Firmware sind gleich.
 - **Ausprobieren:** [3D-Modell](https://technikweber.github.io/OpenShortWave/3d/) ·
   [Simulator im Browser](https://technikweber.github.io/OpenShortWave/sim/)
 - **Nachbauen:** Fertigungsdaten für
-  [25 W](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-25w-v0.3.1) und
-  [5 W](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-5w-v0.3.1) ·
+  [25 W](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-25w-v0.4) und
+  [5 W](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-5w-v0.4) ·
   [Gehäuse für den 3D-Drucker](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/CASE.md)
 - **Weiterlesen:** [OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave) (englisch) ·
   [Artikel auf Hackaday](https://hackaday.com/2026/12/08/an-ssb-transceiver-using-polar-modulation/) (englisch)
@@ -446,7 +446,8 @@ Unterteil, Deckel, zwei Taster und ein Drehknopf, alles ohne Stützen druckbar.
 Ein Skript baut sie aus der Platinendatei: Wandert eine Buchse, wandert ihr
 Ausschnitt mit. Der Knopf sitzt bündig im Deckel, damit ihn die Hand am
 Touchscreen nicht verstellt; wer lieber greift, druckt einen aufgesetzten.
-Gedruckt ist noch nichts.
+Für den größeren Knopf ist der Drehgeber auf beiden Platinen nach links gerückt:
+Das ist v0.4. Gedruckt ist noch nichts.
 
 <figure class="abb klein">
   <a href="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/29-gehaeuse-zerlegt.jpg">
@@ -517,8 +518,8 @@ Alle Links noch einmal:
   [Bedienpanel](https://technikweber.github.io/OpenShortWave/panel/) und
   [Werkstatt](https://technikweber.github.io/OpenShortWave/workshop/) im Browser
 - Fertigungsdaten mit Gerber-Dateien, Stückliste, Schaltplan und Gehäuse:
-  [25 W](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-25w-v0.3.1),
-  [5 W](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-5w-v0.3.1)
+  [25 W](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-25w-v0.4),
+  [5 W](https://github.com/TechnikWeber/OpenShortWave/releases/tag/osw-5w-v0.4)
 - [Gehäuse](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/CASE.md),
   [Wickelanleitung](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/WINDING.md) und
   [Bestellhinweise](https://github.com/TechnikWeber/OpenShortWave/blob/main/hardware/README.md#ordering-with-assembly-at-jlcpcb) (englisch)
