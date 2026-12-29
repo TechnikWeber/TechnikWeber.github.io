@@ -19,7 +19,7 @@ PC über USB.
 
 <figure class="abb">
   <div class="rahmen" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center">
-    <a href="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/01-gehaeuse-25w.jpg"><img src="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/01-gehaeuse-25w.jpg" alt="3D-Ansicht des 25-W-Geräts im grauen Gehäuse: links das Display mit dem Empfangsbildschirm, in der Mitte Drehknopf und zwei orange Taster, rechts ein Fenster, aus dem die Kühlrippen ragen"></a>
+    <a href="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/01-gehaeuse-25w.jpg"><img src="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/01-gehaeuse-25w.jpg" alt="3D-Ansicht des 25-W-Geräts im grauen Gehäuse: links das Display mit dem Empfangsbildschirm, in der Mitte der große, versenkte Drehknopf und zwei orange Taster, rechts ein Fenster über den Kühlrippen"></a>
     <a href="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/02-gehaeuse-5w.jpg"><img src="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/02-gehaeuse-5w.jpg" alt="3D-Ansicht des 5-W-Geräts im gleichen, kleineren Gehäuse; rechts Lüftungsschlitze statt der Kühlrippen"></a>
     <a href="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/03-platine-25w.jpg"><img src="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/03-platine-25w.jpg" alt="3D-Ansicht der 25-W-Platine ohne Gehäuse: das Display auf Abstandsbolzen, rechts vorn der schwarze Kühlkörper, dahinter Ringkerne und die BNC-Buchse"></a>
     <a href="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/04-platine-5w.jpg"><img src="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/04-platine-5w.jpg" alt="3D-Ansicht der 5-W-Platine ohne Gehäuse: das Display auf Abstandsbolzen, rechts stehende Ringkerne, kein Kühlkörper"></a>
@@ -444,12 +444,14 @@ GaN-Transistoren, mit Heißluft.
 
 Unterteil, Deckel, zwei Taster und ein Drehknopf, alles ohne Stützen druckbar.
 Ein Skript baut sie aus der Platinendatei: Wandert eine Buchse, wandert ihr
-Ausschnitt mit. Gedruckt ist noch nichts.
+Ausschnitt mit. Der Knopf sitzt bündig im Deckel, damit ihn die Hand am
+Touchscreen nicht verstellt; wer lieber greift, druckt einen aufgesetzten.
+Gedruckt ist noch nichts.
 
 <figure class="abb klein">
   <a href="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/29-gehaeuse-zerlegt.jpg">
     <img src="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/29-gehaeuse-zerlegt.jpg" loading="lazy"
-         alt="Das 25-W-Gerät zerlegt, von unten nach oben: Unterteil, Platine mit Display und Kühlkörper, Lautsprecher und Taster, Deckel, Kupplung und Drehknopf">
+         alt="Das 25-W-Gerät zerlegt, von unten nach oben: Unterteil, Platine mit Display und Kühlkörper, Lautsprecher und Taster, Deckel und Drehknopf">
   </a>
   <figcaption>Das 25-W-Gerät, zerlegt.</figcaption>
 </figure>
@@ -457,7 +459,7 @@ Ausschnitt mit. Gedruckt ist noch nichts.
 <figure class="abb">
   <a href="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/30-gehaeuse-innen.jpg">
     <img src="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/30-gehaeuse-innen.jpg" loading="lazy"
-         alt="Deckel des 25-W-Geräts von innen mit Lautsprecherring, Displayöffnung und Kühlkörperfenster, darunter das Unterteil von oben mit Schraubdomen und Lüftungsschlitzen, beides beschriftet">
+         alt="Deckel des 25-W-Geräts von innen mit Lautsprecherring, versenktem Drehknopf, Displayöffnung und Kühlkörperfenster, darunter das Unterteil von oben mit Schraubdomen und Lüftungsschlitzen, beides beschriftet">
   </a>
   <figcaption>Deckel von innen und Unterteil von oben.</figcaption>
 </figure>
