@@ -491,11 +491,17 @@ Mitbauen und Testen, nicht als fertiges Gerät.
 
 | Frage | Antwort | Beleg |
 |---|---|---|
-| Wie sauber ist das Signal? | IMD3 −43 dBc | gerechnet, die Phase gemessen |
+| Wie sauber ist das Signal? | IMD3 −43 dBc an der Last, an der es eingemessen ist | gerechnet, die Phase gemessen |
 | Wie stark? | 25 W auf jedem Band, mit der kleinen Platine 5 W | gerechnet |
 | Wie empfindlich ist der Empfänger? | Rauschzahl 14–17 dB | gerechnet |
 | Oberwellen? | 72 dB (25 W) und 67 dB (5 W) unter dem Träger | gerechnet |
 | Läuft die Firmware? | ganz im Simulator, das Grundgerüst auf dem Pico 2 | getestet |
+
+Eingemessen wird bisher an einem 50-Ω-Abschluss. Eine Antenne mit SWR 2 kann das
+Signal bis auf −29 dBc verschlechtern; an ihr neu eingemessen sind es wieder
+−41 dBc oder besser
+([die Rechnung](https://github.com/TechnikWeber/OpenShortWave/blob/main/sim/pa/README.md#the-calibration-and-the-antenna),
+englisch). Das soll die Firmware noch lernen.
 
 So geht es weiter:
 
