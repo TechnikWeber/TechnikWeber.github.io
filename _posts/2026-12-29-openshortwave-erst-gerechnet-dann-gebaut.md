@@ -3,6 +3,10 @@ layout: beitrag
 title: "OpenShortWave: Ein SSB-Transceiver, erst gerechnet, dann gebaut"
 date: 2026-12-29 06:00:00 +0100
 tags: [Amateurfunk, "Raspberry Pi"]
+# Vorschau beim Teilen und auf der Startseite, sonst stünde dort der Stromhinweis:
+description: "Ein Kurzwellen-Transceiver zum Selberbauen mit 25 oder 5 W, offene Hardware und offene Firmware: sein Weg von der Recherche am 2. Dezember bis zu Platine, Firmware und Gehäuse."
+image: /assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/01-gehaeuse-25w.jpg
+excerpt: "<p><strong>OpenShortWave</strong> ist ein Kurzwellen-Transceiver zum Selberbauen, mit 25 oder 5 W, offener Hardware und offener Firmware. Sein Weg seit dem 2. Dezember: Recherche, Rechnungen, die erste Messung, Firmware und Gehäuse.</p>"
 ---
 
 {% include hinweis-strom.html %}
