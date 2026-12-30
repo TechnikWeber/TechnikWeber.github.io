@@ -1,18 +1,19 @@
 ---
 layout: beitrag
-title: "OpenShortWave: Ein SSB-Transceiver, erst gerechnet, dann gebaut"
+title: "OpenShortWave: Ein Open-Source Allmode-Transceiver für die Kurzwelle"
 date: 2026-12-29 06:00:00 +0100
 tags: [Amateurfunk, "Raspberry Pi"]
 # Vorschau beim Teilen und auf der Startseite, sonst stünde dort der Stromhinweis:
-description: "Ein Kurzwellen-Transceiver zum Selberbauen mit 25 oder 5 W, offene Hardware und offene Firmware: sein Weg von der Recherche am 2. Dezember bis zu Platine, Firmware und Gehäuse."
+description: "OpenShortWave ist ein Allmode-Transceiver für die Kurzwelle mit 5 oder 25 W. Von der ersten Idee über die Simulation bis zu Platine, Firmware und Gehäuse."
 image: /assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/01-gehaeuse-25w.jpg
-excerpt: "<p><strong>OpenShortWave</strong> ist ein Kurzwellen-Transceiver zum Selberbauen, mit 25 oder 5 W, offener Hardware und offener Firmware. Sein Weg seit dem 2. Dezember: Recherche, Rechnungen, die erste Messung, Firmware und Gehäuse.</p>"
+excerpt: "<p><strong>OpenShortWave</strong> ist ein Allmode-Transceiver für die Kurzwelle zum Selberbauen. Hardware und Firmware sind offen, die Platinen für 5 oder 25 W ausgelegt. Sein Weg seit dem 2. Dezember: Recherche, Rechnungen, die erste Messung, Firmware und Gehäuse.</p>"
 ---
 
 {% include hinweis-strom.html %}
 
-**OpenShortWave** ist ein Kurzwellen-Transceiver zum Selberbauen: SSB auf 80,
-40, 20 und 10 m, mit 25 W oder 5 W, offene Hardware und offene Firmware. Im Kern
+**OpenShortWave** ist ein Allmode-Transceiver zum Selberbauen für 80, 40, 20 und 10 m.
+Es gibt zwei Platinenentwürfe für 5 W und 25 W. Hardware und Firmware sind offen.
+Die Firmware unterstützt SSB, CW, AM und FM beim Senden und Empfangen. Im Kern
 sitzen ein Raspberry Pi Pico 2 und ein Si5351, einen fertigen Transceiver-Chip
 braucht es nicht. Das Gerät arbeitet allein, mit Display und Drehknopf, oder am
 PC über USB.
@@ -383,9 +384,10 @@ Gate-Widerstände.
 ## 23. bis 25. Dezember: die Firmware
 {: #firmware}
 
-Eine Firmware für alles: SSB und CW, AM und FM zum Hören, FT8, FT4 und WSPR ohne
-PC, Antennenanalysator, Selbsttest und Selbstabgleich. Sie läuft schon, mit Ton,
-im [Simulator im Browser](https://technikweber.github.io/OpenShortWave/sim/).
+Die Firmware kann in SSB (USB und LSB), CW, AM und FM senden und empfangen.
+Beim AM-Empfang lässt sich zusätzlich ein Synchrondetektor (SAM) einschalten.
+FT8, FT4 und die WSPR-Bake kommen ohne PC aus. Dazu kommen Antennenanalysator,
+Selbsttest und Selbstabgleich. Die Firmware läuft schon mit Ton im [Simulator im Browser](https://technikweber.github.io/OpenShortWave/sim/).
 
 <figure class="abb">
   <a href="/assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/26-alle-bildschirme.png">
