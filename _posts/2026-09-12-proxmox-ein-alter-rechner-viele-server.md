@@ -198,8 +198,12 @@ prüfen:
 
 - **Virtualisierung an.** Heißt bei Intel *Intel Virtualization Technology*
   oder *VT-x*, bei AMD *SVM Mode*. Ohne das startet später keine einzige VM.
-- **Boot vom USB-Stick.** Entweder in der Bootreihenfolge oder einmalig über
-  das Bootmenü (`F8`, `F11`, `F12` – je nach Hersteller).
+- **Boot vom USB-Stick.** Für die Installation reicht es, den Stick einmalig
+  im Bootmenü auszuwählen (`F8`, `F9`, `F11` oder `F12`, je nach Hersteller).
+  Bei vielen HP-Bürorechnern gleich nach dem Einschalten mehrfach `Esc`
+  drücken, dann `F9`. `F12` startet dort den Bootversuch übers Netzwerk.
+  Eine [Übersicht der Bootmenü-Tasten nach Hersteller](https://www.elitegear.io/hardware/boot-menue-taste/)
+  hat Stefan von EliteGear zusammengestellt. Danke für den Hinweis!
 - **Secure Boot** notfalls aus. Aktuelle Proxmox-Versionen kommen damit klar;
   wenn der Stick partout nicht startet, ist das der erste Schalter.
 
