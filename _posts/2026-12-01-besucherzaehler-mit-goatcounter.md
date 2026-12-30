@@ -34,12 +34,13 @@ müsste ich selbst betreiben – auf GitHub Pages geht das nicht.
 
 ## So ist es eingebunden
 
-Das Zählskript `count.js` liegt direkt im Blog statt auf dem Server von
-GoatCounter. So ruft der Browser keinen zusätzlichen Server auf, nur die
-Zählung selbst geht an GoatCounter. Die Gesamtzahl holt ein paar Zeilen
-JavaScript im Footer ab. Ist sie nicht erreichbar, bleibt die Zeile einfach
-leer. GoatCounter speichert die Zahl bis zu vier Stunden zwischen, sie hinkt
-also etwas hinterher.
+Das Zählskript `count.js` liegt direkt im Blog. Der Browser meldet den
+Seitenaufruf wie bisher an GoatCounter.
+
+**Nachtrag vom 30.12.2026** – In manchen Browsern blieb die Zahl im Footer
+leer. Jetzt holt GitHub Actions die Gesamtzahl alle vier Stunden ab. Jekyll
+schreibt sie direkt in die Seite. So sieht man den letzten Stand auch dann,
+wenn der Browser GoatCounter nicht erreicht.
 
 Ganz ohne Papierkram ging es nicht: Die [Datenschutzerklärung](/datenschutz/)
 sagte bisher „ohne Tracking- oder Analyse-Werkzeuge“. Das stimmt jetzt nicht
