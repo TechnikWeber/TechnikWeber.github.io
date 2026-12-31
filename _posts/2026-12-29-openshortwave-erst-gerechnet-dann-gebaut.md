@@ -538,6 +538,10 @@ So geht es weiter:
 4. **Die Hüllkurvenstufe messen,** dann den ganzen Sender mit dem Zweiton.
 5. **Senden,** sobald der Schutz auf der Platine geprüft ist.
 
+Welche Variante würdest du bauen? [Auf Discord](https://discord.gg/3g5RCQpu8F) sprechen wir
+über die ersten Aufbauten und Messungen. Du kannst auch direkt
+[auf GitHub mitdiskutieren](https://github.com/TechnikWeber/OpenShortWave/discussions).
+
 Alle Links noch einmal:
 
 - [OpenShortWave auf GitHub](https://github.com/TechnikWeber/OpenShortWave) mit

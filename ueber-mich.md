@@ -16,6 +16,9 @@ Hier im Blog soll es aber nicht nur um Technik gehen. Ich schreibe über Projekt
 Ideen und alles, was mich gerade beschäftigt – mal ein Versuch, mal eine Anleitung, 
 mal einfach ein Gedanke oder eine Erkenntnis.
 
+Wenn du gerade an einem Projekt tüftelst oder eine Frage zu einem Beitrag hast,
+[komm gern auf den TechnikWeber-Discord](https://discord.gg/KsQeNTcgbB).
+
 Meinen Code und meine Projekte findest du auf meinem
 [GitHub-Profil](https://github.com/TechnikWeber), beruflich bin ich auf
 [LinkedIn](https://www.linkedin.com/in/TechnikWeber/) und
