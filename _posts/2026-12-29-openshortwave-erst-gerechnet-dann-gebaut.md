@@ -3,11 +3,19 @@ layout: beitrag
 title: "OpenShortWave: Ein Open-Source Allmode-Transceiver für die Kurzwelle"
 date: 2026-12-29 06:00:00 +0100
 tags: [Amateurfunk, "Raspberry Pi"]
-# Vorschau beim Teilen und auf der Startseite, sonst stünde dort der Stromhinweis:
-description: "OpenShortWave ist ein Allmode-Transceiver für die Kurzwelle mit 5 oder 25 W. Von der ersten Idee über die Simulation bis zu Platine, Firmware und Gehäuse."
+# Vorschau beim Teilen und auf der Startseite
+description: "OpenShortWave ist ein offener Kurzwellen-Transceiver mit 5 oder 25 W. Für die ersten Prototypen suche ich Mitstreiter und finanzielle Unterstützung."
 image: /assets/2026-12-29-openshortwave-erst-gerechnet-dann-gebaut/01-gehaeuse-25w.jpg
-excerpt: "<p><strong>OpenShortWave</strong> ist ein Allmode-Transceiver für die Kurzwelle zum Selberbauen. Hardware und Firmware sind offen, die Platinen für 5 oder 25 W ausgelegt. Sein Weg seit dem 2. Dezember: Recherche, Rechnungen, die erste Messung, Firmware und Gehäuse.</p>"
+excerpt: "<p>OpenShortWave ist ein Kurzwellen-Transceiver zum Selberbauen mit 5 oder 25 W. Hardware und Firmware sind offen.</p><p><strong>Mitstreiter gesucht!</strong> Wer beim Aufbau, Messen oder Finanzieren der ersten Prototypen helfen möchte, kann sich gerne bei mir melden.</p>"
 ---
+
+<aside style="margin:0 0 1.2em;padding:1em 1.2em;border-left:5px solid #087769;background:#e8f7f3;color:#123e39">
+  <strong style="font-size:1.15em">Mitstreiter für die ersten Prototypen gesucht!</strong><br>
+  Wenn du beim Aufbau oder Messen mithelfen oder die ersten Platinen und Bauteile
+  <a style="color:#075e54;text-decoration:underline" href="https://ko-fi.com/technikweber">finanziell unterstützen</a> möchtest,
+  <a style="color:#075e54;text-decoration:underline" href="https://github.com/TechnikWeber/OpenShortWave/discussions">melde dich gerne bei mir</a>!<br>
+  <a style="color:#075e54;font-weight:bold" href="https://github.com/TechnikWeber/OpenShortWave/blob/main/CONTRIBUTING.md">So kannst du mitmachen (englisch) →</a>
+</aside>
 
 {% include hinweis-strom.html %}
 
